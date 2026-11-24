@@ -9,20 +9,21 @@ import sys
 os.environ.setdefault('YOLO_OFFLINE', '1')
 from train_det import DEFAULT_CFG, merge_cfg, run  # noqa: E402
 
-BASE = merge_cfg(DEFAULT_CFG)          # EXP-001: yolo11n COCO, 640, 50 epochs, flips, max_det 1500, conf 0.001
+# EXP-001: yolo11n COCO, 640, flips, max_det 1500, conf 0.001.
+# ISS-006/CHG-010: Ultralytics `time` (hours) REPLACES `epochs` (re-estimated after epoch 1) and EarlyStopping
+# (patience 100) stops it; every YOLO run shares the same 2.1 h budget so EXP-001/002 differ only in size.
+BASE = merge_cfg(DEFAULT_CFG, yolo_args={'time': 2.1})
 
 RUNS = {
     # end-to-end check of the pipeline on 5 % of the data (debug-gpu, 20 min)
     'smoke': ('SMOKE_yolo11n', 'SMOKE', 'P0', 'smoke test (5 % train, 2 épocas)',
-              merge_cfg(BASE, epochs=2, fraction=0.05, yolo_args={'cache': False, 'workers': 4})),
+              merge_cfg(BASE, epochs=2, fraction=0.05, yolo_args={'cache': False, 'workers': 4, 'time': None})),
     'smoke_tv': ('SMOKE_retinanet', 'SMOKE', 'P0', 'smoke test torchvision (5 % train, 1 época)',
                  merge_cfg(BASE, family='tv', model='retinanet_r50_fpn_v2', epochs=1, fraction=0.05, batch=4,
                            tv_args={'workers': 4, 'eval_every': 1})),
     # P1: YOLO, model size (base: EXP-001)
-    'exp001': ('EXP-001_yolo11n', 'EXP-001', 'P1', 'YOLO11n COCO, 640, 50 ép. (baseline)', BASE),
-    # CHG-009: Ultralytics `time` (hours) caps training so the run finishes inside the reduced --time 2:30 (ISS-004);
-    # it only binds on a slow GPU, actual_epochs records it.
-    'exp002': ('EXP-002_yolo11s', 'EXP-002', 'P1', 'talla s', merge_cfg(BASE, model='yolo11s', yolo_args={'time': 2.1})),
+    'exp001': ('EXP-001_yolo11n', 'EXP-001', 'P1', 'YOLO11n COCO, 640, presupuesto 2,1 h (baseline)', BASE),
+    'exp002': ('EXP-002_yolo11s', 'EXP-002', 'P1', 'talla s', merge_cfg(BASE, model='yolo11s')),   # ran with time 2.1
     'exp003': ('EXP-003_yolo11m', 'EXP-003', 'P1', 'talla m', merge_cfg(BASE, model='yolo11m')),
     # P2: pretrained COCO vs from scratch (base: EXP-001, the cheapest size)
     'exp004': ('EXP-004_yolo11n_scratch', 'EXP-004', 'P2', 'desde cero (sin COCO)', merge_cfg(BASE, pretrained=False)),

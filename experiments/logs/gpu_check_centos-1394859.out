@@ -1,0 +1,33 @@
+
+The following sticky modules could not be reloaded:
+
+  1) apps
+host=r2n1.hpc.lan job=1394859 gpus=0
+Tue Nov 24 14:17:06 2026       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 545.23.08              Driver Version: 545.23.08    CUDA Version: 12.3     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA A100-PCIE-40GB          On  | 00000000:86:00.0 Off |                    0 |
+| N/A   21C    P0              30W / 250W |      4MiB / 40960MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|  No running processes found                                                           |
++---------------------------------------------------------------------------------------+
+python 3.13.5 | torch 2.6.0+cu124 | torchvision 0.21.0+cu124 | cuda runtime 12.4 | cudnn 90100
+GPU: NVIDIA A100-PCIE-40GB | capability (8, 0)
+20 conv 3x3 (16x3x640x640 -> 64): 0.842 s
+autocast fp16 ok: torch.float16
+torchvision.ops.nms en GPU ok: 721 cajas
+cv2.imread == rasterio (RGB<->BGR) en 20 tif
+ultralytics 8.4.218
+OK

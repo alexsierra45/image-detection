@@ -22,20 +22,20 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 | Entorno | Magerit: `.venv` con Python 3.13.5, torch 2.6.0+cu124, Ultralytics 8.4.218 (CHG-001). GPU *pendiente de verificar* (`slurm/gpu_check.sbatch`) |
 | Datos | Split por escena fijo (DEC-002): train 6838 / val 768 tiles (55 escenas). Export a YOLO en `cache/yolo` (CHG-002): 481 105 cajas, 7 descartadas, 44 344 recortadas al borde |
 | Métrica | Port 1:1 de la del profesor (CHG-003), validado: GT → mAP 1; versión rápida == referencia |
-| Mejor experimento | — (ninguno ejecutado) |
+| Mejor experimento | EXP-002 (YOLO11s): mAP@50 49,5 % en val, aunque con el factor épocas confundido (ISS-006) |
 | Referencia | Notebook del profesor (KerasCV YOLOv8-xs, 40 épocas, split aleatorio por tile): mAP 19,73 %, mRecall 21,07 %, mPrecision 37,37 %, mAccuracy 33,92 %. No comparable con nuestro split |
-| Próximo paso | En cola en standard-gpu desde el 2026-11-24 13:50: EXP-001 (1394533), EXP-002 (1394534), EXP-006 (1394535), EXP-007 (1394536). Smoke tests de YOLO y torchvision validados. Mientras tanto: notebook entregable y pipeline del informe |
+| Próximo paso | EXP-002 y EXP-006 terminados y validados (24/11). En cola (17:48): EXP-001 (standard-gpu, arranque estimado 26/11 02:43) y EXP-007 (standard-gpu-centos, 26/11 16:14). EXP-001 ya con el mismo presupuesto de 2,1 h que EXP-002 (CHG-010). Después: EXP-008 sobre EXP-002 |
 
 ## Índice de experimentos
 
 | ID | Fecha | Fase | Cambio respecto a la base | Base | mAP@50 | mRecall | mPrecision | mAcc | Run | Estado |
 |----|-------|------|---------------------------|------|--------|---------|------------|------|-----|--------|
-| EXP-001 | 2026-11-24 | P1 | YOLO11n COCO, 640, 50 épocas (baseline) | — | | | | | `EXP-001_yolo11n` | enviado (1394533) |
-| EXP-002 | — | P1 | Talla s | EXP-001 | | | | | `EXP-002_yolo11s` | enviado (1394534) |
+| EXP-001 | 2026-11-24 | P1 | YOLO11n COCO, 640, presupuesto 2,1 h (baseline, CHG-010) | — | | | | | `EXP-001_yolo11n` | enviado (1394533) |
+| EXP-002 | 2026-11-24 | P1 | Talla s (178 ép. con presupuesto 2,1 h, ISS-006) | EXP-001 | 49,52 | 61,98 | 7,82 | 8,51 | `EXP-002_yolo11s` | validado (1394534) |
 | EXP-003 | — | P1 | Talla m | EXP-001 | | | | | `EXP-003_yolo11m` | pendiente |
 | EXP-004 | — | P2 | Desde cero (sin COCO) | EXP-001 | | | | | `EXP-004_yolo11n_scratch` | pendiente |
 | EXP-005 | — | P3 | imgsz 1024 | mejor talla | | | | | `EXP-005_*_1024` | pendiente |
-| EXP-006 | — | P4 | SSD300-VGG16 COCO (torchvision) | — | | | | | `EXP-006_ssd300` | enviado (1394535) |
+| EXP-006 | 2026-11-24 | P4 | SSD300-VGG16 COCO (torchvision) | — | 15,96 | 28,63 | 7,97 | 2,82 | `EXP-006_ssd300` | validado (1394535) |
 | EXP-007 | — | P4 | RetinaNet-R50-FPN v2 COCO (torchvision) | — | | | | | `EXP-007_retinanet` | enviado (1394536) |
 | EXP-008 | — | P5 | Inferencia: conf de exportación, NMS, max_det, TTA | mejor | | | | | — | pendiente |
 
@@ -43,7 +43,36 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 
 ## Experimentos
 
-*(ninguno ejecutado todavía)*
+### EXP-002: YOLO11s (talla s)
+- **Fecha:** 2026-11-24 · **Fase:** P1 · **Base:** EXP-001 · **Estado:** ejecutado y validado (trabajo 1394534, L40S r2n7, standard-gpu-centos, 1 h 23 min)
+- **Hipótesis:** más capacidad que la n mejora la detección de objetos pequeños y de las clases raras (Bus, Truck).
+- **Cambio:** `model=yolo11s`. **No es un solo factor:** `time: 2.1` (CHG-009) hizo que Ultralytics recalculara las épocas (ISS-006).
+- **Fundamento:** escalado de profundidad y anchura de la familia YOLO11 [R5]: en COCO la s supera a la n en unos 7,5 pp de mAP50-95 (39,5 → 47,0, tabla de modelos de [R5]). Que eso se traslade a objetos pequeños de satélite es una hipótesis empírica.
+- **Configuración:** la de EXP-001 con `model=yolo11s`, más `time: 2.1`. Optimizador elegido por Ultralytics: AdamW lr 0,00125.
+- **Resultados** (run `EXP-002_yolo11s`, val de 768 tiles, conf 0.001, max_det 1500):
+  - mAP@50 **49,52 %** · mRecall 61,98 % · mPrecision 7,82 % · mAcc 8,51 %.
+  - AP por clase: Small car 75,45 · Bus 46,62 · Truck 13,52 · Building 62,50.
+  - Entrenamiento: **178 épocas** (EarlyStopping, patience 100); mejor época 78; 28,1 s/época.
+  - mAP50 interno de Ultralytics por época: 43,6 (ép. 10) · 51,3 (ép. 50) · **52,1 (ép. 78)** · 50,8 (ép. 120). Meseta desde la época 50; la val loss de clasificación toca fondo hacia la 78 y luego sube ligeramente (sobreajuste leve).
+  - mPrecision y mAcc son bajas porque se exportan 498 850 detecciones con conf ≥ 0.001; es lo esperado y se ajusta en EXP-008.
+  - Truck (13,5) es el cuello de botella: clase rara y confundible con Small car/Bus (IDEA-003).
+- **Comparación:** pendiente de EXP-001, que corre con el mismo presupuesto de 2,1 h (CHG-010).
+- **Conclusión:** muy por encima de SSD300 (EXP-006). La comparación de talla espera a EXP-001.
+- **Siguiente paso:** EXP-008 (umbral de exportación) sobre este run.
+
+### EXP-006: SSD300-VGG16 (torchvision, COCO)
+- **Fecha:** 2026-11-24 · **Fase:** P4 · **Base:** — (detector clásico de una etapa, referencia frente a YOLO) · **Estado:** ejecutado y validado (trabajo 1394535, L40S r2n7, standard-gpu-centos, 16 min)
+- **Hipótesis:** SSD con su entrada original de 300 px rinde mal en objetos pequeños: el tile 640 se reduce a 300 y una caja mediana de unos 23 px queda en unos 11 px.
+- **Cambio:** detector SSD300-VGG16 preentrenado en COCO, cabeza de clasificación para 4+1 clases; 24 épocas, batch 32, SGD lr 0,01 con warmup y coseno.
+- **Fundamento:** SSD [R2, §2.1] predice desde mapas de varias escalas. Su mapa más fino (38×38 en la entrada 300) usa anclas de escala 0,07 × 300 ≈ 21 px (torchvision, `ssd300_vgg16`), unos 45 px en el tile original: mayores que la mayoría de los objetos de xView (mediana de unos 23 px).
+- **Resultados** (run `EXP-006_ssd300`):
+  - mAP@50 **15,96 %** · mRecall 28,63 % · mPrecision 7,97 % · mAcc 2,82 %.
+  - AP: Small car 15,55 · Bus 0,17 · Truck 0,27 · Building 47,83.
+  - 24/24 épocas (`max_hours` no actuó); mejor época 20; 39 s/época incluida la evaluación.
+  - El mAP de val se estanca desde la época 12 (15,3 → 15,9) aunque la train loss sigue bajando: limita la resolución, no las épocas.
+  - Todas las imágenes llegan al tope de 1500 detecciones (1 152 000 = 768 × 1500).
+- **Conclusión:** se confirma la hipótesis. Solo Building, la clase de objetos grandes, se detecta razonablemente. SSD con entrada 300 no sirve para objetos de unos 20 px.
+- **Siguiente paso:** opcional, SSD con entrada 640 (`min_size`), si sobra cola.
 
 ---
 
@@ -176,7 +205,31 @@ Por ISS-004 y con autorización del usuario, se bajó con `scontrol update` el `
 - **En torchvision (`tv_args.max_hours`):** antes de cada época se comprueba si otra más cabría en el tope. Si no cabe, se evalúa esa época y se para.
 - **Efecto sobre las comparaciones:** EXP-007 pasa a 18 épocas. Su comparación con EXP-006 (24 épocas) se lee como «con presupuesto similar», no como igualdad de épocas.
 - **Comprobado** en el nodo de acceso: imports correctos y configuraciones de EXP-001/002/006/007 como se esperaba.
-- **Partición sin explotar:** la asociación de la cuenta incluye `standard-gpu-centos` (`r2n[1-2,7-9]`, con A100 en r2n1 y L40S en r2n7). Las notas globales del 2026-10-23 no la recogían. Su arranque estimado es el 26/11 12:45 (A100) o el 27/11 14:00 (L40S). *Pendiente:* comprobar que el venv funciona en esos nodos, que llevan otro sistema operativo.
+- **Partición sin explotar:** la asociación de la cuenta incluye `standard-gpu-centos` (`r2n[1-2,7-9]`, con A100 en r2n1 y L40S en r2n7). Las notas globales del 2026-10-23 no la recogían. Su arranque estimado era el 26/11 12:45 (A100) o el 27/11 14:00 (L40S).
+  - **El venv funciona en CentOS** (gpu_check, trabajo 1394859, `debug-gpu-centos`, A100 en r2n1, 2 CPU, 5 min; COMPLETED en 20 s): torch con cu124, AMP, NMS en GPU, cv2 == rasterio y Ultralytics, todo correcto. El aviso `sticky modules could not be reloaded: apps` es inofensivo, porque el venv lleva RPATH. En `debug-gpu-centos`, la QoS rechaza la forma de 4 CPU y 10 min (`QOSMaxCpuMinutesPerJobLimit`).
+  - **Las dos particiones a la vez no se pueden pedir:** `scontrol update Partition=standard-gpu,standard-gpu-centos` falla con «Multiple partition job request not supported when a partition is set in the association».
+  - **Cambio aplicado (con autorización del usuario):** EXP-002, EXP-006 y EXP-007 (1394534/5/6) pasan a `standard-gpu-centos`. EXP-001 se queda en `standard-gpu`, donde ya llegaba a tiempo (26/11 19:32).
+  - **Nuevas estimaciones (2026-11-24, 15:18):**
+
+    | Trabajo | Experimento | Partición | Arranque estimado |
+    |---|---|---|---|
+    | 1394534 | EXP-002 | standard-gpu-centos | 25/11 12:45 |
+    | 1394535 | EXP-006 | standard-gpu-centos | 25/11 15:16 |
+    | 1394536 | EXP-007 | standard-gpu-centos | 25/11 16:46 |
+    | 1394533 | EXP-001 | standard-gpu | 26/11 19:32 |
+
+    Antes se estimaban para el 30/11. Para EXP-001 en CentOS, `--test-only` da el 26/11 14:00. Se deja en `standard-gpu` para no depender de una sola partición.
+
+### CHG-010: presupuesto de tiempo común de 2,1 h para todos los YOLO (2026-11-24)
+- **Por qué:** ISS-006. EXP-002 entrenó con `time: 2.1`, que en Ultralytics sustituye a `epochs`. Por decisión del usuario (opción 1), los demás YOLO usan la misma regla para que EXP-001 y EXP-002 solo difieran en la talla.
+- **Cambio en `sweep.py`:**
+  - `BASE` incluye `yolo_args={'time': 2.1}`. Afecta a EXP-001 (en cola, 1394533; `sweep.py` se lee al arrancar), EXP-003, EXP-004 y EXP-005.
+  - `exp002` queda igual que como se ejecutó (hereda el `time` de `BASE`).
+  - El smoke pone `time: None` para seguir en 2 épocas.
+  - Los modelos de torchvision no usan `yolo_args`: no les afecta.
+- **Protocolo resultante:** las tallas se comparan a igual presupuesto de tiempo de entrenamiento (2,1 h en L40S, con EarlyStopping de patience 100), no a igual número de épocas. `epochs=50` del CSV ya no es el número real; el real está en `actual_epochs`.
+- **Recursos:** EXP-001 tiene `--time 3:00`, suficiente para 2,1 h de entrenamiento más la predicción de val.
+- **Comprobado** en el nodo de acceso (solo imports): smoke `time=None`; exp001/002/003/004 y EXP-005 con `time=2.1`.
 
 ---
 
@@ -226,6 +279,17 @@ Probablemente Codabench usa el mismo código. Por eso `to_submission` escribe si
 - **Por qué es un problema:** va contra la regla del proyecto, que pide ejecutar los notebooks solo dentro de SLURM. El usuario lo interrumpió.
 - **Limpieza:** se borró la copia `nb_smoke_test.ipynb`; no quedan procesos.
 - **Regla en adelante:** el notebook solo se valida en un trabajo de SLURM, con autorización.
+
+### ISS-006: el tope `time` de Ultralytics cambia el número de épocas de EXP-002 · resuelta (→ CHG-010)
+- **Qué pasó:** CHG-009 añadió `time: 2.1` a EXP-002 pensando que solo cortaría el entrenamiento si la GPU era lenta. En Ultralytics 8.4, `time` **sustituye** a `epochs`: tras la primera época recalcula `epochs = ceil(time·3600 / s_por_época)` (`ultralytics/engine/trainer.py`, línea 695), unas 270 épocas en la L40S. El entrenamiento paró por EarlyStopping (patience 100) en la época 178, con la mejor en la 78.
+- **Consecuencia:** EXP-002 difiere de EXP-001 (50 épocas) en talla **y** en épocas y calendario de lr (el lr lineal decae sobre unas 270 épocas, no sobre 50). La comparación de talla deja de ser de un solo factor.
+- **Magnitud estimada** (mAP50 interno de Ultralytics, `results.csv`): 51,3 en la época 50 frente a 52,1 en la 78. Menos de 1 pp, pero con otro calendario de lr que a 50 épocas habría terminado decayendo.
+- **Error de lectura:** la documentación de CHG-009 era incorrecta («solo actúa si la GPU es lenta»).
+- **Opciones** (EXP-001 aún no ha arrancado, y `sweep.py` se lee al ejecutarse):
+  1. Dar a EXP-001 también `time: 2.1` → misma regla de parada; el factor pasa a ser «talla con igual presupuesto de tiempo».
+  2. Dejar EXP-001 en 50 épocas y reentrenar EXP-002 sin `time` (otra hora de GPU y otra cola).
+  3. Dejarlo así y declarar la comparación confundida en el informe.
+- **Decisión del usuario (2026-11-24):** opción 1, aplicada en CHG-010.
 
 ---
 

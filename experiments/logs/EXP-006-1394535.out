@@ -1,0 +1,75 @@
+
+The following sticky modules could not be reloaded:
+
+  1) apps
+host=r2n7.hpc.lan job=1394535 gres=3 commit=e6a5ed5 start=2026-11-24T14:33:59+00:00
+cmd: python sweep.py exp006
+name, memory.total [MiB], driver_version
+NVIDIA L40S, 46068 MiB, 545.23.08
+=== EXP-006_ssd300 (EXP-006) SSD300-VGG16 COCO, entrada 300 (original)
+{
+ "family": "tv",
+ "model": "ssd300_vgg16",
+ "pretrained": true,
+ "imgsz": 640,
+ "epochs": 24,
+ "batch": 32,
+ "seed": 0,
+ "fraction": 1.0,
+ "data": "xview_det.yaml",
+ "yolo_args": {
+  "optimizer": "auto",
+  "cos_lr": false,
+  "close_mosaic": 10,
+  "patience": 100,
+  "flipud": 0.5,
+  "workers": 10,
+  "cache": "ram"
+ },
+ "tv_args": {
+  "lr": 0.01,
+  "momentum": 0.9,
+  "weight_decay": 0.0001,
+  "warmup_iters": 1000,
+  "workers": 10,
+  "min_size": null,
+  "anchor_scales": null,
+  "eval_every": 2,
+  "max_hours": 1.4
+ },
+ "infer": {
+  "conf": 0.001,
+  "iou": 0.7,
+  "max_det": 1500,
+  "augment": false
+ }
+}
+/media/beegfs/home/y404/y404034/image-detection/.venv/lib/python3.13/site-packages/torch/optim/lr_scheduler.py:227: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+epoch 1/24 {'epoch': 1, 'lr': 0.0021, 'train_time_s': 31.1, 'train_bbox_regression': 2.3342, 'train_classification': 4.0667, 'train_loss': 6.4009, 'val_bbox_regression': 2.0166, 'val_classification': 2.5951, 'val_loss': 4.6117}
+epoch 2/24 {'epoch': 2, 'lr': 0.0043, 'train_time_s': 28.1, 'train_bbox_regression': 1.9455, 'train_classification': 2.4676, 'train_loss': 4.4131, 'val_bbox_regression': 1.9349, 'val_classification': 2.4689, 'val_loss': 4.4038, 'val_mAP50': 0.1021, 'val_mean_recall': 0.2271, 'val_mean_precision': 0.2181}
+epoch 3/24 {'epoch': 3, 'lr': 0.0064, 'train_time_s': 28.4, 'train_bbox_regression': 1.8372, 'train_classification': 2.3768, 'train_loss': 4.214, 'val_bbox_regression': 1.82, 'val_classification': 2.3868, 'val_loss': 4.2068}
+epoch 4/24 {'epoch': 4, 'lr': 0.0085, 'train_time_s': 28.8, 'train_bbox_regression': 1.7904, 'train_classification': 2.333, 'train_loss': 4.1234, 'val_bbox_regression': 1.7779, 'val_classification': 2.3534, 'val_loss': 4.1313, 'val_mAP50': 0.123, 'val_mean_recall': 0.2562, 'val_mean_precision': 0.417}
+epoch 5/24 {'epoch': 5, 'lr': 0.01, 'train_time_s': 28.3, 'train_bbox_regression': 1.73, 'train_classification': 2.2924, 'train_loss': 4.0224, 'val_bbox_regression': 1.7255, 'val_classification': 2.3248, 'val_loss': 4.0504}
+epoch 6/24 {'epoch': 6, 'lr': 0.0099, 'train_time_s': 28.5, 'train_bbox_regression': 1.6809, 'train_classification': 2.2596, 'train_loss': 3.9405, 'val_bbox_regression': 1.7467, 'val_classification': 2.332, 'val_loss': 4.0787, 'val_mAP50': 0.1297, 'val_mean_recall': 0.2606, 'val_mean_precision': 0.4164}
+epoch 7/24 {'epoch': 7, 'lr': 0.0097, 'train_time_s': 28.6, 'train_bbox_regression': 1.6485, 'train_classification': 2.2395, 'train_loss': 3.888, 'val_bbox_regression': 1.6975, 'val_classification': 2.297, 'val_loss': 3.9946}
+epoch 8/24 {'epoch': 8, 'lr': 0.0093, 'train_time_s': 28.0, 'train_bbox_regression': 1.61, 'train_classification': 2.2166, 'train_loss': 3.8266, 'val_bbox_regression': 1.6839, 'val_classification': 2.2741, 'val_loss': 3.958, 'val_mAP50': 0.1381, 'val_mean_recall': 0.2634, 'val_mean_precision': 0.2265}
+epoch 9/24 {'epoch': 9, 'lr': 0.0088, 'train_time_s': 28.4, 'train_bbox_regression': 1.5775, 'train_classification': 2.2041, 'train_loss': 3.7816, 'val_bbox_regression': 1.6494, 'val_classification': 2.2838, 'val_loss': 3.9332}
+epoch 10/24 {'epoch': 10, 'lr': 0.0082, 'train_time_s': 73.5, 'train_bbox_regression': 1.551, 'train_classification': 2.1901, 'train_loss': 3.7411, 'val_bbox_regression': 1.7173, 'val_classification': 2.2819, 'val_loss': 3.9992, 'val_mAP50': 0.1408, 'val_mean_recall': 0.2713, 'val_mean_precision': 0.3149}
+epoch 11/24 {'epoch': 11, 'lr': 0.0076, 'train_time_s': 28.5, 'train_bbox_regression': 1.5247, 'train_classification': 2.1754, 'train_loss': 3.7001, 'val_bbox_regression': 1.6268, 'val_classification': 2.262, 'val_loss': 3.8887}
+epoch 12/24 {'epoch': 12, 'lr': 0.0069, 'train_time_s': 28.8, 'train_bbox_regression': 1.4928, 'train_classification': 2.16, 'train_loss': 3.6528, 'val_bbox_regression': 1.6007, 'val_classification': 2.2517, 'val_loss': 3.8524, 'val_mAP50': 0.1528, 'val_mean_recall': 0.2827, 'val_mean_precision': 0.0267}
+epoch 13/24 {'epoch': 13, 'lr': 0.0061, 'train_time_s': 28.9, 'train_bbox_regression': 1.4747, 'train_classification': 2.1506, 'train_loss': 3.6253, 'val_bbox_regression': 1.6227, 'val_classification': 2.2616, 'val_loss': 3.8843}
+epoch 14/24 {'epoch': 14, 'lr': 0.0053, 'train_time_s': 28.7, 'train_bbox_regression': 1.4508, 'train_classification': 2.1408, 'train_loss': 3.5916, 'val_bbox_regression': 1.6137, 'val_classification': 2.2435, 'val_loss': 3.8573, 'val_mAP50': 0.1536, 'val_mean_recall': 0.2799, 'val_mean_precision': 0.1017}
+epoch 15/24 {'epoch': 15, 'lr': 0.0045, 'train_time_s': 28.8, 'train_bbox_regression': 1.434, 'train_classification': 2.1313, 'train_loss': 3.5653, 'val_bbox_regression': 1.5988, 'val_classification': 2.2351, 'val_loss': 3.8339}
+epoch 16/24 {'epoch': 16, 'lr': 0.0037, 'train_time_s': 28.9, 'train_bbox_regression': 1.4169, 'train_classification': 2.1193, 'train_loss': 3.5362, 'val_bbox_regression': 1.6119, 'val_classification': 2.2333, 'val_loss': 3.8453, 'val_mAP50': 0.1513, 'val_mean_recall': 0.2774, 'val_mean_precision': 0.2515}
+epoch 17/24 {'epoch': 17, 'lr': 0.0029, 'train_time_s': 28.8, 'train_bbox_regression': 1.4007, 'train_classification': 2.1121, 'train_loss': 3.5128, 'val_bbox_regression': 1.5924, 'val_classification': 2.2298, 'val_loss': 3.8222}
+epoch 18/24 {'epoch': 18, 'lr': 0.0022, 'train_time_s': 28.9, 'train_bbox_regression': 1.3872, 'train_classification': 2.104, 'train_loss': 3.4912, 'val_bbox_regression': 1.5811, 'val_classification': 2.2379, 'val_loss': 3.819, 'val_mAP50': 0.1571, 'val_mean_recall': 0.2836, 'val_mean_precision': 0.1002}
+epoch 19/24 {'epoch': 19, 'lr': 0.0016, 'train_time_s': 28.7, 'train_bbox_regression': 1.375, 'train_classification': 2.1003, 'train_loss': 3.4754, 'val_bbox_regression': 1.5828, 'val_classification': 2.2317, 'val_loss': 3.8145}
+epoch 20/24 {'epoch': 20, 'lr': 0.001, 'train_time_s': 28.7, 'train_bbox_regression': 1.359, 'train_classification': 2.0935, 'train_loss': 3.4525, 'val_bbox_regression': 1.5738, 'val_classification': 2.2273, 'val_loss': 3.8011, 'val_mAP50': 0.1595, 'val_mean_recall': 0.2863, 'val_mean_precision': 0.0797}
+epoch 21/24 {'epoch': 21, 'lr': 0.0006, 'train_time_s': 28.3, 'train_bbox_regression': 1.3523, 'train_classification': 2.0889, 'train_loss': 3.4412, 'val_bbox_regression': 1.5769, 'val_classification': 2.2295, 'val_loss': 3.8064}
+epoch 22/24 {'epoch': 22, 'lr': 0.0003, 'train_time_s': 28.9, 'train_bbox_regression': 1.3464, 'train_classification': 2.0847, 'train_loss': 3.4312, 'val_bbox_regression': 1.5707, 'val_classification': 2.2276, 'val_loss': 3.7983, 'val_mAP50': 0.1589, 'val_mean_recall': 0.2865, 'val_mean_precision': 0.1044}
+epoch 23/24 {'epoch': 23, 'lr': 0.0001, 'train_time_s': 28.5, 'train_bbox_regression': 1.3424, 'train_classification': 2.0847, 'train_loss': 3.427, 'val_bbox_regression': 1.57, 'val_classification': 2.2249, 'val_loss': 3.7949}
+epoch 24/24 {'epoch': 24, 'lr': 0.0, 'train_time_s': 28.6, 'train_bbox_regression': 1.3443, 'train_classification': 2.0828, 'train_loss': 3.4271, 'val_bbox_regression': 1.5719, 'val_classification': 2.226, 'val_loss': 3.7979, 'val_mAP50': 0.159, 'val_mean_recall': 0.2862, 'val_mean_precision': 0.1176}
+VAL EXP-006_ssd300: mAP50 0.1595 | mAcc 0.0282 | mPrec 0.0797 | mRec 0.2863 | AP {'Small car': 0.1555, 'Bus': 0.0017, 'Truck': 0.0027, 'Building': 0.4783}
+RUN DONE EXP-006_ssd300 in 955 s
+end=2026-11-24T14:49:58+00:00 exit=0

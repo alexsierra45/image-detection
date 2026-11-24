@@ -1,0 +1,38 @@
+\begin{frame}{Resultado final}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.38\textwidth}
+      \begin{itemize}
+        \item Modelo: \res{final-model} (\res{final-exp}), entrada \res{final-imgsz} px, \res{final-epochs} épocas
+        \item Validación: mAP@50 \textbf{\res{final-map50}}; Mean Recall \res{final-mean-rec}
+        \item Codabench (test): mAP@50 \textbf{\res{cb-final-map50}}
+        \item \todoslot{clase más difícil según la figura}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \begin{figure}
+        \centering
+        \safegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figures/pr_curves.png}{Curvas PR por clase}
+        \caption{\footnotesize \figcaptionshort{pr_curves}}
+      \end{figure}
+    \end{column}
+  \end{columns}
+  \speakernote{1}{\todoslot{qué decir}}
+\end{frame}
+
+\begin{frame}{Ejemplos de validación}
+  \begin{figure}
+    \centering
+    \safegraphics[width=\textwidth,height=0.66\textheight,keepaspectratio]{figures/examples.png}{Ejemplos}
+    \caption{\footnotesize \figcaptionshort{examples}}
+  \end{figure}
+  \speakernote{0.5}{\todoslot{qué se ve: falsos positivos, objetos cortados por el borde, edificios agrupados}}
+\end{frame}
+
+\begin{frame}{Matriz de confusión}
+  \begin{figure}
+    \centering
+    \safegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/confusion.png}{Matriz de confusión}
+    \caption{\footnotesize \figcaptionshort{confusion}}
+  \end{figure}
+  \speakernote{1}{\todoslot{el error dominante: ¿objetos no detectados (columna BACKGROUND) o falsos positivos? ¿se confunden Bus y Truck entre sí?}}
+\end{frame}

@@ -1,0 +1,26 @@
+\section{Objetivo y datos}
+El objetivo es detectar, con cajas alineadas con los ejes, cuatro clases (Small car, Bus, Truck y Building) en tiles de 640$\times$640 px de imágenes WorldView-3 con 0,3 m/px [1]. Hay \res{data-n-images} tiles anotados, procedentes de \res{data-n-scenes} escenas, con \res{data-n-boxes} cajas, y \res{data-n-test} tiles de test sin anotaciones que se evalúan en Codabench.
+
+\paragraph{Dificultades.} La Figura~\ref{fig:dataset} resume las dos que condicionan el diseño:
+\begin{itemize}
+  \item \textbf{Tamaño.} Los objetos son muy pequeños: la mediana del lado (raíz del área) es de \res{data-box-side-median} px, y la de Small car, \res{data-side-smallcar} px. El \res{data-small-pct}\,\% de las cajas está por debajo de los 32 px que COCO considera objeto pequeño.
+  \item \textbf{Desbalance y densidad.} Hay \res{data-imbalance-building-bus} cajas de Building por cada una de Bus. Cada tile tiene una media de \res{data-obj-mean} objetos, con un percentil 99 de \res{data-obj-p99} y un máximo de \res{data-obj-max}.
+\end{itemize}
+Además, \res{data-clipped} cajas del GT se salen del tile (se anotaron sobre la escena completa) y \res{data-dropped} quedan degeneradas al recortarlas.
+
+\begin{figure}[t]
+  \centering
+  \safegraphics[width=\linewidth]{figures/dataset.png}{Cajas por clase y tamaño}
+  \caption{\figcaption{dataset}}
+  \label{fig:dataset}
+\end{figure}
+
+\paragraph{Protocolo.} Todos los experimentos siguen el mismo procedimiento:
+\begin{itemize}
+  \item \textbf{Validación agrupada por escena.} Se reserva el 10\,\% de las escenas (\res{data-n-val-scenes}), lo que da \res{data-n-train} tiles de entrenamiento y \res{data-n-val} de validación. Las escenas de validación se eligen entre 200 barajados con semilla fija, quedándonos con el que deja todas las clases más cerca del 10\,\%; en esa elección solo intervienen las etiquetas. Con el split aleatorio por tile del notebook de ejemplo, los tiles vecinos de una misma escena quedarían a ambos lados y la validación sería optimista. En cambio, train y test del challenge no comparten escenas.
+  \item \textbf{Métrica.} Se usa la del challenge, portada del notebook del profesor y verificada contra el original: AP por clase estilo VOC [5] con IoU $>$ 0,5. El mAP@50 decide; también se reportan Mean Recall, Mean Precision y Mean Accuracy.
+  \item \textbf{Exportación ordenada.} El evaluador de referencia ordena las cajas por confianza pero no sus confianzas, así que, si las detecciones no llegan ordenadas, quedan desalineadas. Por eso siempre las exportamos ordenadas.
+  \item \textbf{Cajas del GT.} Las cajas se recortan al tile para entrenar, pero se evalúa con el GT original, igual que en Codabench.
+  \item \textbf{Inferencia común.} Confianza mínima 0,001, NMS con IoU 0,7 y como máximo 1500 detecciones por imagen.
+  \item \textbf{Test.} El de Codabench solo se usa para el envío final.
+\end{itemize}

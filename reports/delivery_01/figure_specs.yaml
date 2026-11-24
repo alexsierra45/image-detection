@@ -1,0 +1,87 @@
+# Curated figures of delivery 1, redrawn from experiments/ with plot_utils.py (same style as the notebook), English
+# labels, PNG: overleaf/delivery_01/figures/<id>.png. Captions (caption_es) are document text, in Spanish.
+# Selection is fixed here before looking at the results: all the models of the delivery, validation split only.
+
+- id: dataset
+  type: dataset
+  layout: full
+  caption_es: "Split de entrenamiento: cajas por clase (escala logarítmica) y tamaño de las cajas (raíz del área, en píxeles); la línea punteada marca 32 px, el límite de objeto pequeño de COCO."
+  caption_slides_es: "Cajas por clase (log) y tamaño de caja; punteado: 32 px."
+
+- id: metric_bars
+  type: metric_bars
+  select:
+    runs:
+      - {model: ssd, label: "SSD300"}
+      - {model: retinanet, label: "RetinaNet"}
+      - {model: yolo-n, label: "YOLO11n"}
+      - {model: yolo-s, label: "YOLO11s"}
+  layout: full
+  caption_es: "Las cuatro métricas del challenge en validación para los cuatro detectores (un run cada uno, misma inferencia: conf 0,001, 1500 detecciones por imagen)."
+  caption_slides_es: "Métricas del challenge en validación (conf 0,001)."
+
+- id: class_ap
+  type: class_ap
+  select:
+    runs:
+      - {model: ssd, label: "SSD300"}
+      - {model: retinanet, label: "RetinaNet"}
+      - {model: yolo-n, label: "YOLO11n"}
+      - {model: yolo-s, label: "YOLO11s"}
+  layout: full
+  caption_es: "AP@50 de validación por clase para los cuatro detectores."
+  caption_slides_es: "AP@50 de validación por clase."
+
+- id: losses
+  type: losses
+  select:
+    runs:
+      - {model: ssd, label: "SSD300"}
+      - {model: retinanet, label: "RetinaNet"}
+      - {model: yolo-n, label: "YOLO11n"}
+      - {model: yolo-s, label: "YOLO11s"}
+  layout: full
+  caption_es: "Pérdida total de entrenamiento (discontinua) y de validación (continua) por época. Cada familia tiene su propia pérdida (YOLO: caja + clase + DFL; torchvision: clasificación + regresión), así que las escalas no son comparables entre paneles."
+  caption_slides_es: "Pérdida de train (discontinua) y validación (continua)."
+
+- id: map_curves
+  type: map_curves
+  select:
+    runs:
+      - {model: ssd, label: "SSD300"}
+      - {model: retinanet, label: "RetinaNet"}
+      - {model: yolo-n, label: "YOLO11n"}
+      - {model: yolo-s, label: "YOLO11s"}
+  layout: full
+  caption_es: "mAP@50 de validación por época. En YOLO es el de Ultralytics (interpolación COCO y cajas recortadas); en SSD y RetinaNet, el del challenge, calculado cada 2 épocas."
+  caption_slides_es: "mAP@50 de validación por época."
+
+- id: conf_sweep
+  type: conf_sweep
+  select: {model: yolo-s}          # se cambia al modelo final elegido (EXP-008)
+  layout: full
+  caption_es: "Métricas del challenge en validación según el umbral de confianza de exportación, con un máximo de 1500 detecciones por imagen y sin reentrenar (EXP-008)."
+  caption_slides_es: "Métricas de validación según el umbral de exportación."
+
+- id: pr_curves
+  type: pr_curves
+  select: {model: yolo-s}          # modelo final
+  layout: half
+  caption_es: "Curvas precisión-recall de validación por clase del modelo final, con la métrica del challenge."
+  caption_slides_es: "Curvas PR de validación por clase."
+
+- id: examples
+  type: examples
+  select: {model: yolo-s, n: 2, seed: 0}
+  options: {conf: 0.25}
+  layout: full
+  caption_es: "Dos tiles de validación elegidos al azar con semilla fija: anotaciones (blanco) y detecciones del modelo final con confianza de al menos 0,25 (color por clase)."
+  caption_slides_es: "Anotaciones (blanco) y detecciones con confianza de al menos 0,25."
+
+- id: confusion                    # SIEMPRE: diapositiva propia justo antes de las conclusiones (DEC-012 de recognition)
+  type: confusion
+  select: {model: yolo-s}          # modelo final
+  options: {conf: 0.25}
+  layout: half
+  caption_es: "Matriz de confusión de detección del modelo final en validación (filas = anotación, normalizada por filas), con las detecciones de confianza de al menos 0,25. La fila BACKGROUND son los falsos positivos y la columna BACKGROUND, los objetos no detectados."
+  caption_slides_es: "Validación, normalizada por filas; conf de al menos 0,25."

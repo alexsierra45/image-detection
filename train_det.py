@@ -19,6 +19,7 @@ import numpy as np
 from filelock import FileLock
 
 import det_metrics
+from plot_utils import input_size
 from xview_det import CATEGORIES, DATA, ROOT, YOLO_DIR, get_split, load_annotations
 
 EXP_DIR = ROOT / 'experiments'
@@ -44,7 +45,8 @@ DEFAULT_CFG = {
                   'workers': 10, 'cache': 'ram'},
     # torchvision training hyper-parameters
     'tv_args': {'lr': 0.01, 'momentum': 0.9, 'weight_decay': 1e-4, 'warmup_iters': 1000, 'workers': 10,
-                'min_size': None, 'anchor_scales': None, 'eval_every': 2},
+                'min_size': None, 'anchor_scales': None, 'eval_every': 2,
+                'max_hours': None},          # wall-time guard: stop and evaluate before SLURM kills the job (CHG-009)
     # inference used for val metrics and for the submission
     'infer': {'conf': 0.001, 'iou': 0.7, 'max_det': 1500, 'augment': False},
 }
@@ -161,7 +163,7 @@ def run(run_id, exp_id, phase, change, cfg, notes='', skip_done=True):
         best_epoch = int(history[i]['epoch'])
     row = {
         'id': run_id, 'exp_id': exp_id, 'phase': phase, 'change': change, 'family': cfg['family'], 'model': cfg['model'],
-        'pretrained': cfg['pretrained'], 'imgsz': cfg['imgsz'], 'epochs': cfg['epochs'], 'actual_epochs': len(history),
+        'pretrained': cfg['pretrained'], 'imgsz': input_size(cfg), 'epochs': cfg['epochs'], 'actual_epochs': len(history),
         'best_epoch': best_epoch,
         'mAP50': round(m['mAP50'], 5), 'mean_accuracy': round(m['mean_accuracy'], 5),
         'mean_precision': round(m['mean_precision'], 5), 'mean_recall': round(m['mean_recall'], 5),

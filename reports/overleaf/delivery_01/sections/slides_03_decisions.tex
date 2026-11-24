@@ -1,0 +1,67 @@
+% Decisiones de la entrega 1 (hipótesis -> evidencia -> resultado -> decisión). Cifras solo con \res{}.
+
+\begin{frame}{Decisión 1: ¿qué familia de detector?}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.38\textwidth}
+      \begin{itemize}
+        \item \textbf{Hipótesis}: con objetos de $\sim$\res{data-box-side-median} px gana el detector que conserve más resolución efectiva
+        \item \textbf{Evidencia}: mAP@50 de validación: SSD \res{ssd-map50}, RetinaNet \res{retinanet-map50}, YOLO11n \res{yolo-n-map50}
+        \item \textbf{Resultado}: \todoslot{interpretación con el IC del bootstrap: \res{cmp-retinanet-delta} pp [\res{cmp-retinanet-ci-lo}; \res{cmp-retinanet-ci-hi}]}
+      \end{itemize}
+      \vspace{0.2cm}
+      \decisionblock{\todoslot{familia elegida y por qué}}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \begin{figure}
+        \centering
+        \safegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figures/metric_bars.png}{Métricas del challenge}
+        \caption{\footnotesize \figcaptionshort{metric_bars}}
+      \end{figure}
+    \end{column}
+  \end{columns}
+  \speakernote{1.5}{\todoslot{qué decir: SSD a 300 px reduce los coches a unos 6 px; RetinaNet a 800 px los agranda; YOLO trabaja a 640 con stride 8}}
+\end{frame}
+
+\begin{frame}{Decisión 2: ¿talla n o s de YOLO11?}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.38\textwidth}
+      \begin{itemize}
+        \item \textbf{Hipótesis}: más capacidad ayuda a separar Bus y Truck, que son clases raras y parecidas
+        \item \textbf{Evidencia}: mAP@50 \res{yolo-n-map50} (n) frente a \res{yolo-s-map50} (s); AP de Truck \res{yolo-n-ap-truck} frente a \res{yolo-s-ap-truck}
+        \item \textbf{Resultado}: \todoslot{$\Delta$ = \res{cmp-size-delta} pp, IC 95\,\% [\res{cmp-size-ci-lo}; \res{cmp-size-ci-hi}]}
+      \end{itemize}
+      \vspace{0.2cm}
+      \decisionblock{\todoslot{talla elegida}}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \begin{figure}
+        \centering
+        \safegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figures/class_ap.png}{AP por clase}
+        \caption{\footnotesize \figcaptionshort{class_ap}}
+      \end{figure}
+    \end{column}
+  \end{columns}
+  \speakernote{1}{\todoslot{qué decir}}
+\end{frame}
+
+\begin{frame}{Decisión 3: umbral de confianza del envío}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.38\textwidth}
+      \begin{itemize}
+        \item \textbf{Hipótesis}: el mAP@50 premia exportar muchas detecciones, mientras que Mean Precision y Mean Accuracy cuentan cada falso positivo
+        \item \textbf{Evidencia}: \todoslot{barrido del umbral sobre validación, sin reentrenar}
+        \item \textbf{Resultado}: \todoslot{...}
+      \end{itemize}
+      \vspace{0.2cm}
+      \decisionblock{\todoslot{umbral del envío y qué métrica se prioriza}}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \begin{figure}
+        \centering
+        \safegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figures/conf_sweep.png}{Métricas según el umbral}
+        \caption{\footnotesize \figcaptionshort{conf_sweep}}
+      \end{figure}
+    \end{column}
+  \end{columns}
+  \speakernote{1}{\todoslot{qué decir}}
+\end{frame}

@@ -1,0 +1,30 @@
+% Resultado final (~1 min): recall por clase. Después, SIEMPRE, la matriz de confusión sola, justo antes de las
+% conclusiones (DEC-012; check_bundle.py lo comprueba).
+\begin{frame}{Resultado final}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.35\textwidth}
+      \begin{itemize}
+        \item Mean recall: \textbf{\res{best-mean-recall}}
+        \item Accuracy: \res{best-val-acc}
+        \item \todoslot{clases que mejoran / siguen difíciles}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.6\textwidth}
+      \begin{figure}
+        \centering
+        \safegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figures/per_class_recall.png}{Recall por clase}
+        \caption{\footnotesize \todoslot{pie de figura}}
+      \end{figure}
+    \end{column}
+  \end{columns}
+  \speakernote{1}{\todoslot{qué decir}}
+\end{frame}
+
+\begin{frame}{Matriz de confusión}
+  \begin{figure}
+    \centering
+    \safegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/confusion.png}{Matriz de confusión}
+    \caption{\footnotesize \figcaptionshort{confusion}}
+  \end{figure}
+  \speakernote{1}{\todoslot{qué pares de clases se confunden y por qué}}
+\end{frame}

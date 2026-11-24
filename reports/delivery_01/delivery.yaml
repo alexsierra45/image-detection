@@ -1,0 +1,36 @@
+# Delivery 1: single-stage detectors on xview_detection (LOGBOOK DEC-003..005, EXP-001 -> EXP-008).
+# Every number in the documents comes from experiments/ through the model keys below (scripts/build_results.py).
+number: 1
+title_es: "Detectores de una etapa para objetos en imágenes de satélite"
+short_title_es: "Detección en xView (1 etapa)"
+subtitle_es: "Entrega 1: YOLO, SSD y RetinaNet"
+date: auto
+baseline_experiment: EXP-001
+final_experiment: null           # se fija tras EXP-001..007 con el mAP@50 de validación (nunca con Codabench)
+
+format: {metric: 3, pct: 1, pp: 1}
+
+# key -> run id (experiments.csv). Keys are used as \res{<key>-map50}, \res{<key>-ap-truck}, ...
+models:
+  yolo-n: EXP-001_yolo11n
+  yolo-s: EXP-002_yolo11s
+  ssd: EXP-006_ssd300
+  retinanet: EXP-007_retinanet
+  # final: <run id del modelo elegido>
+table_models: [ssd, retinanet, yolo-n, yolo-s]
+
+deltas:
+  - {key: gain-size, a: yolo-s, b: yolo-n, metric: mAP50}
+  - {key: gain-yolo-ssd, a: yolo-n, b: ssd, metric: mAP50}
+  - {key: gain-yolo-retinanet, a: yolo-n, b: retinanet, metric: mAP50}
+
+comparisons:                      # tools/compare.py <base> <new> -> experiments/compare/
+  - {key: cmp-size, base: yolo-n, new: yolo-s}
+  - {key: cmp-retinanet, base: retinanet, new: yolo-n}
+
+infer_sweeps: []                  # EXP-008: [{key: sub, run: <final>, conf: <umbral elegido>}]
+codabench: []                     # [{key: cb-final, exp: EXP-0NN, mAP50: ..., mean_accuracy: ..., mean_precision: ..., mean_recall: ..., source: "leaderboard 2026-11-2X"}]
+
+key_messages_es:
+  - "Objetos muy pequeños (mediana ~23 px de lado) y densos (hasta 1029 por tile): la resolución efectiva manda."
+  - "Mismo protocolo para todos: split por escena, métrica del challenge, misma inferencia."

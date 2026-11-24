@@ -1,0 +1,21 @@
+% >>> ARCHIVO GENERADO por scripts/build_figures.py. Se sobrescribe siempre (se carga desde results_macros.tex). <<<
+\renewcommand{\figcaption}[1]{\ifcsname figcap@#1\endcsname\csname figcap@#1\endcsname\else\textcolor{red}{\textbf{[??caption \detokenize{#1}]}}\fi}
+\providecommand{\figcaptionshort}[1]{\ifcsname figcapshort@#1\endcsname\csname figcapshort@#1\endcsname\else\figcaption{#1}\fi}
+\expandafter\def\csname figcap@dataset\endcsname{Split de entrenamiento: cajas por clase (escala logarítmica) y tamaño de las cajas (raíz del área, en píxeles); la línea punteada marca 32 px, el límite de objeto pequeño de COCO.}
+\expandafter\def\csname figcapshort@dataset\endcsname{Cajas por clase (log) y tamaño de caja; punteado: 32 px.}
+\expandafter\def\csname figcap@metric_bars\endcsname{Las cuatro métricas del challenge en validación para los cuatro detectores (un run cada uno, misma inferencia: conf 0,001, 1500 detecciones por imagen).}
+\expandafter\def\csname figcapshort@metric_bars\endcsname{Métricas del challenge en validación (conf 0,001).}
+\expandafter\def\csname figcap@class_ap\endcsname{AP@50 de validación por clase para los cuatro detectores.}
+\expandafter\def\csname figcapshort@class_ap\endcsname{AP@50 de validación por clase.}
+\expandafter\def\csname figcap@losses\endcsname{Pérdida total de entrenamiento (discontinua) y de validación (continua) por época. Cada familia tiene su propia pérdida (YOLO: caja + clase + DFL; torchvision: clasificación + regresión), así que las escalas no son comparables entre paneles.}
+\expandafter\def\csname figcapshort@losses\endcsname{Pérdida de train (discontinua) y validación (continua).}
+\expandafter\def\csname figcap@map_curves\endcsname{mAP@50 de validación por época. En YOLO es el de Ultralytics (interpolación COCO y cajas recortadas); en SSD y RetinaNet, el del challenge, calculado cada 2 épocas.}
+\expandafter\def\csname figcapshort@map_curves\endcsname{mAP@50 de validación por época.}
+\expandafter\def\csname figcap@conf_sweep\endcsname{Métricas del challenge en validación según el umbral de confianza de exportación, con un máximo de 1500 detecciones por imagen y sin reentrenar (EXP-008).}
+\expandafter\def\csname figcapshort@conf_sweep\endcsname{Métricas de validación según el umbral de exportación.}
+\expandafter\def\csname figcap@pr_curves\endcsname{Curvas precisión-recall de validación por clase del modelo final, con la métrica del challenge.}
+\expandafter\def\csname figcapshort@pr_curves\endcsname{Curvas PR de validación por clase.}
+\expandafter\def\csname figcap@examples\endcsname{Dos tiles de validación elegidos al azar con semilla fija: anotaciones (blanco) y detecciones del modelo final con confianza de al menos 0,25 (color por clase).}
+\expandafter\def\csname figcapshort@examples\endcsname{Anotaciones (blanco) y detecciones con confianza de al menos 0,25.}
+\expandafter\def\csname figcap@confusion\endcsname{Matriz de confusión de detección del modelo final en validación (filas = anotación, normalizada por filas), con las detecciones de confianza de al menos 0,25. La fila BACKGROUND son los falsos positivos y la columna BACKGROUND, los objetos no detectados.}
+\expandafter\def\csname figcapshort@confusion\endcsname{Validación, normalizada por filas; conf de al menos 0,25.}

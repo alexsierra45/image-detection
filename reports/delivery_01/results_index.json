@@ -1,0 +1,105 @@
+{
+ "data-box-side-median": {
+  "formula": "median sqrt(area) clipped, px",
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "23"
+ },
+ "data-boxes-building": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "275\\,943"
+ },
+ "data-boxes-bus": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "6\\,269"
+ },
+ "data-boxes-smallcar": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "188\\,300"
+ },
+ "data-boxes-truck": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "10\\,600"
+ },
+ "data-clipped": {
+  "source": "cache/yolo/export_stats.json",
+  "value": "44\\,344"
+ },
+ "data-dropped": {
+  "source": "cache/yolo/export_stats.json",
+  "value": "7"
+ },
+ "data-imbalance-building-bus": {
+  "formula": "boxes Building / boxes Bus",
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "44"
+ },
+ "data-n-boxes": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "481\\,112"
+ },
+ "data-n-images": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "7\\,606"
+ },
+ "data-n-scenes": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "581"
+ },
+ "data-n-test": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "852"
+ },
+ "data-n-train": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "6\\,838"
+ },
+ "data-n-val": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "768"
+ },
+ "data-n-val-scenes": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "55"
+ },
+ "data-obj-max": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "1\\,029"
+ },
+ "data-obj-mean": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "63"
+ },
+ "data-obj-median": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "36"
+ },
+ "data-obj-p99": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "334"
+ },
+ "data-side-building": {
+  "formula": "median sqrt(area) per class",
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "39"
+ },
+ "data-side-bus": {
+  "formula": "median sqrt(area) per class",
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "19"
+ },
+ "data-side-smallcar": {
+  "formula": "median sqrt(area) per class",
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "12"
+ },
+ "data-side-truck": {
+  "formula": "median sqrt(area) per class",
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "18"
+ },
+ "data-small-pct": {
+  "formula": "% boxes with sqrt(area) < 32 px (COCO small)",
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "61,9"
+ }
+}

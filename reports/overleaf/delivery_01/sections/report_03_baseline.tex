@@ -1,0 +1,16 @@
+\section{Detectores evaluados}
+Los cuatro detectores son de una etapa, parten de pesos COCO y se entrenan con volteos horizontales y verticales (en imagen aérea no hay un ``arriba'' canónico), precisión mixta y una GPU cada uno:
+\begin{itemize}
+  \item \textbf{SSD300-VGG16} [2]: predice sobre seis mapas de la VGG16 con cajas por defecto. Su entrada se reescala a 300$\times$300, lo que reduce los objetos a menos de la mitad.
+  \item \textbf{RetinaNet-R50-FPN v2} [3]: combina una pirámide de características (P3--P7) con la \emph{focal loss}, que atenúa el desbalance entre fondo y objeto. Su entrada se reescala a 800 px.
+  \item \textbf{YOLO11} [4], en tallas n y s: es un detector sin anclas, con cabeza desacoplada y \emph{mosaic}, que trabaja a 640 px nativos.
+\end{itemize}
+El presupuesto se recortó por la saturación de la cola de GPU (Sección~\ref{sec:cesvima}): 50 épocas para YOLO y 24 para los modelos de torchvision. La Tabla~\ref{tab:models} resume la configuración y los resultados de validación.
+
+\begin{table}[h]
+  \centering
+  \small
+  \safetable{generated/tables/models}
+  \caption{Detectores evaluados: entrada efectiva, preentrenamiento, épocas, métricas del challenge en validación (en negrita, la mejor de cada columna) y minutos de entrenamiento.}
+  \label{tab:models}
+\end{table}

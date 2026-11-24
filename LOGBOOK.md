@@ -122,6 +122,62 @@ Otros detalles:
 - `tools/infer_sweep.py <run>`: las 4 métricas en función del `conf` de exportación (0,001…0,5) y de `max_det` (300/1000/1500), a partir de `preds/<run>_val.npz`, sin volver a casar las detecciones (EXP-008, IDEA-001).
 - `slurm/env.sh` añade `OPENCV_LOG_LEVEL=ERROR`: OpenCV emite 5 avisos por cada tif por las etiquetas GeoTIFF que no reconoce.
 
+### CHG-008: notebook entregable, `plot_utils.py` y pipeline del informe adaptado a detección (2026-11-24)
+- **`plot_utils.py`:** gráficas comunes al notebook y al informe:
+  - pérdidas de train y val por época;
+  - mAP@50 por época;
+  - curvas PR por clase con la métrica del challenge;
+  - matriz de confusión con BACKGROUND (como la celda 20 del profesor);
+  - barras de las 4 métricas y AP por clase;
+  - métricas frente al umbral de exportación;
+  - tiles con GT y detecciones;
+  - distribución de cajas por clase y por tamaño.
+- **`input_size(cfg)`:** devuelve la entrada real de la red. torchvision reescala dentro del modelo: SSD300 a 300, RetinaNet a 800 de lado mínimo. `train_det.py` guarda ese valor en la columna `imgsz`; antes ponía 640 para todos.
+  - Cambio comprobado antes de que arranquen los trabajos encolados, que leen el código al empezar: `import sweep, train_det, tv_detectors` correcto y configuraciones de EXP-001/002/006/007 idénticas.
+- **`xview_detection.ipynb` (DEC-005 de la plantilla):** es la plantilla del profesor reescrita con estas partes:
+  - cabecera con los alumnos;
+  - celda de tracking con `EXP_ID`, `SWEEP_NAME` y `EXPORT_CONF`;
+  - datos y split;
+  - entrenamiento, o reutilización del run si ya existe (`RETRAIN = False`);
+  - curvas;
+  - validación con las salidas del profesor (Recall/Precision/AP por clase, mAccuracy, mRecall, mPrecision, mAP), matriz de confusión, PR y ejemplos;
+  - test → `prediction.json` + `prediction.zip`.
+  - `EXP_ID = 'EXP-002'` es provisional, hasta elegir el modelo final.
+  - *Pendiente de ejecutar*, dentro de un trabajo de SLURM.
+  - ISS-005: se intentó probar en el nodo de acceso, lo que va contra la regla del proyecto; el usuario lo interrumpió.
+- **Pipeline del informe:**
+  - Se copian de recognition sin cambios `scripts/{project_paths,plot_style,draft_sections,pack_bundle,check_bundle}.py`, `reports/template/`, `reports/overleaf/common/` y `Makefile`.
+  - **`scripts/build_results.py` se reescribe para detección:**
+    - macros del dataset (`data-*`);
+    - macros por modelo (`<key>-map50`, `-mean-rec`, `-ap-truck`, `-imgsz`, `-epochs`…);
+    - deltas, comparaciones con IC (`experiments/compare/`), umbrales (`experiments/infer/`) y notas de Codabench;
+    - tablas `models` y `class_ap`.
+  - **`scripts/build_figures.py` se reescribe con 9 tipos de figura** sobre `plot_utils`. Una figura cuyos runs faltan sale como marcador, para poder montar el paquete antes de tener todos los resultados.
+  - **`reports/delivery_01/`:** `delivery.yaml`, `figure_specs.yaml` y borradores de las 13 secciones.
+    - Datos, protocolo, modelos, referencias y feedback de Cesvima ya están redactados.
+    - Las decisiones y conclusiones quedan como `\todoslot` hasta tener resultados.
+  - **Probado con los runs SMOKE** (entrega de prueba, ya borrada): 78 macros, 2 tablas y 10 figuras.
+    - `build_figures` tardaba 332 s de CPU porque repetía el emparejamiento por figura. Ahora lo cachea por run.
+  - **`make bundle D=01`** genera el paquete. `check_bundle` solo deja errores esperados: `\todoslot` y macros o tablas de runs pendientes. Figuras en el mismo orden en informe y slides.
+  - Aviso abierto: 11 frames y 11 min de notas (objetivo: 8–10 frames y ~10 min).
+- **`tools/infer_sweep.py` probado con `SMOKE_yolo11n`:** 160 s de CPU en el nodo de acceso, dentro del límite.
+
+### CHG-009: `--time` recortado y topes de tiempo dentro del entrenamiento (2026-11-24)
+Por ISS-004 y con autorización del usuario, se bajó con `scontrol update` el `--time` de los tres trabajos que, según la estimación de las 15:10, arrancaban después del cierre:
+
+| Trabajo | Experimento | `--time` | Tope de tiempo dentro del entrenamiento |
+|---|---|---|---|
+| 1394534 | EXP-002 | 3:30 → 2:30 | `time: 2.1` h de Ultralytics |
+| 1394535 | EXP-006 | 2:00 → 1:30 | `max_hours: 1.4` |
+| 1394536 | EXP-007 | 3:00 → 2:15 | `max_hours: 1.9`; épocas 24 → 18 |
+
+- **Por qué hace falta el tope:** si SLURM mata el trabajo al agotar el `--time`, el run no llega a predecir val ni a registrarse.
+- **En Ultralytics,** `time` ajusta el entrenamiento a ese número de horas. Solo actúa si la GPU es lenta, y las épocas que se llegan a hacer quedan en `actual_epochs`.
+- **En torchvision (`tv_args.max_hours`):** antes de cada época se comprueba si otra más cabría en el tope. Si no cabe, se evalúa esa época y se para.
+- **Efecto sobre las comparaciones:** EXP-007 pasa a 18 épocas. Su comparación con EXP-006 (24 épocas) se lee como «con presupuesto similar», no como igualdad de épocas.
+- **Comprobado** en el nodo de acceso: imports correctos y configuraciones de EXP-001/002/006/007 como se esperaba.
+- **Partición sin explotar:** la asociación de la cuenta incluye `standard-gpu-centos` (`r2n[1-2,7-9]`, con A100 en r2n1 y L40S en r2n7). Las notas globales del 2026-10-23 no la recogían. Su arranque estimado es el 26/11 12:45 (A100) o el 27/11 14:00 (L40S). *Pendiente:* comprobar que el venv funciona en esos nodos, que llevan otro sistema operativo.
+
 ---
 
 ## Incidencias (ISS)
@@ -153,7 +209,23 @@ Probablemente Codabench usa el mismo código. Por eso `to_submission` escribe si
   - No vemos los trabajos de otros usuarios, así que no se puede saber la longitud real de la cola.
 - **Lectura:** la estimación de `--test-only` es el peor caso, porque supone que todos los trabajos agotan su `--time`. El arranque real puede llegar antes.
 - **Mitigación (decisión del usuario):** encolar ya lo esencial con presupuestos reducidos (DEC-005). Encadenar trabajos de debug para entrenar queda descartado: sería eludir el límite de la QoS.
+- **Seguimiento (2026-11-24, 15:10):** los cuatro trabajos siguen en `PD (Priority)`. Arranque estimado:
+
+  | Trabajo | Experimento | Arranque estimado | ¿Antes del cierre (29/11 23:00)? |
+  |---|---|---|---|
+  | 1394533 | EXP-001 | 26/11 19:32 | sí |
+  | 1394534 | EXP-002 | 30/11 00:19 | no |
+  | 1394535 | EXP-006 | 30/11 03:18 | no |
+  | 1394536 | EXP-007 | 30/11 03:49 | no |
+
+  A las 13:50 se estimaban el 28/11 y el 29/11 de madrugada.
 - **Feedback para el informe:** es el principal problema de usar Cesvima en esta entrega.
+
+### ISS-005: prueba del notebook lanzada en el nodo de acceso · resuelta
+- **Qué pasó:** para validar `xview_detection.ipynb` se ejecutó con `tools/run_notebook.py` en el nodo de acceso una copia apuntada al run SMOKE, sin entrenamiento ni celdas de GPU.
+- **Por qué es un problema:** va contra la regla del proyecto, que pide ejecutar los notebooks solo dentro de SLURM. El usuario lo interrumpió.
+- **Limpieza:** se borró la copia `nb_smoke_test.ipynb`; no quedan procesos.
+- **Regla en adelante:** el notebook solo se valida en un trabajo de SLURM, con autorización.
 
 ---
 

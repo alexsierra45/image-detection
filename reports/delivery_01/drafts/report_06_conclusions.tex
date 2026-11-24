@@ -1,0 +1,28 @@
+\section{Conclusiones}
+\todoslot{conclusiones respaldadas por los resultados}
+
+\subsection{Valoración del uso de Cesvima}
+\label{sec:cesvima}
+\textbf{Lo positivo:}
+\begin{itemize}
+  \item El entorno se montó sin privilegios de administrador: un venv con el módulo de Python 3.13 y PyTorch 2.6 con CUDA 12.4, que funciona en las A100 por la compatibilidad entre versiones menores de CUDA 12.
+  \item El dataset está compartido en \texttt{PROJECT}, así que basta un enlace simbólico y no hay que copiarlo.
+  \item \texttt{debug-gpu} permite validar el pipeline completo en minutos.
+\end{itemize}
+
+\textbf{Lo negativo:}
+\begin{itemize}
+  \item \texttt{standard-gpu} y \texttt{debug-gpu} comparten solo 5 nodos. A cinco días de la entrega, SLURM estimaba el arranque de cualquier trabajo de GPU días más tarde.
+  \item La QoS de depuración limita los minutos de GPU por trabajo, así que no sirve para entrenar.
+  \item Hubo que reducir el plan de experimentos.
+  \item El nodo de acceso tiene un \texttt{/tmp} casi lleno y un límite de 10 minutos de CPU por proceso, lo que obliga a cuidar la instalación y el análisis.
+\end{itemize}
+
+\section*{Referencias}
+\begin{itemize}
+  \item[{[1]}] D. Lam et al. \emph{xView: Objects in Context in Overhead Imagery}. arXiv:1802.07856, 2018.
+  \item[{[2]}] W. Liu et al. \emph{SSD: Single Shot MultiBox Detector}. ECCV, 2016.
+  \item[{[3]}] T.-Y. Lin, P. Goyal, R. Girshick, K. He, P. Dollár. \emph{Focal Loss for Dense Object Detection}. ICCV, 2017.
+  \item[{[4]}] G. Jocher, J. Qiu. \emph{Ultralytics YOLO11}. \texttt{github.com/ultralytics/ultralytics}, 2024.
+  \item[{[5]}] M. Everingham et al. \emph{The PASCAL Visual Object Classes (VOC) Challenge}. IJCV 88, 2010.
+\end{itemize}

@@ -20,17 +20,19 @@ RUNS = {
                            tv_args={'workers': 4, 'eval_every': 1})),
     # P1: YOLO, model size (base: EXP-001)
     'exp001': ('EXP-001_yolo11n', 'EXP-001', 'P1', 'YOLO11n COCO, 640, 50 ép. (baseline)', BASE),
-    'exp002': ('EXP-002_yolo11s', 'EXP-002', 'P1', 'talla s', merge_cfg(BASE, model='yolo11s')),
+    # CHG-009: Ultralytics `time` (hours) caps training so the run finishes inside the reduced --time 2:30 (ISS-004);
+    # it only binds on a slow GPU, actual_epochs records it.
+    'exp002': ('EXP-002_yolo11s', 'EXP-002', 'P1', 'talla s', merge_cfg(BASE, model='yolo11s', yolo_args={'time': 2.1})),
     'exp003': ('EXP-003_yolo11m', 'EXP-003', 'P1', 'talla m', merge_cfg(BASE, model='yolo11m')),
     # P2: pretrained COCO vs from scratch (base: EXP-001, the cheapest size)
     'exp004': ('EXP-004_yolo11n_scratch', 'EXP-004', 'P2', 'desde cero (sin COCO)', merge_cfg(BASE, pretrained=False)),
     # P4: classic single-stage detectors from torchvision (COCO), same split and metric
     'exp006': ('EXP-006_ssd300', 'EXP-006', 'P4', 'SSD300-VGG16 COCO, entrada 300 (original)',
                merge_cfg(BASE, family='tv', model='ssd300_vgg16', epochs=24, batch=32,
-                         tv_args={'lr': 0.01})),
+                         tv_args={'lr': 0.01, 'max_hours': 1.4})),   # CHG-009
     'exp007': ('EXP-007_retinanet', 'EXP-007', 'P4', 'RetinaNet-R50-FPN v2 COCO, entrada 800 (original)',
-               merge_cfg(BASE, family='tv', model='retinanet_r50_fpn_v2', epochs=24, batch=8,
-                         tv_args={'lr': 0.01})),
+               merge_cfg(BASE, family='tv', model='retinanet_r50_fpn_v2', epochs=18, batch=8,   # CHG-009: 24 -> 18 ép.
+                         tv_args={'lr': 0.01, 'max_hours': 1.9})),
 }
 
 

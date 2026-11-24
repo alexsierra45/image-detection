@@ -155,6 +155,7 @@ def train(run_id, cfg, run_dir):
     scaler = torch.amp.GradScaler('cuda')
     gt = anns
     history, best, best_path = [], -1.0, run_dir / 'best.pt'
+    t_start, max_s = time.time(), (a.get('max_hours') or float('inf')) * 3600   # wall-time guard (CHG-009)
     for epoch in range(1, cfg['epochs'] + 1):
         model.train()
         t0, sums, n = time.time(), {}, 0
@@ -179,7 +180,9 @@ def train(run_id, cfg, run_dir):
         row['train_loss'] = sum(v / n for v in sums.values())
         row.update(_val_loss(model, vl, dev))
         row['val_loss'] = sum(v for k, v in row.items() if k.startswith('val_') and k != 'val_loss')
-        if epoch % a['eval_every'] == 0 or epoch == cfg['epochs']:
+        # stop early if another epoch (+ its evaluation) would not fit in max_hours; the last epoch is always evaluated
+        stop = (time.time() - t_start) * (epoch + 1) / epoch > max_s
+        if epoch % a['eval_every'] == 0 or epoch == cfg['epochs'] or stop:
             m = det_metrics.evaluate(_detect(model, vl, dev), gt, val_files)
             row.update({'val_mAP50': m['mAP50'], 'val_mean_recall': m['mean_recall'], 'val_mean_precision': m['mean_precision']})
             if m['mAP50'] > best:
@@ -191,6 +194,9 @@ def train(run_id, cfg, run_dir):
             keys = sorted({k for r in history for k in r}, key=lambda k: (k != 'epoch', k))
             w = csv.DictWriter(ofs, fieldnames=keys)
             w.writeheader(); w.writerows(history)
+        if stop and epoch < cfg['epochs']:
+            print('max_hours=%s alcanzado: parada tras la época %d de %d' % (a.get('max_hours'), epoch, cfg['epochs']), flush=True)
+            break
     return best_path, history
 
 

@@ -1,0 +1,49 @@
+\section{Decisiones y resultados}
+Cada decisión compara runs que difieren en un solo factor, con el mAP@50 de validación. La diferencia se acompaña de un intervalo de confianza del 95\,\% obtenido por bootstrap pareado sobre las imágenes de validación, porque con una sola semilla una diferencia de $\sim$1 pp no es concluyente.
+
+\subsection{Familia de detector}
+\decisionpoint{Con objetos de $\sim$\res{data-box-side-median} px gana el detector que conserva más resolución efectiva.}{mAP@50 de validación: SSD \res{ssd-map50}, RetinaNet \res{retinanet-map50} y YOLO11n \res{yolo-n-map50} (Figura~\ref{fig:metric_bars}).}{\todoslot{resultado con el IC: \res{cmp-retinanet-delta} pp [\res{cmp-retinanet-ci-lo}; \res{cmp-retinanet-ci-hi}]}}{\todoslot{decisión}}
+
+\begin{figure}[t]
+  \centering
+  \safegraphics[width=0.9\linewidth]{figures/metric_bars.png}{Métricas del challenge}
+  \caption{\figcaption{metric_bars}}
+  \label{fig:metric_bars}
+\end{figure}
+
+\subsection{Talla de YOLO11}
+\decisionpoint{Más capacidad ayuda a separar Bus y Truck, que son raras y parecidas.}{mAP@50 de \res{yolo-n-map50} (n) frente a \res{yolo-s-map50} (s); AP de Truck de \res{yolo-n-ap-truck} frente a \res{yolo-s-ap-truck} (Figura~\ref{fig:class_ap}, Tabla~\ref{tab:class_ap}).}{\todoslot{$\Delta$ = \res{cmp-size-delta} pp, IC [\res{cmp-size-ci-lo}; \res{cmp-size-ci-hi}]}}{\todoslot{decisión}}
+
+\begin{figure}[t]
+  \centering
+  \safegraphics[width=0.9\linewidth]{figures/class_ap.png}{AP por clase}
+  \caption{\figcaption{class_ap}}
+  \label{fig:class_ap}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \safetable{generated/tables/class_ap}
+  \caption{AP@50 de validación por clase (en negrita, el mejor de cada columna).}
+  \label{tab:class_ap}
+\end{table}
+
+\subsection{Umbral de confianza del envío}
+\decisionpoint{El mAP@50 premia exportar muchas detecciones de baja confianza, mientras que Mean Precision y Mean Accuracy penalizan cada falso positivo exportado.}{\todoslot{barrido del umbral (Figura~\ref{fig:conf_sweep})}}{\todoslot{resultado}}{\todoslot{umbral del envío}}
+
+\begin{figure}[t]
+  \centering
+  \safegraphics[width=0.9\linewidth]{figures/conf_sweep.png}{Métricas según el umbral}
+  \caption{\figcaption{conf_sweep}}
+  \label{fig:conf_sweep}
+\end{figure}
+
+\subsection{Dinámica de entrenamiento}
+\todoslot{lectura de las curvas: ¿sobreajuste? ¿convergencia en el presupuesto de épocas? (Figura~\ref{fig:losses})}
+
+\begin{figure}[t]
+  \centering
+  \safegraphics[width=\linewidth]{figures/losses.png}{Pérdidas}
+  \caption{\figcaption{losses}}
+  \label{fig:losses}
+\end{figure}

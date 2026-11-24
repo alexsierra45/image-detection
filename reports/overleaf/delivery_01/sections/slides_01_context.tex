@@ -1,0 +1,31 @@
+\begin{frame}{Objetivo y datos}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.36\textwidth}
+      \begin{itemize}
+        \item Detectar \textbf{4 clases} (Small car, Bus, Truck, Building) en tiles de 640$\times$640 px de WorldView-3 (0,3 m/px)
+        \item \res{data-n-images} tiles anotados y \res{data-n-test} de test (Codabench)
+        \item Objetos \textbf{pequeños}: mediana de \res{data-box-side-median} px de lado; el \res{data-small-pct}\,\% mide menos de 32 px
+        \item \textbf{Desbalance}: \res{data-imbalance-building-bus} cajas de Building por cada Bus
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.6\textwidth}
+      \begin{figure}
+        \centering
+        \safegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figures/dataset.png}{Cajas por clase y tamaño}
+        \caption{\footnotesize \figcaptionshort{dataset}}
+      \end{figure}
+    \end{column}
+  \end{columns}
+  \speakernote{1}{Tarea: detección con cajas alineadas de cuatro clases. Hay dos dificultades que condicionan todo lo demás. La primera es el tamaño: un coche ocupa unos 12 px de lado, así que con un stride de 8 apenas cubre una celda del mapa de características. La segunda es la densidad, con una media de \res{data-obj-mean} objetos por tile y un máximo de \res{data-obj-max}. Bus y Truck son raros.}
+\end{frame}
+
+\begin{frame}{Protocolo común a todos los detectores}
+  \begin{itemize}
+    \item \textbf{Validación por escena}: \res{data-n-val-scenes} de \res{data-n-scenes} escenas ($\approx$10\,\%) $\rightarrow$ \res{data-n-train} tiles de train / \res{data-n-val} de val. Así ninguna escena aparece en los dos lados, igual que entre train y test del challenge
+    \item \textbf{Métrica}: la del challenge (código del profesor, verificado): \textbf{mAP@50} decide; también Mean Recall, Mean Precision y Mean Accuracy
+    \item \textbf{Misma inferencia}: confianza $\geq$ 0,001, NMS IoU 0,7 y hasta 1500 detecciones por imagen (máximo real: \res{data-obj-max} objetos)
+    \item \textbf{Cajas}: \res{data-clipped} cajas del GT se salen del tile; se recortan para entrenar y se evalúa con el GT original
+    \item El test de Codabench solo se usa para el envío final, nunca para decidir
+  \end{itemize}
+  \speakernote{1}{El split aleatorio por tile del notebook de ejemplo mete en validación tiles vecinos de las mismas escenas de entrenamiento, y eso infla la validación. Agrupamos por escena y elegimos el reparto que deja todas las clases cerca del 10\,\%. Además, el evaluador del profesor desalinea confianzas y cajas si las detecciones no llegan ordenadas; por eso las exportamos siempre ordenadas por confianza.}
+\end{frame}

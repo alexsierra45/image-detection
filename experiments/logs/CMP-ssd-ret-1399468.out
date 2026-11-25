@@ -1,0 +1,13 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r1n37.hpc.lan job=1399468 commit=c011e65 start=2026-11-25T22:20:41+01:00
+cmd: python tools/compare.py EXP-006_ssd300 EXP-007_retinanet
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-11-25T22:50:54.018] error: *** JOB 1399468 ON r1n37 CANCELLED AT 2026-11-25T22:50:54 DUE TO TIME LIMIT ***
+[2026-11-25T22:50:54.019] error: *** STEP 1399468.0 ON r1n37 CANCELLED AT 2026-11-25T22:50:54 DUE TO TIME LIMIT ***

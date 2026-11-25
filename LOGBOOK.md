@@ -22,9 +22,9 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 | Entorno | Magerit: `.venv` con Python 3.13.5, torch 2.6.0+cu124, Ultralytics 8.4.218 (CHG-001). GPU *pendiente de verificar* (`slurm/gpu_check.sbatch`) |
 | Datos | Split por escena fijo (DEC-002): train 6838 / val 768 tiles (55 escenas). Export a YOLO en `cache/yolo` (CHG-002): 481 105 cajas, 7 descartadas, 44 344 recortadas al borde |
 | Métrica | Port 1:1 de la del profesor (CHG-003), validado: GT → mAP 1; versión rápida == referencia |
-| Mejor experimento | EXP-002 (YOLO11s): mAP@50 49,52 % en val. Δ frente a EXP-001 (+3,9 pp) pendiente de IC por bootstrap |
+| Mejor experimento | EXP-002 (YOLO11s): mAP@50 49,52 % en val. +3,94 pp sobre EXP-001, IC 95 % [+2,69, +4,98] |
 | Referencia | Notebook del profesor (KerasCV YOLOv8-xs, 40 épocas, split aleatorio por tile): mAP 19,73 %, mRecall 21,07 %, mPrecision 37,37 %, mAccuracy 33,92 %. No comparable con nuestro split |
-| Próximo paso | Los cuatro runs esenciales (EXP-001/002/006/007) terminados y validados (25/11). Sin trabajos en cola. Siguiente: `tools/compare.py` EXP-002 vs EXP-001 y EXP-008 (umbral de exportación) en un trabajo de SLURM, después submission, notebook e informe |
+| Próximo paso | Subir `submissions/EXP-002/prediction.zip` a Codabench (usuario) y anotar la nota en EXP-008; ejecutar el notebook entregable en SLURM; completar `delivery.yaml` (final EXP-002, conf_sweep) y redactar el informe. Opcional: repetir el `compare` SSD vs RetinaNet (ISS-007) |
 
 ## Índice de experimentos
 
@@ -37,7 +37,7 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 | EXP-005 | — | P3 | imgsz 1024 | mejor talla | | | | | `EXP-005_*_1024` | pendiente |
 | EXP-006 | 2026-11-24 | P4 | SSD300-VGG16 COCO (torchvision) | — | 15,96 | 28,63 | 7,97 | 2,82 | `EXP-006_ssd300` | validado (1394535) |
 | EXP-007 | 2026-11-24 | P4 | RetinaNet-R50-FPN v2 COCO (torchvision), 18 ép. | — | 31,90 | 54,79 | 2,61 | 3,12 | `EXP-007_retinanet` | validado (1394536) |
-| EXP-008 | 2026-11-25 | P5 | Inferencia: conf de exportación, NMS, max_det, TTA | EXP-002 | | | | | — | enviado (1399469) |
+| EXP-008 | 2026-11-25 | P5 | Barrido de conf y max_det de exportación (sin reentrenar) | EXP-002 | 49,52 | 61,98 | 7,82 | 8,51 | — | validado (1399469); conf 0.001 elegido; submission generado (1399514) |
 
 ---
 
@@ -56,8 +56,8 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
   - mAP50 interno de Ultralytics por época: 43,6 (ép. 10) · 51,3 (ép. 50) · **52,1 (ép. 78)** · 50,8 (ép. 120). Meseta desde la época 50; la val loss de clasificación toca fondo hacia la 78 y luego sube ligeramente (sobreajuste leve).
   - mPrecision y mAcc son bajas porque se exportan 498 850 detecciones con conf ≥ 0.001; es lo esperado y se ajusta en EXP-008.
   - Truck (13,5) es el cuello de botella: clase rara y confundible con Small car/Bus (IDEA-003).
-- **Comparación:** frente a EXP-001 (mismo presupuesto de 2,1 h, CHG-010): +3,94 pp de mAP@50 (49,52 frente a 45,58); mejora en las cuatro clases. IC 95 % por bootstrap *pendiente* (`tools/compare.py`).
-- **Conclusión:** muy por encima de SSD300 (EXP-006). La comparación de talla espera a EXP-001.
+- **Comparación:** frente a EXP-001 (mismo presupuesto de 2,1 h, CHG-010): **Δ mAP@50 +3,94 pp, IC 95 % [+2,69, +4,98] pp**, P(Δ ≤ 0) = 0,000 (bootstrap pareado por imagen, 500 réplicas, trabajo 1399467). Mejora significativa; mejora también en las otras tres métricas y en las cuatro clases.
+- **Conclusión:** se confirma la hipótesis: la talla s es mejor que la n con un IC que excluye el 0. Es el mejor modelo de la entrega hasta ahora.
 - **Siguiente paso:** EXP-008 (umbral de exportación) sobre este run.
 
 ### EXP-001: YOLO11n (baseline)
@@ -85,6 +85,32 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
   - 18/18 épocas (`max_hours` no actuó); mejor época 14; 143 s/época incluida la evaluación.
   - El mAP de val sube de forma sostenida (22,4 en la ép. 2 → 30,5 en la 10 → 31,9 en la 14) y se aplana al final del coseno. Val loss estable, sin sobreajuste.
 - **Conclusión:** se confirma frente a SSD300 (+15,9 pp). Aun así, queda 13,7 pp por debajo de YOLO11n, sobre todo en Small car (40,0 frente a 70,3): las anclas mínimas de 32 px (unos 26 px en el tile original, por el reescalado ×1,25) siguen siendo grandes para coches de unos 15–20 px. Hipótesis no probada: anclas más pequeñas (`anchor_scales`) mejorarían Small car.
+
+### EXP-008: umbral de confianza y `max_det` de exportación (sobre EXP-002)
+- **Fecha:** 2026-11-25 · **Fase:** P5 · **Base:** EXP-002 · **Estado:** ejecutado y validado (trabajo 1399469, CPU en `debug`, 1 min 7 s)
+- **Hipótesis:** el mAP@50 crece al exportar más detecciones (conf bajo, `max_det` alto), mientras que Mean Precision y Mean Accuracy, que cuentan cada detección exportada, caen. No hay un umbral que maximice las cuatro a la vez.
+- **Cambio:** solo el filtro de exportación (`conf` de 0.001 a 0.5; `max_det` 300/1000/1500), sobre las detecciones de val guardadas; sin reentrenar.
+- **Fundamento:** el AP VOC integra la curva PR entera [R6]; quitar detecciones de baja confianza solo puede recortar su cola de recall, así que el AP no sube al subir `conf`. Precisión, exactitud y recall con BACKGROUND (celda 19) se calculan sobre todas las detecciones exportadas, sin ordenarlas.
+- **Resultados** (`experiments/infer/EXP-002_yolo11s_sweep.csv`), con `max_det` 1500:
+
+  | conf | detecciones | mAP@50 | mAcc | mPrec | mRec |
+  |---|---|---|---|---|---|
+  | 0.001 | 498 850 | **49,52** | 8,51 | 7,82 | **61,98** |
+  | 0.005 | 325 425 | 49,42 | 12,86 | 11,36 | 61,02 |
+  | 0.01 | 264 938 | 49,30 | 15,60 | 13,73 | 60,13 |
+  | 0.05 | 148 415 | 48,46 | 26,13 | 22,59 | 56,42 |
+  | 0.1 | 106 211 | 47,14 | 33,91 | 28,79 | 52,41 |
+  | 0.25 | 60 428 | 42,76 | 46,89 | 41,18 | 43,58 |
+  | 0.3 | 52 825 | 40,65 | **48,50** | 44,06 | 40,34 |
+  | 0.5 | 29 021 | 29,41 | 42,71 | **53,54** | 26,77 |
+
+  - `max_det` 300 cuesta 2,7 pp de mAP@50 (46,85 con conf 0.001); 1000 frente a 1500 apenas cambia (−0,1 pp).
+- **Conclusión:** se confirma la hipótesis. Como el leaderboard se decide por mAP@50, el máximo está en conf 0.001 y `max_det` 1500. Subir a 0.005–0.01 cuesta 0,1–0,2 pp de mAP@50 (dentro del ruido) y suma unos 4–7 pp a mAcc y mPrec. **Elección del usuario (2026-11-25): conf 0.001, `max_det` 1500** (máximo de mAP@50, la métrica que decide). Decidido solo con val (regla 8).
+- **Submission** (trabajo 1399514, `debug-gpu`, A100 r2n2, 37 s; `predict.py EXP-002_yolo11s --conf 0.001`):
+  - `submissions/EXP-002/prediction.zip` (13,9 MB, contiene solo `prediction.json`, 98 MB); configuración en `submission_info.json` (pesos `best.pt` de la época 78, iou 0.7, sin TTA).
+  - Comprobado en el nodo de acceso: claves `images`/`annotations`/`categories` como en la celda 23; 852 imágenes, que coinciden exactamente con `xview_test/`; 589 678 detecciones (Building 440 899, Small car 125 493, Truck 19 501, Bus 3785); todos los `image_id` de las anotaciones existen; `bbox` int xyxy y `confidence` como cadena; conf mínima 0.001; máximo 1500 por imagen; la suma de `num_objects` cuadra con el total.
+  - Nota: la celda 23 del profesor calcula `num_objects` como la suma de los cuadrados por clase (bug inocuo: el evaluador no lo usa); nosotros guardamos el recuento real.
+- **Codabench:** *pendiente* de que un miembro del grupo suba el zip (competición 17966). Anotar aquí la nota de las 4 métricas.
 
 ### EXP-006: SSD300-VGG16 (torchvision, COCO)
 - **Fecha:** 2026-11-24 · **Fase:** P4 · **Base:** — (detector clásico de una etapa, referencia frente a YOLO) · **Estado:** ejecutado y validado (trabajo 1394535, L40S r2n7, standard-gpu-centos, 16 min)
@@ -263,7 +289,7 @@ Por ISS-004 y con autorización del usuario, se bajó con `scontrol update` el `
   - Estos análisis (emparejamiento de unas 500k detecciones y bootstrap) superan lo razonable para el nodo de acceso: el barrido sobre SMOKE ya gastó 160 s de CPU.
   - En `standard`, `--test-only` estimaba el arranque el 01/12, después del cierre; en `debug`, inmediato.
   - Son trabajos cortos por naturaleza (< 30 min), dentro del uso previsto de `debug`, no un troceado para eludir límites.
-- **Estado:** enviados con autorización (25/11): 1399467 (`compare` EXP-001 vs EXP-002), 1399468 (`compare` EXP-006 vs EXP-007), 1399469 (`infer_sweep` EXP-002, EXP-008).
+- **Estado:** enviados con autorización (25/11): 1399467 (`compare` EXP-001 vs EXP-002; COMPLETED en 14 min 29 s), 1399468 (`compare` EXP-006 vs EXP-007; **TIMEOUT** a los 30 min, ISS-007) y 1399469 (`infer_sweep` EXP-002, EXP-008; COMPLETED en 1 min 7 s).
 
 ---
 
@@ -324,6 +350,11 @@ Probablemente Codabench usa el mismo código. Por eso `to_submission` escribe si
   2. Dejar EXP-001 en 50 épocas y reentrenar EXP-002 sin `time` (otra hora de GPU y otra cola).
   3. Dejarlo así y declarar la comparación confundida en el informe.
 - **Decisión del usuario (2026-11-24):** opción 1, aplicada en CHG-010.
+
+### ISS-007: `compare.py` SSD300 vs RetinaNet no cabe en 30 min · abierta
+- **Qué pasó:** el trabajo 1399468 agotó su `--time` de 30 min sin escribir resultado.
+- **Por qué:** cada uno de esos runs exporta unas 1,15 M detecciones (SSD llega al tope de 1500 en todas las imágenes), más del doble que YOLO (unas 0,5 M). El bootstrap (500 réplicas) recalcula la curva PR sobre todas ellas; con YOLO ya tardó 14,5 min.
+- **Opciones:** repetir con `--time 0:59` (máximo de `debug`), con `--n-boot 200` o con `--conf 0.01` (recorta la cola de baja confianza, con efecto mínimo en el AP, según EXP-008). La diferencia (+15,9 pp) es tan grande que el IC no cambiará la conclusión.
 
 ---
 

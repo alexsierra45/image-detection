@@ -1,0 +1,48 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r1n37.hpc.lan job=1399469 commit=c011e65 start=2026-11-25T22:20:41+01:00
+cmd: python tools/infer_sweep.py EXP-002_yolo11s
+{'conf': 0.001, 'max_det': 300, 'n_det': 206880, 'mAP50': 0.46846, 'mean_accuracy': 0.17673, 'mean_precision': 0.14188, 'mean_recall': 0.55875}
+{'conf': 0.005, 'max_det': 300, 'n_det': 171314, 'mAP50': 0.46815, 'mean_accuracy': 0.21101, 'mean_precision': 0.16531, 'mean_recall': 0.55658}
+{'conf': 0.01, 'max_det': 300, 'n_det': 151211, 'mAP50': 0.46732, 'mean_accuracy': 0.23644, 'mean_precision': 0.18565, 'mean_recall': 0.55196}
+{'conf': 0.02, 'max_det': 300, 'n_det': 130524, 'mAP50': 0.46613, 'mean_accuracy': 0.26939, 'mean_precision': 0.21297, 'mean_recall': 0.54579}
+{'conf': 0.05, 'max_det': 300, 'n_det': 103971, 'mAP50': 0.46115, 'mean_accuracy': 0.32579, 'mean_precision': 0.26186, 'mean_recall': 0.52744}
+{'conf': 0.1, 'max_det': 300, 'n_det': 84359, 'mAP50': 0.45036, 'mean_accuracy': 0.37897, 'mean_precision': 0.31366, 'mean_recall': 0.49615}
+{'conf': 0.15, 'max_det': 300, 'n_det': 72279, 'mAP50': 0.43883, 'mean_accuracy': 0.41682, 'mean_precision': 0.35577, 'mean_recall': 0.46994}
+{'conf': 0.2, 'max_det': 300, 'n_det': 63677, 'mAP50': 0.42569, 'mean_accuracy': 0.44398, 'mean_precision': 0.39168, 'mean_recall': 0.44483}
+{'conf': 0.25, 'max_det': 300, 'n_det': 56607, 'mAP50': 0.41164, 'mean_accuracy': 0.46344, 'mean_precision': 0.41967, 'mean_recall': 0.4195}
+{'conf': 0.3, 'max_det': 300, 'n_det': 50267, 'mAP50': 0.39198, 'mean_accuracy': 0.47496, 'mean_precision': 0.44645, 'mean_recall': 0.38944}
+{'conf': 0.4, 'max_det': 300, 'n_det': 38595, 'mAP50': 0.34523, 'mean_accuracy': 0.47069, 'mean_precision': 0.48344, 'mean_recall': 0.32732}
+{'conf': 0.5, 'max_det': 300, 'n_det': 27912, 'mAP50': 0.28287, 'mean_accuracy': 0.41143, 'mean_precision': 0.53603, 'mean_recall': 0.25785}
+{'conf': 0.001, 'max_det': 1000, 'n_det': 434294, 'mAP50': 0.49414, 'mean_accuracy': 0.09661, 'mean_precision': 0.08537, 'mean_recall': 0.61448}
+{'conf': 0.005, 'max_det': 1000, 'n_det': 296215, 'mAP50': 0.49324, 'mean_accuracy': 0.1398, 'mean_precision': 0.12017, 'mean_recall': 0.60635}
+{'conf': 0.01, 'max_det': 1000, 'n_det': 245744, 'mAP50': 0.49209, 'mean_accuracy': 0.16659, 'mean_precision': 0.14311, 'mean_recall': 0.59835}
+{'conf': 0.02, 'max_det': 1000, 'n_det': 199389, 'mAP50': 0.49027, 'mean_accuracy': 0.20166, 'mean_precision': 0.17418, 'mean_recall': 0.58821}
+{'conf': 0.05, 'max_det': 1000, 'n_det': 144301, 'mAP50': 0.48391, 'mean_accuracy': 0.26712, 'mean_precision': 0.22867, 'mean_recall': 0.56272}
+{'conf': 0.1, 'max_det': 1000, 'n_det': 105329, 'mAP50': 0.47071, 'mean_accuracy': 0.34052, 'mean_precision': 0.28929, 'mean_recall': 0.52302}
+{'conf': 0.15, 'max_det': 1000, 'n_det': 83679, 'mAP50': 0.45762, 'mean_accuracy': 0.39817, 'mean_precision': 0.33858, 'mean_recall': 0.4923}
+{'conf': 0.2, 'max_det': 1000, 'n_det': 70015, 'mAP50': 0.44275, 'mean_accuracy': 0.44039, 'mean_precision': 0.38031, 'mean_recall': 0.46334}
+{'conf': 0.25, 'max_det': 1000, 'n_det': 60081, 'mAP50': 0.427, 'mean_accuracy': 0.46965, 'mean_precision': 0.41324, 'mean_recall': 0.43498}
+{'conf': 0.3, 'max_det': 1000, 'n_det': 52568, 'mAP50': 0.40598, 'mean_accuracy': 0.48555, 'mean_precision': 0.44182, 'mean_recall': 0.40275}
+{'conf': 0.4, 'max_det': 1000, 'n_det': 40300, 'mAP50': 0.35878, 'mean_accuracy': 0.48519, 'mean_precision': 0.48042, 'mean_recall': 0.33972}
+{'conf': 0.5, 'max_det': 1000, 'n_det': 29021, 'mAP50': 0.29411, 'mean_accuracy': 0.42707, 'mean_precision': 0.53542, 'mean_recall': 0.26766}
+{'conf': 0.001, 'max_det': 1500, 'n_det': 498850, 'mAP50': 0.49524, 'mean_accuracy': 0.08512, 'mean_precision': 0.07817, 'mean_recall': 0.61983}
+{'conf': 0.005, 'max_det': 1500, 'n_det': 325425, 'mAP50': 0.49421, 'mean_accuracy': 0.12861, 'mean_precision': 0.11364, 'mean_recall': 0.61023}
+{'conf': 0.01, 'max_det': 1500, 'n_det': 264938, 'mAP50': 0.49298, 'mean_accuracy': 0.15599, 'mean_precision': 0.13727, 'mean_recall': 0.60126}
+{'conf': 0.02, 'max_det': 1500, 'n_det': 211058, 'mAP50': 0.4911, 'mean_accuracy': 0.19213, 'mean_precision': 0.16929, 'mean_recall': 0.59037}
+{'conf': 0.05, 'max_det': 1500, 'n_det': 148415, 'mAP50': 0.48464, 'mean_accuracy': 0.26132, 'mean_precision': 0.22587, 'mean_recall': 0.56421}
+{'conf': 0.1, 'max_det': 1500, 'n_det': 106211, 'mAP50': 0.47135, 'mean_accuracy': 0.33907, 'mean_precision': 0.28786, 'mean_recall': 0.52405}
+{'conf': 0.15, 'max_det': 1500, 'n_det': 84179, 'mAP50': 0.45826, 'mean_accuracy': 0.39736, 'mean_precision': 0.33709, 'mean_recall': 0.49324}
+{'conf': 0.2, 'max_det': 1500, 'n_det': 70440, 'mAP50': 0.44338, 'mean_accuracy': 0.43958, 'mean_precision': 0.37881, 'mean_recall': 0.46424}
+{'conf': 0.25, 'max_det': 1500, 'n_det': 60428, 'mAP50': 0.42759, 'mean_accuracy': 0.46891, 'mean_precision': 0.4118, 'mean_recall': 0.43576}
+{'conf': 0.3, 'max_det': 1500, 'n_det': 52825, 'mAP50': 0.40648, 'mean_accuracy': 0.48502, 'mean_precision': 0.44061, 'mean_recall': 0.40339}
+{'conf': 0.4, 'max_det': 1500, 'n_det': 40404, 'mAP50': 0.35905, 'mean_accuracy': 0.48501, 'mean_precision': 0.47977, 'mean_recall': 0.34001}
+{'conf': 0.5, 'max_det': 1500, 'n_det': 29021, 'mAP50': 0.29411, 'mean_accuracy': 0.42707, 'mean_precision': 0.53542, 'mean_recall': 0.26766}
+-> /media/beegfs/home/y404/y404034/image-detection/experiments/infer/EXP-002_yolo11s_sweep.csv
+end=2026-11-25T22:21:47+01:00 exit=0

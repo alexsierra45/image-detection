@@ -1,0 +1,68 @@
+
+The following sticky modules could not be reloaded:
+
+  1) apps
+host=r2n7.hpc.lan job=1394536 gres=3 commit=c011e65 start=2026-11-24T19:41:39+00:00
+cmd: python sweep.py exp007
+name, memory.total [MiB], driver_version
+NVIDIA L40S, 46068 MiB, 545.23.08
+=== EXP-007_retinanet (EXP-007) RetinaNet-R50-FPN v2 COCO, entrada 800 (original)
+{
+ "family": "tv",
+ "model": "retinanet_r50_fpn_v2",
+ "pretrained": true,
+ "imgsz": 640,
+ "epochs": 18,
+ "batch": 8,
+ "seed": 0,
+ "fraction": 1.0,
+ "data": "xview_det.yaml",
+ "yolo_args": {
+  "optimizer": "auto",
+  "cos_lr": false,
+  "close_mosaic": 10,
+  "patience": 100,
+  "flipud": 0.5,
+  "workers": 10,
+  "cache": "ram",
+  "time": 2.1
+ },
+ "tv_args": {
+  "lr": 0.01,
+  "momentum": 0.9,
+  "weight_decay": 0.0001,
+  "warmup_iters": 1000,
+  "workers": 10,
+  "min_size": null,
+  "anchor_scales": null,
+  "eval_every": 2,
+  "max_hours": 1.9
+ },
+ "infer": {
+  "conf": 0.001,
+  "iou": 0.7,
+  "max_det": 1500,
+  "augment": false
+ }
+}
+epoch 1/18 {'epoch': 1, 'lr': 0.0085, 'train_time_s': 131.5, 'train_classification': 0.465, 'train_bbox_regression': 0.3204, 'train_loss': 0.7854, 'val_classification': 0.3864, 'val_bbox_regression': 0.3077, 'val_loss': 0.6941}
+epoch 2/18 {'epoch': 2, 'lr': 0.0099, 'train_time_s': 128.8, 'train_classification': 0.3313, 'train_bbox_regression': 0.291, 'train_loss': 0.6222, 'val_classification': 0.3319, 'val_bbox_regression': 0.2951, 'val_loss': 0.627, 'val_mAP50': 0.224, 'val_mean_recall': 0.4872, 'val_mean_precision': 0.0198}
+epoch 3/18 {'epoch': 3, 'lr': 0.0097, 'train_time_s': 127.9, 'train_classification': 0.2901, 'train_bbox_regression': 0.2822, 'train_loss': 0.5723, 'val_classification': 0.3297, 'val_bbox_regression': 0.2915, 'val_loss': 0.6211}
+epoch 4/18 {'epoch': 4, 'lr': 0.0093, 'train_time_s': 129.5, 'train_classification': 0.271, 'train_bbox_regression': 0.2778, 'train_loss': 0.5488, 'val_classification': 0.3259, 'val_bbox_regression': 0.2917, 'val_loss': 0.6176, 'val_mAP50': 0.2602, 'val_mean_recall': 0.4872, 'val_mean_precision': 0.023}
+epoch 5/18 {'epoch': 5, 'lr': 0.0088, 'train_time_s': 129.7, 'train_classification': 0.2625, 'train_bbox_regression': 0.2749, 'train_loss': 0.5374, 'val_classification': 0.3137, 'val_bbox_regression': 0.286, 'val_loss': 0.5997}
+epoch 6/18 {'epoch': 6, 'lr': 0.0081, 'train_time_s': 127.8, 'train_classification': 0.2517, 'train_bbox_regression': 0.272, 'train_loss': 0.5238, 'val_classification': 0.3058, 'val_bbox_regression': 0.2857, 'val_loss': 0.5915, 'val_mAP50': 0.2724, 'val_mean_recall': 0.5323, 'val_mean_precision': 0.0231}
+epoch 7/18 {'epoch': 7, 'lr': 0.0073, 'train_time_s': 127.8, 'train_classification': 0.2464, 'train_bbox_regression': 0.2699, 'train_loss': 0.5164, 'val_classification': 0.31, 'val_bbox_regression': 0.2826, 'val_loss': 0.5926}
+epoch 8/18 {'epoch': 8, 'lr': 0.0065, 'train_time_s': 128.5, 'train_classification': 0.2396, 'train_bbox_regression': 0.2681, 'train_loss': 0.5077, 'val_classification': 0.3054, 'val_bbox_regression': 0.2822, 'val_loss': 0.5876, 'val_mAP50': 0.2803, 'val_mean_recall': 0.5353, 'val_mean_precision': 0.0232}
+epoch 9/18 {'epoch': 9, 'lr': 0.0055, 'train_time_s': 128.2, 'train_classification': 0.2356, 'train_bbox_regression': 0.2663, 'train_loss': 0.502, 'val_classification': 0.2948, 'val_bbox_regression': 0.2823, 'val_loss': 0.5771}
+epoch 10/18 {'epoch': 10, 'lr': 0.0046, 'train_time_s': 128.5, 'train_classification': 0.2311, 'train_bbox_regression': 0.2646, 'train_loss': 0.4957, 'val_classification': 0.2924, 'val_bbox_regression': 0.2804, 'val_loss': 0.5729, 'val_mAP50': 0.3045, 'val_mean_recall': 0.5281, 'val_mean_precision': 0.0239}
+epoch 11/18 {'epoch': 11, 'lr': 0.0037, 'train_time_s': 128.1, 'train_classification': 0.2269, 'train_bbox_regression': 0.2637, 'train_loss': 0.4905, 'val_classification': 0.2945, 'val_bbox_regression': 0.28, 'val_loss': 0.5745}
+epoch 12/18 {'epoch': 12, 'lr': 0.0028, 'train_time_s': 128.4, 'train_classification': 0.2231, 'train_bbox_regression': 0.2626, 'train_loss': 0.4857, 'val_classification': 0.2901, 'val_bbox_regression': 0.2793, 'val_loss': 0.5694, 'val_mAP50': 0.3076, 'val_mean_recall': 0.535, 'val_mean_precision': 0.0254}
+epoch 13/18 {'epoch': 13, 'lr': 0.002, 'train_time_s': 128.7, 'train_classification': 0.2196, 'train_bbox_regression': 0.2613, 'train_loss': 0.4809, 'val_classification': 0.2951, 'val_bbox_regression': 0.2792, 'val_loss': 0.5743}
+epoch 14/18 {'epoch': 14, 'lr': 0.0013, 'train_time_s': 128.9, 'train_classification': 0.2173, 'train_bbox_regression': 0.2608, 'train_loss': 0.478, 'val_classification': 0.2863, 'val_bbox_regression': 0.2787, 'val_loss': 0.565, 'val_mAP50': 0.319, 'val_mean_recall': 0.5479, 'val_mean_precision': 0.0261}
+epoch 15/18 {'epoch': 15, 'lr': 0.0008, 'train_time_s': 128.1, 'train_classification': 0.216, 'train_bbox_regression': 0.2604, 'train_loss': 0.4764, 'val_classification': 0.2878, 'val_bbox_regression': 0.2785, 'val_loss': 0.5663}
+epoch 16/18 {'epoch': 16, 'lr': 0.0003, 'train_time_s': 129.2, 'train_classification': 0.2145, 'train_bbox_regression': 0.2599, 'train_loss': 0.4744, 'val_classification': 0.2911, 'val_bbox_regression': 0.2784, 'val_loss': 0.5694, 'val_mAP50': 0.3155, 'val_mean_recall': 0.5393, 'val_mean_precision': 0.0256}
+epoch 17/18 {'epoch': 17, 'lr': 0.0001, 'train_time_s': 128.3, 'train_classification': 0.2134, 'train_bbox_regression': 0.2595, 'train_loss': 0.4729, 'val_classification': 0.2914, 'val_bbox_regression': 0.2783, 'val_loss': 0.5697}
+epoch 18/18 {'epoch': 18, 'lr': 0.0, 'train_time_s': 128.6, 'train_classification': 0.2126, 'train_bbox_regression': 0.2594, 'train_loss': 0.472, 'val_classification': 0.2899, 'val_bbox_regression': 0.2783, 'val_loss': 0.5682, 'val_mAP50': 0.3127, 'val_mean_recall': 0.5446, 'val_mean_precision': 0.025}
+VAL EXP-007_retinanet: mAP50 0.3190 | mAcc 0.0312 | mPrec 0.0261 | mRec 0.5479 | AP {'Small car': 0.3998, 'Bus': 0.2537, 'Truck': 0.073, 'Building': 0.5495}
+RUN DONE EXP-007_retinanet in 2585 s
+end=2026-11-24T20:24:49+00:00 exit=0

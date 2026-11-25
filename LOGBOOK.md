@@ -22,22 +22,22 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 | Entorno | Magerit: `.venv` con Python 3.13.5, torch 2.6.0+cu124, Ultralytics 8.4.218 (CHG-001). GPU *pendiente de verificar* (`slurm/gpu_check.sbatch`) |
 | Datos | Split por escena fijo (DEC-002): train 6838 / val 768 tiles (55 escenas). Export a YOLO en `cache/yolo` (CHG-002): 481 105 cajas, 7 descartadas, 44 344 recortadas al borde |
 | Métrica | Port 1:1 de la del profesor (CHG-003), validado: GT → mAP 1; versión rápida == referencia |
-| Mejor experimento | EXP-002 (YOLO11s): mAP@50 49,5 % en val, aunque con el factor épocas confundido (ISS-006) |
+| Mejor experimento | EXP-002 (YOLO11s): mAP@50 49,52 % en val. Δ frente a EXP-001 (+3,9 pp) pendiente de IC por bootstrap |
 | Referencia | Notebook del profesor (KerasCV YOLOv8-xs, 40 épocas, split aleatorio por tile): mAP 19,73 %, mRecall 21,07 %, mPrecision 37,37 %, mAccuracy 33,92 %. No comparable con nuestro split |
-| Próximo paso | EXP-002 y EXP-006 terminados y validados (24/11). En cola (17:48): EXP-001 (standard-gpu, arranque estimado 26/11 02:43) y EXP-007 (standard-gpu-centos, 26/11 16:14). EXP-001 ya con el mismo presupuesto de 2,1 h que EXP-002 (CHG-010). Después: EXP-008 sobre EXP-002 |
+| Próximo paso | Los cuatro runs esenciales (EXP-001/002/006/007) terminados y validados (25/11). Sin trabajos en cola. Siguiente: `tools/compare.py` EXP-002 vs EXP-001 y EXP-008 (umbral de exportación) en un trabajo de SLURM, después submission, notebook e informe |
 
 ## Índice de experimentos
 
 | ID | Fecha | Fase | Cambio respecto a la base | Base | mAP@50 | mRecall | mPrecision | mAcc | Run | Estado |
 |----|-------|------|---------------------------|------|--------|---------|------------|------|-----|--------|
-| EXP-001 | 2026-11-24 | P1 | YOLO11n COCO, 640, presupuesto 2,1 h (baseline, CHG-010) | — | | | | | `EXP-001_yolo11n` | enviado (1394533) |
+| EXP-001 | 2026-11-24 | P1 | YOLO11n COCO, 640, presupuesto 2,1 h (baseline, CHG-010) | — | 45,58 | 59,41 | 6,66 | 7,26 | `EXP-001_yolo11n` | validado (1394533) |
 | EXP-002 | 2026-11-24 | P1 | Talla s (178 ép. con presupuesto 2,1 h, ISS-006) | EXP-001 | 49,52 | 61,98 | 7,82 | 8,51 | `EXP-002_yolo11s` | validado (1394534) |
 | EXP-003 | — | P1 | Talla m | EXP-001 | | | | | `EXP-003_yolo11m` | pendiente |
 | EXP-004 | — | P2 | Desde cero (sin COCO) | EXP-001 | | | | | `EXP-004_yolo11n_scratch` | pendiente |
 | EXP-005 | — | P3 | imgsz 1024 | mejor talla | | | | | `EXP-005_*_1024` | pendiente |
 | EXP-006 | 2026-11-24 | P4 | SSD300-VGG16 COCO (torchvision) | — | 15,96 | 28,63 | 7,97 | 2,82 | `EXP-006_ssd300` | validado (1394535) |
-| EXP-007 | — | P4 | RetinaNet-R50-FPN v2 COCO (torchvision) | — | | | | | `EXP-007_retinanet` | enviado (1394536) |
-| EXP-008 | — | P5 | Inferencia: conf de exportación, NMS, max_det, TTA | mejor | | | | | — | pendiente |
+| EXP-007 | 2026-11-24 | P4 | RetinaNet-R50-FPN v2 COCO (torchvision), 18 ép. | — | 31,90 | 54,79 | 2,61 | 3,12 | `EXP-007_retinanet` | validado (1394536) |
+| EXP-008 | 2026-11-25 | P5 | Inferencia: conf de exportación, NMS, max_det, TTA | EXP-002 | | | | | — | enviado (1399469) |
 
 ---
 
@@ -56,9 +56,35 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
   - mAP50 interno de Ultralytics por época: 43,6 (ép. 10) · 51,3 (ép. 50) · **52,1 (ép. 78)** · 50,8 (ép. 120). Meseta desde la época 50; la val loss de clasificación toca fondo hacia la 78 y luego sube ligeramente (sobreajuste leve).
   - mPrecision y mAcc son bajas porque se exportan 498 850 detecciones con conf ≥ 0.001; es lo esperado y se ajusta en EXP-008.
   - Truck (13,5) es el cuello de botella: clase rara y confundible con Small car/Bus (IDEA-003).
-- **Comparación:** pendiente de EXP-001, que corre con el mismo presupuesto de 2,1 h (CHG-010).
+- **Comparación:** frente a EXP-001 (mismo presupuesto de 2,1 h, CHG-010): +3,94 pp de mAP@50 (49,52 frente a 45,58); mejora en las cuatro clases. IC 95 % por bootstrap *pendiente* (`tools/compare.py`).
 - **Conclusión:** muy por encima de SSD300 (EXP-006). La comparación de talla espera a EXP-001.
 - **Siguiente paso:** EXP-008 (umbral de exportación) sobre este run.
+
+### EXP-001: YOLO11n (baseline)
+- **Fecha:** 2026-11-24 · **Fase:** P1 · **Base:** — · **Estado:** ejecutado y validado (trabajo 1394533, **A100-PCIE-40GB** r2n2, standard-gpu, 1 h 31 min; del 24/11 22:47 al 25/11 00:18)
+- **Hipótesis:** YOLO11n preentrenado en COCO, con entrada nativa de 640 y `max_det` 1500, supera con holgura la referencia del profesor (mAP 19,7 % con YOLOv8-xs de KerasCV, otro split).
+- **Cambio:** baseline.
+- **Fundamento:** detector de una etapa sin anclas con FPN/PAN [R5, R7]; el preentrenamiento en COCO [R8] aporta rasgos de bajo nivel reutilizables.
+- **Configuración:** `BASE` de `sweep.py` con presupuesto `time: 2.1` (CHG-010); AdamW lr 0,00125 (elegido por Ultralytics).
+- **Resultados** (run `EXP-001_yolo11n`):
+  - mAP@50 **45,58 %** · mRecall 59,41 % · mPrecision 6,66 % · mAcc 7,26 %.
+  - AP: Small car 70,34 · Bus 40,60 · Truck 11,30 · Building 60,09.
+  - **174 épocas** (EarlyStopping, patience 100); mejor época 74; 31,4 s/época en A100.
+  - mAP50 interno de Ultralytics: 38,8 (ép. 10) · 45,5 (ép. 50) · **47,2 (ép. 74)** · 46,8 (ép. 174). Meseta desde la 50, igual que EXP-002.
+- **Nota de comparabilidad:** EXP-001 corrió en A100 y EXP-002 en L40S. Los dos pararon por EarlyStopping (174 y 178 épocas), no por el tope de tiempo, así que el presupuesto no fue el factor limitante. Solo cambia el horizonte del calendario de lr (unas 240 frente a unas 270 épocas estimadas), un efecto de segundo orden.
+- **Conclusión:** supera con mucho la referencia del profesor (aunque no es comparable directamente). Queda 3,9 pp por debajo de la talla s.
+
+### EXP-007: RetinaNet-R50-FPN v2 (torchvision, COCO)
+- **Fecha:** 2026-11-24 · **Fase:** P4 · **Base:** — (detector clásico de una etapa; con EXP-006 forma el bloque de torchvision) · **Estado:** ejecutado y validado (trabajo 1394536, L40S r2n7, standard-gpu-centos, 43 min)
+- **Hipótesis:** la FPN (con un nivel P3 de stride 8 y anclas de 32 px) y la entrada de 800 px detectan objetos pequeños mucho mejor que SSD300. La focal loss compensa el desbalance fondo/objeto.
+- **Cambio:** RetinaNet-R50-FPN v2 COCO, cabeza de clasificación para 4 clases; 18 épocas (CHG-009), batch 8, SGD lr 0,01 con warmup y coseno; entrada redimensionada a 800 (por defecto en torchvision).
+- **Fundamento:** RetinaNet [R3, §4] = FPN [R7] + focal loss, que repondera los ejemplos fáciles de fondo.
+- **Resultados** (run `EXP-007_retinanet`):
+  - mAP@50 **31,90 %** · mRecall 54,79 % · mPrecision 2,61 % · mAcc 3,12 %.
+  - AP: Small car 39,98 · Bus 25,37 · Truck 7,30 · Building 54,95.
+  - 18/18 épocas (`max_hours` no actuó); mejor época 14; 143 s/época incluida la evaluación.
+  - El mAP de val sube de forma sostenida (22,4 en la ép. 2 → 30,5 en la 10 → 31,9 en la 14) y se aplana al final del coseno. Val loss estable, sin sobreajuste.
+- **Conclusión:** se confirma frente a SSD300 (+15,9 pp). Aun así, queda 13,7 pp por debajo de YOLO11n, sobre todo en Small car (40,0 frente a 70,3): las anclas mínimas de 32 px (unos 26 px en el tile original, por el reescalado ×1,25) siguen siendo grandes para coches de unos 15–20 px. Hipótesis no probada: anclas más pequeñas (`anchor_scales`) mejorarían Small car.
 
 ### EXP-006: SSD300-VGG16 (torchvision, COCO)
 - **Fecha:** 2026-11-24 · **Fase:** P4 · **Base:** — (detector clásico de una etapa, referencia frente a YOLO) · **Estado:** ejecutado y validado (trabajo 1394535, L40S r2n7, standard-gpu-centos, 16 min)
@@ -230,6 +256,14 @@ Por ISS-004 y con autorización del usuario, se bajó con `scontrol update` el `
 - **Protocolo resultante:** las tallas se comparan a igual presupuesto de tiempo de entrenamiento (2,1 h en L40S, con EarlyStopping de patience 100), no a igual número de épocas. `epochs=50` del CSV ya no es el número real; el real está en `actual_epochs`.
 - **Recursos:** EXP-001 tiene `--time 3:00`, suficiente para 2,1 h de entrenamiento más la predicción de val.
 - **Comprobado** en el nodo de acceso (solo imports): smoke `time=None`; exp001/002/003/004 y EXP-005 con `time=2.1`.
+
+### CHG-011: `slurm/cpu.sbatch` para análisis sin GPU (2026-11-25)
+- **Qué:** plantilla para `tools/compare.py` e `tools/infer_sweep.py`: partición `debug`, 2 CPU × 8 GB, 30 min, sin GPU.
+- **Por qué:**
+  - Estos análisis (emparejamiento de unas 500k detecciones y bootstrap) superan lo razonable para el nodo de acceso: el barrido sobre SMOKE ya gastó 160 s de CPU.
+  - En `standard`, `--test-only` estimaba el arranque el 01/12, después del cierre; en `debug`, inmediato.
+  - Son trabajos cortos por naturaleza (< 30 min), dentro del uso previsto de `debug`, no un troceado para eludir límites.
+- **Estado:** enviados con autorización (25/11): 1399467 (`compare` EXP-001 vs EXP-002), 1399468 (`compare` EXP-006 vs EXP-007), 1399469 (`infer_sweep` EXP-002, EXP-008).
 
 ---
 

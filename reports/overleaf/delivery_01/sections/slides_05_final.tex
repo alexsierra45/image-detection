@@ -4,8 +4,8 @@
       \begin{itemize}
         \item Modelo: \res{final-model} (\res{final-exp}), entrada \res{final-imgsz} px, \res{final-epochs} épocas
         \item Validación: mAP@50 \textbf{\res{final-map50}}; Mean Recall \res{final-mean-rec}
-        \item Codabench (test): mAP@50 \textbf{\res{cb-final-map50}}
-        \item \todoslot{clase más difícil según la figura}
+        \item Codabench: 1.\textsuperscript{er} envío (0,001) mAP@50 \textbf{\res{cb-first-map50}} (2.º puesto); envío final (0,01) \todoslot{\res{cb-final-map50}}
+        \item Clase más difícil: Truck (AP \res{final-ap-truck}); Small car, la más fácil (AP \res{final-ap-smallcar})
       \end{itemize}
     \end{column}
     \begin{column}{0.58\textwidth}
@@ -16,16 +16,7 @@
       \end{figure}
     \end{column}
   \end{columns}
-  \speakernote{1}{\todoslot{qué decir}}
-\end{frame}
-
-\begin{frame}{Ejemplos de validación}
-  \begin{figure}
-    \centering
-    \safegraphics[width=\textwidth,height=0.66\textheight,keepaspectratio]{figures/examples.png}{Ejemplos}
-    \caption{\footnotesize \figcaptionshort{examples}}
-  \end{figure}
-  \speakernote{0.5}{\todoslot{qué se ve: falsos positivos, objetos cortados por el borde, edificios agrupados}}
+  \speakernote{1}{YOLO11s, mejor época \res{final-best-epoch}. Small car mantiene una precisión alta hasta recall alto. Truck no supera una precisión de 0,3: pocos ejemplos y apariencia muy variable. Bus tiene pocos ejemplos y una curva escalonada.}
 \end{frame}
 
 \begin{frame}{Matriz de confusión}
@@ -34,5 +25,5 @@
     \safegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/confusion.png}{Matriz de confusión}
     \caption{\footnotesize \figcaptionshort{confusion}}
   \end{figure}
-  \speakernote{1}{\todoslot{el error dominante: ¿objetos no detectados (columna BACKGROUND) o falsos positivos? ¿se confunden Bus y Truck entre sí?}}
+  \speakernote{1}{Casi no hay confusión entre clases: Bus y Truck no se confunden entre sí ni con coches. El error dominante es no detectar (columna BACKGROUND), sobre todo en Truck y Bus; los falsos positivos son sobre todo de Building y Small car. Mejorar Truck es cuestión de recall.}
 \end{frame}

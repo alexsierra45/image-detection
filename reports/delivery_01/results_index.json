@@ -1,4 +1,44 @@
 {
+ "cb-first-map50": {
+  "note": "leaderboard 2026-11-25, conf 0.001, 2.º puesto",
+  "source": "Codabench (delivery.yaml)",
+  "value": "0,448"
+ },
+ "cb-first-mean-acc": {
+  "note": "leaderboard 2026-11-25, conf 0.001, 2.º puesto",
+  "source": "Codabench (delivery.yaml)",
+  "value": "0,089"
+ },
+ "cb-first-mean-prec": {
+  "note": "leaderboard 2026-11-25, conf 0.001, 2.º puesto",
+  "source": "Codabench (delivery.yaml)",
+  "value": "0,070"
+ },
+ "cb-first-mean-rec": {
+  "note": "leaderboard 2026-11-25, conf 0.001, 2.º puesto",
+  "source": "Codabench (delivery.yaml)",
+  "value": "0,597"
+ },
+ "cmp-size-ci-hi": {
+  "field": "bootstrap.ci95[1] x100",
+  "source": "experiments/compare/EXP-001_yolo11n__EXP-002_yolo11s.json",
+  "value": "5,3"
+ },
+ "cmp-size-ci-lo": {
+  "field": "bootstrap.ci95[0] x100",
+  "source": "experiments/compare/EXP-001_yolo11n__EXP-002_yolo11s.json",
+  "value": "2,7"
+ },
+ "cmp-size-delta": {
+  "field": "bootstrap.delta x100",
+  "source": "experiments/compare/EXP-001_yolo11n__EXP-002_yolo11s.json",
+  "value": "3,9"
+ },
+ "cmp-size-verdict": {
+  "field": "verdict",
+  "source": "experiments/compare/EXP-001_yolo11n__EXP-002_yolo11s.json",
+  "value": "mejora"
+ },
  "data-box-side-median": {
   "formula": "median sqrt(area) clipped, px",
   "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
@@ -101,5 +141,1017 @@
   "formula": "% boxes with sqrt(area) < 32 px (COCO small)",
   "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
   "value": "61,9"
+ },
+ "final-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,625"
+ },
+ "final-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,466"
+ },
+ "final-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,755"
+ },
+ "final-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,135"
+ },
+ "final-batch": {
+  "column": "config.batch",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "16"
+ },
+ "final-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "78"
+ },
+ "final-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "178"
+ },
+ "final-exp": {
+  "column": "exp_id",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "EXP-002"
+ },
+ "final-gpu": {
+  "column": "gpu",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "L40S"
+ },
+ "final-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "640"
+ },
+ "final-map50": {
+  "column": "mAP50",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,495"
+ },
+ "final-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "49,5"
+ },
+ "final-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,085"
+ },
+ "final-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "8,5"
+ },
+ "final-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,078"
+ },
+ "final-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "7,8"
+ },
+ "final-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,620"
+ },
+ "final-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "62,0"
+ },
+ "final-model": {
+  "column": "model",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "YOLO11s"
+ },
+ "final-n-det": {
+  "column": "n_det",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "498\\,850"
+ },
+ "final-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "COCO"
+ },
+ "final-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "28"
+ },
+ "final-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "83"
+ },
+ "final-ul-map50": {
+  "column": "ul_mAP50",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,521"
+ },
+ "final-ul-map5095": {
+  "column": "ul_mAP50_95",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,251"
+ },
+ "gain-retinanet-ssd": {
+  "column": "mAP50",
+  "formula": "100*(retinanet-ssd)",
+  "source": "experiments.csv",
+  "value": "15,9"
+ },
+ "gain-size": {
+  "column": "mAP50",
+  "formula": "100*(yolo-s-yolo-n)",
+  "source": "experiments.csv",
+  "value": "3,9"
+ },
+ "gain-yolo-retinanet": {
+  "column": "mAP50",
+  "formula": "100*(yolo-n-retinanet)",
+  "source": "experiments.csv",
+  "value": "13,7"
+ },
+ "gain-yolo-ssd": {
+  "column": "mAP50",
+  "formula": "100*(yolo-n-ssd)",
+  "source": "experiments.csv",
+  "value": "29,6"
+ },
+ "retinanet-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "0,550"
+ },
+ "retinanet-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "0,254"
+ },
+ "retinanet-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "0,400"
+ },
+ "retinanet-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "0,073"
+ },
+ "retinanet-batch": {
+  "column": "config.batch",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "8"
+ },
+ "retinanet-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "14"
+ },
+ "retinanet-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "18"
+ },
+ "retinanet-exp": {
+  "column": "exp_id",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "EXP-007"
+ },
+ "retinanet-gpu": {
+  "column": "gpu",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "L40S"
+ },
+ "retinanet-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "800"
+ },
+ "retinanet-map50": {
+  "column": "mAP50",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "0,319"
+ },
+ "retinanet-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "31,9"
+ },
+ "retinanet-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "0,031"
+ },
+ "retinanet-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "3,1"
+ },
+ "retinanet-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "0,026"
+ },
+ "retinanet-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "2,6"
+ },
+ "retinanet-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "0,548"
+ },
+ "retinanet-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "54,8"
+ },
+ "retinanet-model": {
+  "column": "model",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "RetinaNet-R50-FPN v2"
+ },
+ "retinanet-n-det": {
+  "column": "n_det",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "1\\,150\\,439"
+ },
+ "retinanet-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "COCO"
+ },
+ "retinanet-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "143"
+ },
+ "retinanet-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "43"
+ },
+ "ssd-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "0,478"
+ },
+ "ssd-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "0,002"
+ },
+ "ssd-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "0,155"
+ },
+ "ssd-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "0,003"
+ },
+ "ssd-batch": {
+  "column": "config.batch",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "32"
+ },
+ "ssd-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "20"
+ },
+ "ssd-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "24"
+ },
+ "ssd-exp": {
+  "column": "exp_id",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "EXP-006"
+ },
+ "ssd-gpu": {
+  "column": "gpu",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "L40S"
+ },
+ "ssd-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "300"
+ },
+ "ssd-map50": {
+  "column": "mAP50",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "0,160"
+ },
+ "ssd-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "16,0"
+ },
+ "ssd-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "0,028"
+ },
+ "ssd-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "2,8"
+ },
+ "ssd-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "0,080"
+ },
+ "ssd-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "8,0"
+ },
+ "ssd-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "0,286"
+ },
+ "ssd-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "28,6"
+ },
+ "ssd-model": {
+  "column": "model",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "SSD300-VGG16"
+ },
+ "ssd-n-det": {
+  "column": "n_det",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "1\\,152\\,000"
+ },
+ "ssd-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "COCO"
+ },
+ "ssd-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "39"
+ },
+ "ssd-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-006_ssd300",
+  "source": "experiments.csv",
+  "value": "16"
+ },
+ "sub-map50": {
+  "column": "mAP50",
+  "conf": 0.01,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,493"
+ },
+ "sub-mean-acc": {
+  "column": "mean_accuracy",
+  "conf": 0.01,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,156"
+ },
+ "sub-mean-prec": {
+  "column": "mean_precision",
+  "conf": 0.01,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,137"
+ },
+ "sub-mean-rec": {
+  "column": "mean_recall",
+  "conf": 0.01,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,601"
+ },
+ "sub-n-det": {
+  "conf": 0.01,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "264\\,938"
+ },
+ "sw-c0001-map50": {
+  "column": "mAP50",
+  "conf": 0.001,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,495"
+ },
+ "sw-c0001-mean-acc": {
+  "column": "mean_accuracy",
+  "conf": 0.001,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,085"
+ },
+ "sw-c0001-mean-prec": {
+  "column": "mean_precision",
+  "conf": 0.001,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,078"
+ },
+ "sw-c0001-mean-rec": {
+  "column": "mean_recall",
+  "conf": 0.001,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,620"
+ },
+ "sw-c0001-n-det": {
+  "conf": 0.001,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "498\\,850"
+ },
+ "sw-c01-map50": {
+  "column": "mAP50",
+  "conf": 0.01,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,493"
+ },
+ "sw-c01-mean-acc": {
+  "column": "mean_accuracy",
+  "conf": 0.01,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,156"
+ },
+ "sw-c01-mean-prec": {
+  "column": "mean_precision",
+  "conf": 0.01,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,137"
+ },
+ "sw-c01-mean-rec": {
+  "column": "mean_recall",
+  "conf": 0.01,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,601"
+ },
+ "sw-c01-n-det": {
+  "conf": 0.01,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "264\\,938"
+ },
+ "sw-c05-map50": {
+  "column": "mAP50",
+  "conf": 0.05,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,485"
+ },
+ "sw-c05-mean-acc": {
+  "column": "mean_accuracy",
+  "conf": 0.05,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,261"
+ },
+ "sw-c05-mean-prec": {
+  "column": "mean_precision",
+  "conf": 0.05,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,226"
+ },
+ "sw-c05-mean-rec": {
+  "column": "mean_recall",
+  "conf": 0.05,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,564"
+ },
+ "sw-c05-n-det": {
+  "conf": 0.05,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "148\\,415"
+ },
+ "sw-c25-map50": {
+  "column": "mAP50",
+  "conf": 0.25,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,428"
+ },
+ "sw-c25-mean-acc": {
+  "column": "mean_accuracy",
+  "conf": 0.25,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,469"
+ },
+ "sw-c25-mean-prec": {
+  "column": "mean_precision",
+  "conf": 0.25,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,412"
+ },
+ "sw-c25-mean-rec": {
+  "column": "mean_recall",
+  "conf": 0.25,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,436"
+ },
+ "sw-c25-n-det": {
+  "conf": 0.25,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "60\\,428"
+ },
+ "sw-c30-map50": {
+  "column": "mAP50",
+  "conf": 0.3,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,406"
+ },
+ "sw-c30-mean-acc": {
+  "column": "mean_accuracy",
+  "conf": 0.3,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,485"
+ },
+ "sw-c30-mean-prec": {
+  "column": "mean_precision",
+  "conf": 0.3,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,441"
+ },
+ "sw-c30-mean-rec": {
+  "column": "mean_recall",
+  "conf": 0.3,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,403"
+ },
+ "sw-c30-n-det": {
+  "conf": 0.3,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "52\\,825"
+ },
+ "sw-c50-map50": {
+  "column": "mAP50",
+  "conf": 0.5,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,294"
+ },
+ "sw-c50-mean-acc": {
+  "column": "mean_accuracy",
+  "conf": 0.5,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,427"
+ },
+ "sw-c50-mean-prec": {
+  "column": "mean_precision",
+  "conf": 0.5,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,535"
+ },
+ "sw-c50-mean-rec": {
+  "column": "mean_recall",
+  "conf": 0.5,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,268"
+ },
+ "sw-c50-n-det": {
+  "conf": 0.5,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "29\\,021"
+ },
+ "sw-md300-map50": {
+  "column": "mAP50",
+  "conf": 0.001,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,468"
+ },
+ "sw-md300-mean-acc": {
+  "column": "mean_accuracy",
+  "conf": 0.001,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,177"
+ },
+ "sw-md300-mean-prec": {
+  "column": "mean_precision",
+  "conf": 0.001,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,142"
+ },
+ "sw-md300-mean-rec": {
+  "column": "mean_recall",
+  "conf": 0.001,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "0,559"
+ },
+ "sw-md300-n-det": {
+  "conf": 0.001,
+  "source": "experiments/infer/EXP-002_yolo11s_sweep.csv",
+  "value": "206\\,880"
+ },
+ "yolo-n-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "0,601"
+ },
+ "yolo-n-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "0,406"
+ },
+ "yolo-n-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "0,703"
+ },
+ "yolo-n-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "0,113"
+ },
+ "yolo-n-batch": {
+  "column": "config.batch",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "16"
+ },
+ "yolo-n-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "74"
+ },
+ "yolo-n-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "174"
+ },
+ "yolo-n-exp": {
+  "column": "exp_id",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "EXP-001"
+ },
+ "yolo-n-gpu": {
+  "column": "gpu",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "A100-PCIE-40GB"
+ },
+ "yolo-n-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "640"
+ },
+ "yolo-n-map50": {
+  "column": "mAP50",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "0,456"
+ },
+ "yolo-n-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "45,6"
+ },
+ "yolo-n-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "0,073"
+ },
+ "yolo-n-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "7,3"
+ },
+ "yolo-n-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "0,067"
+ },
+ "yolo-n-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "6,7"
+ },
+ "yolo-n-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "0,594"
+ },
+ "yolo-n-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "59,4"
+ },
+ "yolo-n-model": {
+  "column": "model",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "YOLO11n"
+ },
+ "yolo-n-n-det": {
+  "column": "n_det",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "580\\,650"
+ },
+ "yolo-n-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "COCO"
+ },
+ "yolo-n-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "31"
+ },
+ "yolo-n-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "91"
+ },
+ "yolo-n-ul-map50": {
+  "column": "ul_mAP50",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "0,472"
+ },
+ "yolo-n-ul-map5095": {
+  "column": "ul_mAP50_95",
+  "run": "EXP-001_yolo11n",
+  "source": "experiments.csv",
+  "value": "0,221"
+ },
+ "yolo-s-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,625"
+ },
+ "yolo-s-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,466"
+ },
+ "yolo-s-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,755"
+ },
+ "yolo-s-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,135"
+ },
+ "yolo-s-batch": {
+  "column": "config.batch",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "16"
+ },
+ "yolo-s-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "78"
+ },
+ "yolo-s-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "178"
+ },
+ "yolo-s-exp": {
+  "column": "exp_id",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "EXP-002"
+ },
+ "yolo-s-gpu": {
+  "column": "gpu",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "L40S"
+ },
+ "yolo-s-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "640"
+ },
+ "yolo-s-map50": {
+  "column": "mAP50",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,495"
+ },
+ "yolo-s-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "49,5"
+ },
+ "yolo-s-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,085"
+ },
+ "yolo-s-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "8,5"
+ },
+ "yolo-s-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,078"
+ },
+ "yolo-s-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "7,8"
+ },
+ "yolo-s-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,620"
+ },
+ "yolo-s-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "62,0"
+ },
+ "yolo-s-model": {
+  "column": "model",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "YOLO11s"
+ },
+ "yolo-s-n-det": {
+  "column": "n_det",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "498\\,850"
+ },
+ "yolo-s-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "COCO"
+ },
+ "yolo-s-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "28"
+ },
+ "yolo-s-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "83"
+ },
+ "yolo-s-ul-map50": {
+  "column": "ul_mAP50",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,521"
+ },
+ "yolo-s-ul-map5095": {
+  "column": "ul_mAP50_95",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,251"
  }
 }

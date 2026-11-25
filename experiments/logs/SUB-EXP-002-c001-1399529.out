@@ -1,0 +1,14 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r2n2.hpc.lan job=1399529 gres=2 commit=8812b75 start=2026-11-25T23:39:45+01:00
+cmd: python predict.py EXP-002_yolo11s --conf 0.01 --tag c001
+name, memory.total [MiB], driver_version
+NVIDIA A100-PCIE-40GB, 40960 MiB, 615.71.10
+OK EXP-002_yolo11s: 852 imágenes, 322312 detecciones -> /media/beegfs/home/y404/y404034/image-detection/submissions/EXP-002_c001/prediction.zip
+end=2026-11-25T23:40:15+01:00 exit=0

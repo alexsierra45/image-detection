@@ -22,9 +22,9 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 | Entorno | Magerit: `.venv` con Python 3.13.5, torch 2.6.0+cu124, Ultralytics 8.4.218 (CHG-001). GPU *pendiente de verificar* (`slurm/gpu_check.sbatch`) |
 | Datos | Split por escena fijo (DEC-002): train 6838 / val 768 tiles (55 escenas). Export a YOLO en `cache/yolo` (CHG-002): 481 105 cajas, 7 descartadas, 44 344 recortadas al borde |
 | Métrica | Port 1:1 de la del profesor (CHG-003), validado: GT → mAP 1; versión rápida == referencia |
-| Mejor experimento | EXP-002 (YOLO11s): mAP@50 49,52 % en val. +3,94 pp sobre EXP-001, IC 95 % [+2,69, +4,98] |
+| Mejor experimento | EXP-002 (YOLO11s): mAP@50 49,52 % en val. +3,94 pp sobre EXP-001, IC 95 % [+2,69, +5,28] |
 | Referencia | Notebook del profesor (KerasCV YOLOv8-xs, 40 épocas, split aleatorio por tile): mAP 19,73 %, mRecall 21,07 %, mPrecision 37,37 %, mAccuracy 33,92 %. No comparable con nuestro split |
-| Próximo paso | Subir `submissions/EXP-002/prediction.zip` a Codabench (usuario) y anotar la nota en EXP-008; ejecutar el notebook entregable en SLURM; completar `delivery.yaml` (final EXP-002, conf_sweep) y redactar el informe. Opcional: repetir el `compare` SSD vs RetinaNet (ISS-007) |
+| Próximo paso | Subir `submissions/EXP-002_c001/prediction.zip` (conf 0.01, DEC-006) a Codabench y anotar la nota como `cb-final` en `delivery.yaml` y en EXP-008; después, `make bundle D=01` sin errores y subir el zip a Overleaf |
 
 ## Índice de experimentos
 
@@ -37,7 +37,7 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 | EXP-005 | — | P3 | imgsz 1024 | mejor talla | | | | | `EXP-005_*_1024` | pendiente |
 | EXP-006 | 2026-11-24 | P4 | SSD300-VGG16 COCO (torchvision) | — | 15,96 | 28,63 | 7,97 | 2,82 | `EXP-006_ssd300` | validado (1394535) |
 | EXP-007 | 2026-11-24 | P4 | RetinaNet-R50-FPN v2 COCO (torchvision), 18 ép. | — | 31,90 | 54,79 | 2,61 | 3,12 | `EXP-007_retinanet` | validado (1394536) |
-| EXP-008 | 2026-11-25 | P5 | Barrido de conf y max_det de exportación (sin reentrenar) | EXP-002 | 49,52 | 61,98 | 7,82 | 8,51 | — | validado (1399469); conf 0.001 elegido; submission generado (1399514) |
+| EXP-008 | 2026-11-25 | P5 | Umbral de exportación 0.01 (DEC-006), sin reentrenar | EXP-002 | 49,30 | 60,13 | 13,73 | 15,60 | — | validado; 1.er envío (conf 0.001) Codabench 44,78 (2.º); envío final (conf 0.01) pendiente de subir |
 
 ---
 
@@ -56,7 +56,7 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
   - mAP50 interno de Ultralytics por época: 43,6 (ép. 10) · 51,3 (ép. 50) · **52,1 (ép. 78)** · 50,8 (ép. 120). Meseta desde la época 50; la val loss de clasificación toca fondo hacia la 78 y luego sube ligeramente (sobreajuste leve).
   - mPrecision y mAcc son bajas porque se exportan 498 850 detecciones con conf ≥ 0.001; es lo esperado y se ajusta en EXP-008.
   - Truck (13,5) es el cuello de botella: clase rara y confundible con Small car/Bus (IDEA-003).
-- **Comparación:** frente a EXP-001 (mismo presupuesto de 2,1 h, CHG-010): **Δ mAP@50 +3,94 pp, IC 95 % [+2,69, +4,98] pp**, P(Δ ≤ 0) = 0,000 (bootstrap pareado por imagen, 500 réplicas, trabajo 1399467). Mejora significativa; mejora también en las otras tres métricas y en las cuatro clases.
+- **Comparación:** frente a EXP-001 (mismo presupuesto de 2,1 h, CHG-010): **Δ mAP@50 +3,94 pp, IC 95 % [+2,69, +5,28] pp**, P(Δ ≤ 0) = 0,000 (bootstrap pareado por imagen, 500 réplicas, trabajo 1399467). Mejora significativa; mejora también en las otras tres métricas y en las cuatro clases.
 - **Conclusión:** se confirma la hipótesis: la talla s es mejor que la n con un IC que excluye el 0. Es el mejor modelo de la entrega hasta ahora.
 - **Siguiente paso:** EXP-008 (umbral de exportación) sobre este run.
 
@@ -110,7 +110,15 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
   - `submissions/EXP-002/prediction.zip` (13,9 MB, contiene solo `prediction.json`, 98 MB); configuración en `submission_info.json` (pesos `best.pt` de la época 78, iou 0.7, sin TTA).
   - Comprobado en el nodo de acceso: claves `images`/`annotations`/`categories` como en la celda 23; 852 imágenes, que coinciden exactamente con `xview_test/`; 589 678 detecciones (Building 440 899, Small car 125 493, Truck 19 501, Bus 3785); todos los `image_id` de las anotaciones existen; `bbox` int xyxy y `confidence` como cadena; conf mínima 0.001; máximo 1500 por imagen; la suma de `num_objects` cuadra con el total.
   - Nota: la celda 23 del profesor calcula `num_objects` como la suma de los cuadrados por clase (bug inocuo: el evaluador no lo usa); nosotros guardamos el recuento real.
-- **Codabench:** *pendiente* de que un miembro del grupo suba el zip (competición 17966). Anotar aquí la nota de las 4 métricas.
+- **Codabench (test, 2026-11-25; captura del leaderboard aportada por el usuario):** mAP@50 **44,78** · Mean Accuracy 8,86 · Mean Precision 6,97 · Mean Recall 59,70. **2.º puesto** por mAP@50.
+  - Frente a val (49,52 / 8,51 / 7,82 / 61,98): −4,7 pp de mAP@50 en test (otras escenas; el val tiene solo 55 escenas). El patrón de las cuatro métricas es el mismo.
+  - Los demás equipos visibles: 47,15 / 24,31 / 17,70 / 59,26 (1.º), 43,28 / 48,55 / 39,24 / 46,94 y 42,74 / 49,01 / 38,42 / 47,47. Su mAcc y su mPrec, mucho más altas, son coherentes con exportar con un umbral mayor: nuestro barrido de val da mAcc 46,9 y mPrec 41,2 con conf 0.25, y mAcc 26,1 y mPrec 22,6 con conf 0.05. La baja mAcc/mPrec propia es el compromiso elegido en EXP-008, no un fallo del formato.
+  - El test no se usa para decidir (regla 8): la elección del umbral sigue basándose en val.
+- **Envío final con conf 0.01 (DEC-006; trabajo 1399529, `debug-gpu`, A100 r2n2, `predict.py EXP-002_yolo11s --conf 0.01 --tag c001`):**
+  - Salida: `submissions/EXP-002_c001/prediction.zip` (7,7 MB), 852 imágenes y 322 312 detecciones, conf mínima 0.01.
+  - Comprobado: coincide exactamente con filtrar el primer envío a conf ≥ 0.01 (322 312 detecciones). Es lo esperado: el NMS solo suprime una caja con otra de mayor confianza.
+  - Val con conf 0.01: mAP@50 49,30 · mRecall 60,13 · mPrecision 13,73 · mAcc 15,60.
+  - Codabench: *pendiente* de que el usuario lo suba.
 
 ### EXP-006: SSD300-VGG16 (torchvision, COCO)
 - **Fecha:** 2026-11-24 · **Fase:** P4 · **Base:** — (detector clásico de una etapa, referencia frente a YOLO) · **Estado:** ejecutado y validado (trabajo 1394535, L40S r2n7, standard-gpu-centos, 16 min)
@@ -291,6 +299,32 @@ Por ISS-004 y con autorización del usuario, se bajó con `scontrol update` el `
   - Son trabajos cortos por naturaleza (< 30 min), dentro del uso previsto de `debug`, no un troceado para eludir límites.
 - **Estado:** enviados con autorización (25/11): 1399467 (`compare` EXP-001 vs EXP-002; COMPLETED en 14 min 29 s), 1399468 (`compare` EXP-006 vs EXP-007; **TIMEOUT** a los 30 min, ISS-007) y 1399469 (`infer_sweep` EXP-002, EXP-008; COMPLETED en 1 min 7 s).
 
+### CHG-012: informe y slides de la entrega 1 redactados con los resultados (2026-11-25)
+- **`delivery.yaml`:**
+  - `final_experiment: EXP-002` y `models.final`.
+  - Deltas: nuevo `gain-retinanet-ssd`.
+  - Fuera `cmp-retinanet`: no hay bootstrap, ISS-007.
+  - `infer_sweeps` de EXP-008: conf 0.001 (envío), 0.01, 0.05, 0.25, 0.3, 0.5 y `max_det` 300.
+- **`figure_specs.yaml`:** `conf_sweep`, `pr_curves`, `examples` y `confusion` apuntan a `final`.
+- **Borradores:** todos los `\todoslot` rellenados, con cifras solo vía `\res{}`, salvo la nota de Codabench (pendiente del envío). También:
+  - recursos usados (Cesvima, GPU de cada run desde `experiments.csv`);
+  - presupuesto real de YOLO (CHG-010);
+  - corregida la escala de las cajas por defecto de SSD (7 % de la entrada, no 10 %);
+  - lectura de las curvas, PR, ejemplos y matriz de confusión (conf ≥ 0,25), revisadas como imagen.
+- **Corrección:** el IC de EXP-002 frente a EXP-001 se había transcrito mal en esta bitácora (+4,98); el valor de `experiments/compare/` es **[+2,69, +5,28] pp**.
+- **Actualización (2026-11-25, noche):**
+  - Primer envío registrado como `cb-first`.
+  - Umbral final 0.01 (DEC-006).
+  - Recorte por extensión: fuera la figura y la diapositiva de ejemplos, y texto del umbral condensado.
+  - Resultado: informe de unas 6,4 páginas (estimación) y 10 diapositivas; 4 errores, todos por la nota de Codabench del envío final (`cb-final`).
+- **Notebook entregable ejecutado** (trabajo 1399530, `debug-gpu`, A100 r2n2, 1 min 22 s, `tools/run_notebook.py`), con `EXP_ID='EXP-002'`, `EXPORT_CONF=0.01` y `RETRAIN=False` (reutiliza `best.pt` y la historia):
+  - Val: mAP 49,298 %, mAcc 15,599 %, mRec 60,126 %, mPrec 13,727 %, 264 938 detecciones; coincide con el barrido de EXP-008.
+  - Test: 852 imágenes y 322 312 detecciones, igual que `submissions/EXP-002_c001/`.
+  - Salidas guardadas en el propio notebook; `prediction.{json,zip}` en la raíz (sin versionar).
+- **Antes (primera versión), `make bundle D=01`:** 6 errores, todos por la nota de Codabench (`cb-final-*`). Dos avisos:
+  - informe de unas 6,7 páginas, sobre el rango de 4–6;
+  - 11 diapositivas de contenido, sobre las 8–10 esperadas.
+
 ---
 
 ## Incidencias (ISS)
@@ -423,6 +457,23 @@ Por ISS-004 (cola de standard-gpu estimada hasta el 5/12), el usuario elige enco
 - EXP-003, EXP-004 y EXP-005 se envían solo si los primeros arrancan a tiempo.
 - `--gres=gpu:1` sin tipo, para no restringir la cola. Riesgo: una V100 de 16 GB sería más lenta, de ahí el margen de `--time`. La métrica no depende de la GPU.
 - Velocidades de los smoke: YOLO11n ~18 s por época con el 5 % sin caché; RetinaNet ~38 img/s.
+
+### DEC-006: umbral de exportación del envío final 0.01 (2026-11-25)
+- **Decisión del usuario:** subir el umbral de exportación de 0.001 a 0.01 para el envío final.
+- **Motivo:** el primer envío (conf 0.001) quedó 2.º en mAP@50 pero con mAcc y mPrec muy por debajo del resto de equipos.
+- **Fundamento, en val (EXP-008), no en test:**
+
+  | conf | mAP@50 | mPrec | mAcc |
+  |---|---|---|---|
+  | 0.001 | 49,52 | 7,82 | 8,51 |
+  | 0.01 | 49,30 (−0,22 pp, por debajo del ruido de ±1,3 pp del bootstrap de EXP-002) | 13,73 (casi el doble) | 15,60 (casi el doble) |
+
+  - Con umbrales más altos el mAP@50 cae claramente: −1,1 pp con 0.05 y −6,8 pp con 0.25.
+- **Matiz:** la motivación para revisar el umbral vino de ver el leaderboard; el valor elegido sale del barrido de val. No se usa la nota de test para elegirlo.
+- **Aplicado en:**
+  - `xview_detection.ipynb` (`EXPORT_CONF = 0.01`);
+  - `delivery.yaml` (`infer_sweeps.sub`);
+  - `submissions/EXP-002_c001/`.
 
 ---
 

@@ -1,5 +1,16 @@
 \section{Conclusiones}
-\todoslot{conclusiones respaldadas por los resultados}
+\begin{itemize}
+  \item \textbf{La resolución efectiva manda.} Con objetos de unos \res{data-box-side-median} px, el orden de las familias (SSD $<$ RetinaNet $<$ YOLO11) sigue la resolución a la que cada detector ve los objetos y lo bien que sus anclas o puntos de asignación cubren tamaños pequeños.
+  \item \textbf{Más capacidad ayuda, y la diferencia es significativa.} YOLO11s supera a YOLO11n en +\res{cmp-size-delta} pp de mAP@50, con un IC 95\,\% que excluye el cero, y mejora en las cuatro clases.
+  \item \textbf{Las clases raras son el cuello de botella.} Truck (AP \res{final-ap-truck}) y Bus (AP \res{final-ap-bus}) fallan sobre todo por objetos no detectados, no por confusión con otras clases.
+  \item \textbf{Las métricas del challenge tiran en direcciones opuestas.} El umbral de exportación decide el compromiso: priorizamos el mAP@50, que es el que ordena el leaderboard.
+  \item \textbf{Siguientes pasos:}
+  \begin{itemize}
+    \item talla m y entrada de 1024 px;
+    \item rebalanceo de Bus y Truck;
+    \item en la entrega 2, detectores de dos etapas (Faster R-CNN) con el mismo protocolo.
+  \end{itemize}
+\end{itemize}
 
 \subsection{Valoración del uso de Cesvima}
 \label{sec:cesvima}
@@ -8,13 +19,16 @@
   \item El entorno se montó sin privilegios de administrador: un venv con el módulo de Python 3.13 y PyTorch 2.6 con CUDA 12.4, que funciona en las A100 por la compatibilidad entre versiones menores de CUDA 12.
   \item El dataset está compartido en \texttt{PROJECT}, así que basta un enlace simbólico y no hay que copiarlo.
   \item \texttt{debug-gpu} permite validar el pipeline completo en minutos.
+  \item La cuenta tenía acceso a una segunda partición de GPU (\texttt{standard-gpu-centos}, con L40S y A100) que no aparecía en la documentación. En ella, tres de los cuatro entrenamientos arrancaron en horas, no en días.
+  \item La partición \texttt{debug} de CPU sirvió para los análisis cortos (bootstrap y barrido de umbrales) sin cargar el nodo de acceso.
 \end{itemize}
 
 \textbf{Lo negativo:}
 \begin{itemize}
   \item \texttt{standard-gpu} y \texttt{debug-gpu} comparten solo 5 nodos. A cinco días de la entrega, SLURM estimaba el arranque de cualquier trabajo de GPU días más tarde.
   \item La QoS de depuración limita los minutos de GPU por trabajo, así que no sirve para entrenar.
-  \item Hubo que reducir el plan de experimentos.
+  \item Hubo que reducir el plan de experimentos: no se probaron la talla m ni la entrada de 1024 px.
+  \item El límite de tiempo de los trabajos de \texttt{debug} (30 min en nuestro script) no bastó para el bootstrap entre SSD y RetinaNet.
   \item El nodo de acceso tiene un \texttt{/tmp} casi lleno y un límite de 10 minutos de CPU por proceso, lo que obliga a cuidar la instalación y el análisis.
 \end{itemize}
 

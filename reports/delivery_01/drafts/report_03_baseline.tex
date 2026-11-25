@@ -5,7 +5,19 @@ Los cuatro detectores son de una etapa, parten de pesos COCO y se entrenan con v
   \item \textbf{RetinaNet-R50-FPN v2} [3]: combina una pirámide de características (P3--P7) con la \emph{focal loss}, que atenúa el desbalance entre fondo y objeto. Su entrada se reescala a 800 px.
   \item \textbf{YOLO11} [4], en tallas n y s: es un detector sin anclas, con cabeza desacoplada y \emph{mosaic}, que trabaja a 640 px nativos.
 \end{itemize}
-El presupuesto se recortó por la saturación de la cola de GPU (Sección~\ref{sec:cesvima}): 50 épocas para YOLO y 24 para los modelos de torchvision. La Tabla~\ref{tab:models} resume la configuración y los resultados de validación.
+El presupuesto se recortó por la saturación de la cola de GPU (Sección~\ref{sec:cesvima}):
+\begin{itemize}
+  \item \textbf{YOLO:} un presupuesto común de 2,1 h por run con parada temprana (100 épocas sin mejora). Ambas tallas pararon por la parada temprana, la n tras \res{yolo-n-epochs} épocas y la s tras \res{yolo-s-epochs}, así que el presupuesto no fue el factor limitante. El optimizador (AdamW) y su tasa de aprendizaje los elige Ultralytics.
+  \item \textbf{torchvision:} SGD con calentamiento y coseno, \res{ssd-epochs} épocas para SSD y \res{retinanet-epochs} para RetinaNet. Se guarda la época con mejor mAP@50 de validación.
+\end{itemize}
+
+\paragraph{Recursos.} Todo se ejecutó en el supercomputador Magerit (Cesvima, UPM) con trabajos SLURM de una GPU, 12 CPU y 48 GB:
+\begin{itemize}
+  \item YOLO11n en una \res{yolo-n-gpu}.
+  \item YOLO11s, SSD y RetinaNet en una \res{yolo-s-gpu}.
+  \item Los análisis (bootstrap y barrido de umbrales), en nodos de CPU.
+\end{itemize}
+No se usó ni PC local, ni Colab, ni Kaggle. La Tabla~\ref{tab:models} resume la configuración y los resultados de validación.
 
 \begin{table}[h]
   \centering

@@ -1,5 +1,19 @@
 \section{Resultado final}
-\todoslot{modelo final (\res{final-model}, \res{final-exp}) y sus métricas de validación (\res{final-map50}) y de Codabench (\res{cb-final-map50}); clase más difícil (Figura~\ref{fig:pr_curves})}
+El modelo final es \res{final-model} (\res{final-exp}), preentrenado en \res{final-pretrained}, con entrada de \res{final-imgsz} px y la mejor época, la \res{final-best-epoch}.
+\begin{itemize}
+  \item \textbf{Validación (umbral 0,001):} mAP@50 \res{final-map50}, Mean Recall \res{final-mean-rec}, Mean Precision \res{final-mean-prec} y Mean Accuracy \res{final-mean-acc}.
+  \item \textbf{Codabench, primer envío (umbral 0,001):} mAP@50 \res{cb-first-map50} (segundo puesto), Mean Recall \res{cb-first-mean-rec}, Mean Precision \res{cb-first-mean-prec} y Mean Accuracy \res{cb-first-mean-acc}.
+  \item \textbf{Codabench, envío final (umbral 0,01):} \todoslot{\res{cb-final-map50} y las otras tres métricas}
+\end{itemize}
+El patrón de test es el mismo que en validación. La Mean Precision del primer envío es baja porque cada detección de baja confianza cuenta como falso positivo frente a BACKGROUND (Figura~\ref{fig:conf_sweep}).
+
+La Figura~\ref{fig:pr_curves} ordena las clases por dificultad:
+\begin{itemize}
+  \item \textbf{Small car} (AP \res{final-ap-smallcar}): precisión de $\sim$0,85 o más hasta un recall de $\sim$0,6; alcanza un recall de $\sim$0,9.
+  \item \textbf{Building} (AP \res{final-ap-building}): la precisión cae de forma gradual.
+  \item \textbf{Bus} (AP \res{final-ap-bus}): pocas muestras y una curva escalonada.
+  \item \textbf{Truck} (AP \res{final-ap-truck}): la precisión no supera $\sim$0,3 salvo en las detecciones más seguras. Es la clase más difícil: tiene pocas muestras y una apariencia muy variable (camiones, remolques, maquinaria).
+\end{itemize}
 
 \begin{figure}[t]
   \centering
@@ -8,14 +22,12 @@
   \label{fig:pr_curves}
 \end{figure}
 
-\begin{figure}[t]
-  \centering
-  \safegraphics[width=\linewidth]{figures/examples.png}{Ejemplos}
-  \caption{\figcaption{examples}}
-  \label{fig:examples}
-\end{figure}
-
-\todoslot{qué muestran los ejemplos (Figura~\ref{fig:examples}) y la matriz de confusión (Figura~\ref{fig:confusion})}
+\paragraph{Matriz de confusión.} La de la Figura~\ref{fig:confusion} se calcula con confianza $\geq$ 0,25. Casi no hay confusiones entre clases: los errores van contra BACKGROUND.
+\begin{itemize}
+  \item \textbf{Columna BACKGROUND (objetos no detectados):} pesa sobre todo en Truck y en Bus.
+  \item \textbf{Fila BACKGROUND (falsos positivos):} la dominan Building y Small car.
+\end{itemize}
+Por tanto, mejorar Truck pasa por mejorar el recall (más resolución, rebalanceo de clases), no por separar mejor unas clases de otras.
 
 \begin{figure}[t]
   \centering

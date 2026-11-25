@@ -2,7 +2,13 @@
 Cada decisión compara runs que difieren en un solo factor, con el mAP@50 de validación. La diferencia se acompaña de un intervalo de confianza del 95\,\% obtenido por bootstrap pareado sobre las imágenes de validación, porque con una sola semilla una diferencia de $\sim$1 pp no es concluyente.
 
 \subsection{Familia de detector}
-\decisionpoint{Con objetos de $\sim$\res{data-box-side-median} px gana el detector que conserva más resolución efectiva.}{mAP@50 de validación: SSD \res{ssd-map50}, RetinaNet \res{retinanet-map50} y YOLO11n \res{yolo-n-map50} (Figura~\ref{fig:metric_bars}).}{\todoslot{resultado con el IC: \res{cmp-retinanet-delta} pp [\res{cmp-retinanet-ci-lo}; \res{cmp-retinanet-ci-hi}]}}{\todoslot{decisión}}
+\decisionpoint{Con objetos de $\sim$\res{data-box-side-median} px gana el detector que conserva más resolución efectiva.}{mAP@50 de validación: SSD \res{ssd-map50}, RetinaNet \res{retinanet-map50} y YOLO11n \res{yolo-n-map50} (Figura~\ref{fig:metric_bars}).}{Se confirma.
+\begin{itemize}
+  \item \textbf{SSD.} Reescala el tile de 640 a 300 px, y sus cajas por defecto más finas miden 0,07$\times$300 $\approx$ 21 px, unos 45 px del tile original: más que la mayoría de los objetos. Solo Building, la clase grande, se detecta razonablemente (AP \res{ssd-ap-building}, frente a \res{ssd-ap-truck} de Truck).
+  \item \textbf{RetinaNet.} Amplía la entrada a 800 px y su nivel P3 tiene stride 8, lo que le da +\res{gain-retinanet-ssd} pp sobre SSD. Aun así, sus anclas mínimas de 32 px (unos 26 px en el tile) siguen siendo grandes para los coches (AP \res{retinanet-ap-smallcar}).
+  \item \textbf{YOLO11n.} No usa anclas y asigna las cajas por alineación de tarea, con lo que supera a RetinaNet en +\res{gain-yolo-retinanet} pp. La mayor diferencia está en Small car (\res{yolo-n-ap-smallcar}).
+\end{itemize}
+No hay intervalo de confianza para estos pares: el bootstrap de SSD frente a RetinaNet no cupo en el tiempo del trabajo, porque cada uno exporta más de un millón de detecciones. Con diferencias de más de 13 pp, y viendo que en la comparación de tallas el IC tiene una anchura de unos $\pm$1,3 pp, la conclusión no depende de ello. Esta última inferencia es heurística.}{La familia YOLO11 pasa a la siguiente decisión.}
 
 \begin{figure}[t]
   \centering
@@ -12,7 +18,7 @@ Cada decisión compara runs que difieren en un solo factor, con el mAP@50 de val
 \end{figure}
 
 \subsection{Talla de YOLO11}
-\decisionpoint{Más capacidad ayuda a separar Bus y Truck, que son raras y parecidas.}{mAP@50 de \res{yolo-n-map50} (n) frente a \res{yolo-s-map50} (s); AP de Truck de \res{yolo-n-ap-truck} frente a \res{yolo-s-ap-truck} (Figura~\ref{fig:class_ap}, Tabla~\ref{tab:class_ap}).}{\todoslot{$\Delta$ = \res{cmp-size-delta} pp, IC [\res{cmp-size-ci-lo}; \res{cmp-size-ci-hi}]}}{\todoslot{decisión}}
+\decisionpoint{Más capacidad ayuda a separar Bus y Truck, que son raras y parecidas.}{mAP@50 de \res{yolo-n-map50} (n) frente a \res{yolo-s-map50} (s); AP de Truck de \res{yolo-n-ap-truck} frente a \res{yolo-s-ap-truck} (Figura~\ref{fig:class_ap}, Tabla~\ref{tab:class_ap}).}{Se confirma: $\Delta$ = +\res{cmp-size-delta} pp, IC 95\,\% [\res{cmp-size-ci-lo}; \res{cmp-size-ci-hi}], con 500 réplicas de bootstrap pareado por imagen. La s mejora en las cuatro clases, y Bus es la que más sube (\res{yolo-n-ap-bus} $\to$ \res{yolo-s-ap-bus}). Ambas tallas se entrenaron con el mismo presupuesto y la misma regla de parada.}{Modelo final: \res{final-model} (\res{final-exp}). Por falta de cola no se probó la talla m.}
 
 \begin{figure}[t]
   \centering
@@ -29,7 +35,12 @@ Cada decisión compara runs que difieren en un solo factor, con el mAP@50 de val
 \end{table}
 
 \subsection{Umbral de confianza del envío}
-\decisionpoint{El mAP@50 premia exportar muchas detecciones de baja confianza, mientras que Mean Precision y Mean Accuracy penalizan cada falso positivo exportado.}{\todoslot{barrido del umbral (Figura~\ref{fig:conf_sweep})}}{\todoslot{resultado}}{\todoslot{umbral del envío}}
+\decisionpoint{El mAP@50 premia exportar muchas detecciones de baja confianza, mientras que Mean Precision y Mean Accuracy penalizan cada falso positivo exportado.}{Se barre el umbral de exportación sobre las detecciones de validación del modelo final, sin reentrenar (Figura~\ref{fig:conf_sweep}). Con umbral 0,001 se exportan \res{sw-c0001-n-det} detecciones: mAP@50 \res{sw-c0001-map50}, Mean Precision \res{sw-c0001-mean-prec} y Mean Accuracy \res{sw-c0001-mean-acc}. Con umbral 0,3, Mean Accuracy llega a su máximo (\res{sw-c30-mean-acc}), pero el mAP@50 cae a \res{sw-c30-map50}.}{Se confirma: ningún umbral maximiza a la vez las cuatro métricas. Limitar a 300 detecciones por imagen cuesta bastante (mAP@50 \res{sw-md300-map50}), porque hay tiles con más de mil objetos.}{El primer envío usó 0,001, que maximiza el mAP@50. El final sube a 0,01, que equilibra mejor las cuatro métricas sin renunciar al mAP@50:
+\begin{itemize}
+  \item mAP@50: \res{sw-c0001-map50} $\to$ \res{sub-map50}, casi sin pérdida.
+  \item Mean Precision: \res{sw-c0001-mean-prec} $\to$ \res{sub-mean-prec}, casi el doble.
+\end{itemize}
+La elección se hace sobre validación.}
 
 \begin{figure}[t]
   \centering
@@ -39,7 +50,12 @@ Cada decisión compara runs que difieren en un solo factor, con el mAP@50 de val
 \end{figure}
 
 \subsection{Dinámica de entrenamiento}
-\todoslot{lectura de las curvas: ¿sobreajuste? ¿convergencia en el presupuesto de épocas? (Figura~\ref{fig:losses})}
+Las curvas de la Figura~\ref{fig:losses} muestran comportamientos distintos según el modelo:
+\begin{itemize}
+  \item \textbf{SSD y RetinaNet} convergen sin sobreajuste: la pérdida de validación se aplana al final del coseno. En SSD, el mAP de validación se estanca a mitad del entrenamiento mientras la pérdida de train sigue bajando, así que lo que lo limita es la resolución, no las épocas.
+  \item \textbf{En YOLO,} la pérdida de validación toca fondo cerca de la mejor época (\res{yolo-n-best-epoch} en la n y \res{yolo-s-best-epoch} en la s). Después, la de train sigue bajando y en la s la de validación sube ligeramente: es un sobreajuste leve. La parada temprana y la selección de la mejor época por mAP lo neutralizan.
+\end{itemize}
+Con más épocas no se habría ganado nada; con más datos o más resolución, probablemente sí.
 
 \begin{figure}[t]
   \centering

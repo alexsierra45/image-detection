@@ -6,10 +6,10 @@
       \begin{itemize}
         \item \textbf{Hipótesis}: con objetos de $\sim$\res{data-box-side-median} px gana el detector que conserve más resolución efectiva
         \item \textbf{Evidencia}: mAP@50 de validación: SSD \res{ssd-map50}, RetinaNet \res{retinanet-map50}, YOLO11n \res{yolo-n-map50}
-        \item \textbf{Resultado}: \todoslot{interpretación con el IC del bootstrap: \res{cmp-retinanet-delta} pp [\res{cmp-retinanet-ci-lo}; \res{cmp-retinanet-ci-hi}]}
+        \item \textbf{Resultado}: se confirma; RetinaNet +\res{gain-retinanet-ssd} pp sobre SSD, YOLO11n +\res{gain-yolo-retinanet} pp sobre RetinaNet (diferencias $\gg$ el ruido de $\sim$$\pm$1,3 pp)
       \end{itemize}
       \vspace{0.2cm}
-      \decisionblock{\todoslot{familia elegida y por qué}}
+      \decisionblock{YOLO11: entrada nativa de 640 px y asignación sin anclas}
     \end{column}
     \begin{column}{0.58\textwidth}
       \begin{figure}
@@ -19,7 +19,7 @@
       \end{figure}
     \end{column}
   \end{columns}
-  \speakernote{1.5}{\todoslot{qué decir: SSD a 300 px reduce los coches a unos 6 px; RetinaNet a 800 px los agranda; YOLO trabaja a 640 con stride 8}}
+  \speakernote{1.5}{El orden sigue la resolución efectiva. SSD reduce el tile a 300 px y sus cajas más pequeñas equivalen a unos 45 px, así que solo ve bien los edificios. RetinaNet amplía la entrada a 800 px y tiene un nivel de stride 8, pero sus anclas mínimas de 32 px siguen siendo grandes para los coches. YOLO11 trabaja a 640 nativos sin anclas y gana sobre todo en Small car. No hay IC aquí porque el bootstrap de estos modelos, con más de un millón de detecciones, no cupo en el trabajo; con diferencias de más de 13 pp no cambia la conclusión.}
 \end{frame}
 
 \begin{frame}{Decisión 2: ¿talla n o s de YOLO11?}
@@ -28,10 +28,10 @@
       \begin{itemize}
         \item \textbf{Hipótesis}: más capacidad ayuda a separar Bus y Truck, que son clases raras y parecidas
         \item \textbf{Evidencia}: mAP@50 \res{yolo-n-map50} (n) frente a \res{yolo-s-map50} (s); AP de Truck \res{yolo-n-ap-truck} frente a \res{yolo-s-ap-truck}
-        \item \textbf{Resultado}: \todoslot{$\Delta$ = \res{cmp-size-delta} pp, IC 95\,\% [\res{cmp-size-ci-lo}; \res{cmp-size-ci-hi}]}
+        \item \textbf{Resultado}: $\Delta$ = +\res{cmp-size-delta} pp, IC 95\,\% [\res{cmp-size-ci-lo}; \res{cmp-size-ci-hi}]: mejora en las 4 clases
       \end{itemize}
       \vspace{0.2cm}
-      \decisionblock{\todoslot{talla elegida}}
+      \decisionblock{Modelo final: YOLO11s (\res{final-exp})}
     \end{column}
     \begin{column}{0.58\textwidth}
       \begin{figure}
@@ -41,7 +41,7 @@
       \end{figure}
     \end{column}
   \end{columns}
-  \speakernote{1}{\todoslot{qué decir}}
+  \speakernote{1}{Ambas tallas con el mismo presupuesto de 2,1 horas y la misma parada temprana; las dos pararon solas, así que solo cambia la talla. El bootstrap pareado por imagen da un intervalo que excluye el cero. La talla s mejora en todas las clases, más en Bus. La talla m quedó fuera por la cola.}
 \end{frame}
 
 \begin{frame}{Decisión 3: umbral de confianza del envío}
@@ -49,11 +49,11 @@
     \begin{column}{0.38\textwidth}
       \begin{itemize}
         \item \textbf{Hipótesis}: el mAP@50 premia exportar muchas detecciones, mientras que Mean Precision y Mean Accuracy cuentan cada falso positivo
-        \item \textbf{Evidencia}: \todoslot{barrido del umbral sobre validación, sin reentrenar}
-        \item \textbf{Resultado}: \todoslot{...}
+        \item \textbf{Evidencia}: barrido del umbral sobre validación, sin reentrenar: con 0,001, mAP@50 \res{sw-c0001-map50} y mPrecision \res{sw-c0001-mean-prec}; con 0,01, \res{sub-map50} y \res{sub-mean-prec}; con 0,3, mAP@50 \res{sw-c30-map50} y mAcc \res{sw-c30-mean-acc}
+        \item \textbf{Resultado}: se confirma; ningún umbral maximiza las 4 métricas
       \end{itemize}
       \vspace{0.2cm}
-      \decisionblock{\todoslot{umbral del envío y qué métrica se prioriza}}
+      \decisionblock{Envío final con umbral 0,01: casi el mismo mAP@50 y el doble de precisión que con 0,001}
     \end{column}
     \begin{column}{0.58\textwidth}
       \begin{figure}
@@ -63,5 +63,5 @@
       \end{figure}
     \end{column}
   \end{columns}
-  \speakernote{1}{\todoslot{qué decir}}
+  \speakernote{1}{El AP integra toda la curva PR, así que exportar la cola de baja confianza solo puede sumar recall. Mean Precision y Mean Accuracy, en cambio, cuentan cada detección exportada. El primer envío usó 0,001; para el final subimos a 0,01, que casi no cuesta mAP y casi duplica la precisión. Limitar a 300 detecciones sí cuesta, porque hay tiles con más de mil objetos.}
 \end{frame}

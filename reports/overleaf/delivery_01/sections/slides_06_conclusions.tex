@@ -1,12 +1,12 @@
 \begin{frame}{Conclusiones y siguientes pasos}
   \begin{itemize}
-    \item \todoslot{conclusión 1 (familia y resolución efectiva)}
-    \item \todoslot{conclusión 2 (clases raras: Bus y Truck)}
-    \item \textbf{Cesvima}: el entorno funciona (PyTorch con CUDA 12.4 en las A100), pero a 5 días de la entrega la partición de GPU (5 nodos compartidos) estaba saturada. Eso obligó a reducir el plan a 4 experimentos y 50 épocas
+    \item \textbf{La resolución efectiva manda}: SSD (\res{ssd-map50}) $<$ RetinaNet (\res{retinanet-map50}) $<$ YOLO11 (\res{final-map50} con la talla s, +\res{cmp-size-delta} pp sobre la n, significativo)
+    \item \textbf{Clases raras}: Truck (AP \res{final-ap-truck}) y Bus (AP \res{final-ap-bus}) fallan por no detectarse, no por confundirse con otras clases
+    \item \textbf{Cesvima}: el entorno funciona (PyTorch con CUDA 12.4 en las A100), pero a 5 días de la entrega la partición de GPU (5 nodos compartidos) estaba saturada. Eso obligó a reducir el plan a 4 experimentos. La partición \texttt{standard-gpu-centos} lo desbloqueó
   \end{itemize}
   \vspace{0.2cm}
   \begin{alertblock}{Siguientes pasos}
-    \todoslot{entrega 2: detectores de dos etapas (Faster R-CNN) con el mismo protocolo; mayor resolución de entrada; tratamiento del desbalance}
+    Talla m y entrada de 1024 px; rebalanceo de Bus y Truck; entrega 2: detectores de dos etapas (Faster R-CNN) con el mismo protocolo
   \end{alertblock}
-  \speakernote{1}{\todoslot{cierre}}
+  \speakernote{1}{Resumen: con objetos de unos 20 px, la resolución efectiva decide la familia; dentro de YOLO, la talla s es significativamente mejor; el punto débil son las clases raras. Para el envío priorizamos el mAP@50.}
 \end{frame}

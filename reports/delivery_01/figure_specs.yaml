@@ -58,29 +58,22 @@
 
 - id: conf_sweep
   type: conf_sweep
-  select: {model: yolo-s}          # se cambia al modelo final elegido (EXP-008)
+  select: {model: final}          # EXP-002 (EXP-008)
   layout: full
   caption_es: "Métricas del challenge en validación según el umbral de confianza de exportación, con un máximo de 1500 detecciones por imagen y sin reentrenar (EXP-008)."
   caption_slides_es: "Métricas de validación según el umbral de exportación."
 
 - id: pr_curves
   type: pr_curves
-  select: {model: yolo-s}          # modelo final
+  select: {model: final}           # EXP-002
   layout: half
   caption_es: "Curvas precisión-recall de validación por clase del modelo final, con la métrica del challenge."
   caption_slides_es: "Curvas PR de validación por clase."
 
-- id: examples
-  type: examples
-  select: {model: yolo-s, n: 2, seed: 0}
-  options: {conf: 0.25}
-  layout: full
-  caption_es: "Dos tiles de validación elegidos al azar con semilla fija: anotaciones (blanco) y detecciones del modelo final con confianza de al menos 0,25 (color por clase)."
-  caption_slides_es: "Anotaciones (blanco) y detecciones con confianza de al menos 0,25."
 
 - id: confusion                    # SIEMPRE: diapositiva propia justo antes de las conclusiones (DEC-012 de recognition)
   type: confusion
-  select: {model: yolo-s}          # modelo final
+  select: {model: final}           # EXP-002
   options: {conf: 0.25}
   layout: half
   caption_es: "Matriz de confusión de detección del modelo final en validación (filas = anotación, normalizada por filas), con las detecciones de confianza de al menos 0,25. La fila BACKGROUND son los falsos positivos y la columna BACKGROUND, los objetos no detectados."

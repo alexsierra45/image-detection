@@ -6,7 +6,7 @@ short_title_es: "Detección en xView (1 etapa)"
 subtitle_es: "Entrega 1: YOLO, SSD y RetinaNet"
 date: auto
 baseline_experiment: EXP-001
-final_experiment: null           # se fija tras EXP-001..007 con el mAP@50 de validación (nunca con Codabench)
+final_experiment: EXP-002        # mejor mAP@50 de validación (EXP-001..007), IC frente a EXP-001 > 0 (nunca con Codabench)
 
 format: {metric: 3, pct: 1, pp: 1}
 
@@ -16,20 +16,31 @@ models:
   yolo-s: EXP-002_yolo11s
   ssd: EXP-006_ssd300
   retinanet: EXP-007_retinanet
-  # final: <run id del modelo elegido>
+  final: EXP-002_yolo11s
 table_models: [ssd, retinanet, yolo-n, yolo-s]
 
 deltas:
   - {key: gain-size, a: yolo-s, b: yolo-n, metric: mAP50}
   - {key: gain-yolo-ssd, a: yolo-n, b: ssd, metric: mAP50}
   - {key: gain-yolo-retinanet, a: yolo-n, b: retinanet, metric: mAP50}
+  - {key: gain-retinanet-ssd, a: retinanet, b: ssd, metric: mAP50}
 
 comparisons:                      # tools/compare.py <base> <new> -> experiments/compare/
   - {key: cmp-size, base: yolo-n, new: yolo-s}
-  - {key: cmp-retinanet, base: retinanet, new: yolo-n}
+  # SSD/RetinaNet/YOLO sin IC: el bootstrap de SSD vs RetinaNet no cupo en 30 min (ISS-007); diferencias >= 13 pp
 
-infer_sweeps: []                  # EXP-008: [{key: sub, run: <final>, conf: <umbral elegido>}]
-codabench: []                     # [{key: cb-final, exp: EXP-0NN, mAP50: ..., mean_accuracy: ..., mean_precision: ..., mean_recall: ..., source: "leaderboard 2026-11-2X"}]
+infer_sweeps:                     # EXP-008 (experiments/infer/<run>_sweep.csv)
+  - {key: sub, run: EXP-002_yolo11s, conf: 0.01}             # umbral del envío final (DEC-006)
+  - {key: sw-c0001, run: EXP-002_yolo11s, conf: 0.001}       # primer envío
+  - {key: sw-c01, run: EXP-002_yolo11s, conf: 0.01}
+  - {key: sw-c05, run: EXP-002_yolo11s, conf: 0.05}
+  - {key: sw-c25, run: EXP-002_yolo11s, conf: 0.25}
+  - {key: sw-c30, run: EXP-002_yolo11s, conf: 0.3}
+  - {key: sw-c50, run: EXP-002_yolo11s, conf: 0.5}
+  - {key: sw-md300, run: EXP-002_yolo11s, conf: 0.001, max_det: 300}
+codabench:                        # leaderboard de Codabench (competición 17966); test, nunca para decidir
+  - {key: cb-first, exp: EXP-002, mAP50: 0.4478, mean_accuracy: 0.0886, mean_precision: 0.0697, mean_recall: 0.5970, source: "leaderboard 2026-11-25, conf 0.001, 2.º puesto"}
+  # - {key: cb-final, exp: EXP-002, ...}   envío final con conf 0.01 (DEC-006): pendiente
 
 key_messages_es:
   - "Objetos muy pequeños (mediana ~23 px de lado) y densos (hasta 1029 por tile): la resolución efectiva manda."

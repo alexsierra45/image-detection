@@ -4,8 +4,9 @@
     \item \textbf{RetinaNet-R50-FPN} [3]: pirámide FPN (P3--P7) y \emph{focal loss} contra el desbalance fondo/objeto; entrada a 800 px (COCO, torchvision)
     \item \textbf{YOLO11} n y s [4]: sin anclas, cabeza desacoplada y \emph{mosaic}; entrada nativa de 640 px (COCO, Ultralytics)
     \item Entrenamiento: volteos horizontales y verticales (en imagen aérea no hay un ``arriba'' canónico), AMP, una GPU por modelo
+    \item Recursos: Cesvima (Magerit), \res{yolo-n-gpu} (YOLO11n) y \res{yolo-s-gpu} (el resto)
   \end{itemize}
   \vspace{0.2cm}
   \keymessage{Misma tarea, mismo split y misma métrica: lo que cambia es el detector.}
-  \speakernote{1}{Tres familias de detectores de una etapa. SSD es el clásico: sus cajas por defecto más pequeñas miden un 10\,\% de la imagen, unos 30 px a 300 de entrada, que es más que la mayoría de los coches reescalados. RetinaNet añade FPN y focal loss. YOLO11 es la versión actual de Ultralytics. Todos parten de pesos COCO.}
+  \speakernote{1}{Tres familias de detectores de una etapa. SSD es el clásico: sus cajas por defecto más pequeñas miden un 7\,\% de la entrada, unos 21 px a 300, que equivalen a unos 45 px del tile original: más que la mayoría de los coches. RetinaNet añade FPN y focal loss. YOLO11 es la versión actual de Ultralytics. Todos parten de pesos COCO.}
 \end{frame}

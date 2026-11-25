@@ -6,41 +6,36 @@
 - Omitted: none
 
 ## metric_bars (metric_bars)
-- Criterion: pending
-- Included: 
-- Omitted: EXP-006_ssd300, EXP-007_retinanet, EXP-001_yolo11n, EXP-002_yolo11s
+- Criterion: runs listed in figure_specs
+- Included: EXP-006_ssd300, EXP-007_retinanet, EXP-001_yolo11n, EXP-002_yolo11s
+- Omitted: none
 
 ## class_ap (class_ap)
-- Criterion: pending
-- Included: 
-- Omitted: EXP-006_ssd300, EXP-007_retinanet, EXP-001_yolo11n, EXP-002_yolo11s
+- Criterion: runs listed in figure_specs
+- Included: EXP-006_ssd300, EXP-007_retinanet, EXP-001_yolo11n, EXP-002_yolo11s
+- Omitted: none
 
 ## losses (losses)
-- Criterion: pending
-- Included: 
-- Omitted: EXP-006_ssd300, EXP-007_retinanet, EXP-001_yolo11n, EXP-002_yolo11s
+- Criterion: runs listed in figure_specs
+- Included: EXP-006_ssd300, EXP-007_retinanet, EXP-001_yolo11n, EXP-002_yolo11s
+- Omitted: none
 
 ## map_curves (map_curves)
-- Criterion: pending
-- Included: 
-- Omitted: EXP-006_ssd300, EXP-007_retinanet, EXP-001_yolo11n, EXP-002_yolo11s
+- Criterion: runs listed in figure_specs
+- Included: EXP-006_ssd300, EXP-007_retinanet, EXP-001_yolo11n, EXP-002_yolo11s
+- Omitted: none
 
 ## conf_sweep (conf_sweep)
-- Criterion: pending
-- Included: 
-- Omitted: EXP-002_yolo11s (infer_sweep)
+- Criterion: tools/infer_sweep.py on the val detections
+- Included: EXP-002_yolo11s
+- Omitted: none
 
 ## pr_curves (pr_curves)
-- Criterion: pending
-- Included: 
-- Omitted: EXP-002_yolo11s
-
-## examples (examples)
-- Criterion: pending
-- Included: 
-- Omitted: EXP-002_yolo11s
+- Criterion: model in figure_specs
+- Included: EXP-002_yolo11s
+- Omitted: none
 
 ## confusion (confusion)
-- Criterion: pending
-- Included: 
-- Omitted: EXP-002_yolo11s
+- Criterion: model in figure_specs, detections with conf >= 0.25
+- Included: EXP-002_yolo11s
+- Omitted: none

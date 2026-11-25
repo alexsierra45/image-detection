@@ -4,5 +4,5 @@
     \safegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figures/losses.png}{Pérdidas de train y validación}
     \caption{\footnotesize \figcaptionshort{losses}}
   \end{figure}
-  \speakernote{1}{\todoslot{¿sobreajuste? ¿hacían falta más épocas? cada familia tiene su propia pérdida, así que se comparan formas, no valores}}
+  \speakernote{1}{Cada familia tiene su propia pérdida: comparamos formas, no valores. SSD y RetinaNet convergen sin sobreajuste. En YOLO la validación toca fondo hacia la mejor época y luego, en la talla s, sube algo mientras train sigue bajando: sobreajuste leve, que neutralizan la parada temprana y la selección por mAP. Más épocas no habrían ayudado.}
 \end{frame}

@@ -1,0 +1,16 @@
+% >>> ARCHIVO GENERADO por scripts/build_results.py (solo el tabular). Se sobrescribe siempre. <<<
+\begin{tabular}{llrlrrrrrr}
+\toprule
+Modelo & EXP & Entrada & Preentr. & Épocas & mAP@50 & mRecall & mPrecision & mAcc & min \\
+\midrule
+RetinaNet-R50-FPN v2 & EXP-007 & 800 & COCO & 18 & 0,319 & 0,548 & 0,026 & 0,031 & 43 \\
+Faster R-CNN R50-FPN v2 & EXP-009 & 800 & COCO & 18 & 0,442 & 0,686 & 0,041 & 0,060 & 61 \\
+Faster R-CNN R50-FPN v2 & EXP-010 & 800 & COCO & 18 & 0,491 & 0,737 & 0,028 & 0,046 & 62 \\
+Faster R-CNN R50-FPN v2 & EXP-011 & 1024 & COCO & 18 & 0,461 & 0,711 & 0,041 & 0,059 & 86 \\
+Faster R-CNN MobileNetV3-FPN & EXP-012 & 800 & COCO & 18 & 0,186 & 0,489 & 0,017 & 0,031 & 24 \\
+Faster R-CNN R50-FPN v2 + NMS 0,5 & EXP-010 & 800 & COCO & 18 & 0,510 & 0,730 & 0,049 & 0,081 & 62 \\
+Faster R-CNN R50-FPN v2 + NMS 0,5 + TTA & EXP-010 & 800 & COCO & 18 & 0,539 & \textbf{0,747} & 0,036 & 0,060 & 62 \\
+YOLO11s & EXP-002 & 640 & COCO & 178 & 0,495 & 0,620 & \textbf{0,078} & \textbf{0,085} & 83 \\
+Ensemble YOLO11s + Faster R-CNN + TTA & IDEA-004 & -- & COCO & -- & \textbf{0,561} & 0,741 & 0,042 & 0,070 & -- \\
+\bottomrule
+\end{tabular}

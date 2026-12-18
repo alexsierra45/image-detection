@@ -1,0 +1,170 @@
+{
+ "row": {
+  "id": "SMOKE_frcnn2",
+  "exp_id": "SMOKE",
+  "phase": "P0",
+  "change": "smoke test EXP-015/017 (muestreo 512/2048 + rot90, 5 % train)",
+  "family": "tv",
+  "model": "fasterrcnn_r50_fpn_v2",
+  "pretrained": true,
+  "imgsz": 1024,
+  "epochs": 1,
+  "actual_epochs": 1,
+  "best_epoch": 1,
+  "mAP50": 0.09154,
+  "mean_accuracy": 0.0266,
+  "mean_precision": 0.0168,
+  "mean_recall": 0.46952,
+  "AP_Small car": 0.18379,
+  "AP_Bus": 0.00188,
+  "AP_Truck": 0.00341,
+  "AP_Building": 0.1771,
+  "ul_mAP50": null,
+  "ul_mAP50_95": null,
+  "n_det": 1136637,
+  "infer_conf": 0.001,
+  "infer_max_det": 1500,
+  "time_train_s": 45,
+  "s_per_epoch": 45.3,
+  "time_pred_s": 34,
+  "gpu": "Tesla V100-PCIE-16GB",
+  "job": "1425854",
+  "notes": "",
+  "config": "{\"batch\": 8, \"data\": \"xview_det.yaml\", \"epochs\": 1, \"family\": \"tv\", \"fraction\": 0.05, \"imgsz\": 640, \"infer\": {\"augment\": false, \"conf\": 0.001, \"iou\": 0.5, \"max_det\": 1500}, \"model\": \"fasterrcnn_r50_fpn_v2\", \"pretrained\": true, \"seed\": 0, \"tv_args\": {\"anchor_scales\": null, \"anchor_sizes\": [16, 32, 64, 128, 256], \"box_batch\": 2048, \"eval_every\": 1, \"lr\": 0.01, \"max_hours\": null, \"min_size\": 1024, \"momentum\": 0.9, \"rot90\": true, \"rpn_batch\": 512, \"warmup_iters\": 1000, \"weight_decay\": 0.0001, \"workers\": 4}, \"yolo_args\": {\"cache\": \"ram\", \"close_mosaic\": 10, \"cos_lr\": false, \"flipud\": 0.5, \"optimizer\": \"auto\", \"patience\": 100, \"time\": 2.1, \"workers\": 10}}"
+ },
+ "config": {
+  "family": "tv",
+  "model": "fasterrcnn_r50_fpn_v2",
+  "pretrained": true,
+  "imgsz": 640,
+  "epochs": 1,
+  "batch": 8,
+  "seed": 0,
+  "fraction": 0.05,
+  "data": "xview_det.yaml",
+  "yolo_args": {
+   "optimizer": "auto",
+   "cos_lr": false,
+   "close_mosaic": 10,
+   "patience": 100,
+   "flipud": 0.5,
+   "workers": 10,
+   "cache": "ram",
+   "time": 2.1
+  },
+  "tv_args": {
+   "lr": 0.01,
+   "momentum": 0.9,
+   "weight_decay": 0.0001,
+   "warmup_iters": 1000,
+   "workers": 4,
+   "min_size": 1024,
+   "anchor_scales": null,
+   "eval_every": 1,
+   "max_hours": null,
+   "anchor_sizes": [
+    16,
+    32,
+    64,
+    128,
+    256
+   ],
+   "rpn_batch": 512,
+   "box_batch": 2048,
+   "rot90": true
+  },
+  "infer": {
+   "conf": 0.001,
+   "iou": 0.5,
+   "max_det": 1500,
+   "augment": false
+  }
+ },
+ "metrics": {
+  "AP_Small car": 0.1837871238578359,
+  "recall_Small car": 0.6885712750523884,
+  "precision_Small car": 0.04151521630674934,
+  "AP_Bus": 0.0018753362899974343,
+  "recall_Bus": 0.4882943143812709,
+  "precision_Bus": 0.0018998418967188689,
+  "AP_Truck": 0.0034123276381207972,
+  "recall_Truck": 0.5336405529953917,
+  "precision_Truck": 0.002542428700024151,
+  "AP_Building": 0.17709593545850189,
+  "recall_Building": 0.6371037328831364,
+  "precision_Building": 0.038031635548448794,
+  "mAP50": 0.09154268081111401,
+  "mean_accuracy": 0.026600330639299587,
+  "mean_precision": 0.01679782449038823,
+  "mean_recall": 0.4695219750624375,
+  "n_det": 1136637,
+  "n_gt": 46949,
+  "confusion": [
+   [
+    0,
+    295867,
+    153405,
+    227156,
+    429541
+   ],
+   [
+    5796,
+    12815,
+    0,
+    0,
+    0
+   ],
+   [
+    306,
+    0,
+    292,
+    0,
+    0
+   ],
+   [
+    506,
+    0,
+    0,
+    579,
+    0
+   ],
+   [
+    9673,
+    0,
+    0,
+    0,
+    16982
+   ]
+  ]
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "lr": 0.0,
+   "train_time_s": 32.1,
+   "train_loss_classifier": 0.5307264845995676,
+   "train_loss_box_reg": 0.2074512684762123,
+   "train_loss_objectness": 0.20352181951914514,
+   "train_loss_rpn_box_reg": 0.09697329578921199,
+   "train_loss": 1.038672868384137,
+   "val_loss_classifier": 0.4299732979975249,
+   "val_loss_box_reg": 0.3231901997014096,
+   "val_loss_objectness": 0.20659490164957547,
+   "val_loss_rpn_box_reg": 0.08670269325375557,
+   "val_loss": 1.0464610926022655,
+   "val_mAP50": 0.10242214054956589,
+   "val_mean_recall": 0.3815634816202763,
+   "val_mean_precision": 0.01914287729610926
+  }
+ ],
+ "slurm": {
+  "SLURM_JOB_ID": "1425854",
+  "SLURM_JOB_NAME": "SMOKE-frcnn2",
+  "SLURM_JOB_PARTITION": "debug-gpu",
+  "SLURM_JOB_GPUS": "1",
+  "SLURM_CPUS_PER_TASK": "6",
+  "host": "r2n6.hpc.lan",
+  "gpu": "Tesla V100-PCIE-16GB"
+ },
+ "weights": "/media/beegfs/home/y404/y404034/image-detection/experiments/runs/SMOKE_frcnn2/best.pt"
+}

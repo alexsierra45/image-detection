@@ -216,10 +216,14 @@ def save_dets(path, dets, filenames):
 def load_dets(path):
     z = np.load(path)
     filenames = z['filenames'].tolist()
+    # ISS-008: read each array ONCE (z[...] decompresses on every access) and split by image with a stable sort
+    img, boxes, scores, labels = z['image'], z['boxes'], z['scores'], z['labels']
+    order = np.argsort(img, kind='stable')
+    bounds = np.searchsorted(img[order], np.arange(len(filenames) + 1))
     dets = {}
     for i, f in enumerate(filenames):
-        m = z['image'] == i
-        dets[f] = (z['boxes'][m].astype(np.float64), z['scores'][m].astype(np.float64), z['labels'][m].astype(np.int64))
+        m = order[bounds[i]:bounds[i + 1]]
+        dets[f] = (boxes[m].astype(np.float64), scores[m].astype(np.float64), labels[m].astype(np.int64))
     return dets, filenames
 
 

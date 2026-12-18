@@ -1,0 +1,12 @@
+\begin{frame}{Faster R-CNN: detector de dos etapas}
+  \begin{itemize}
+    \item \textbf{Etapa 1, RPN} [2]: anclas sobre la FPN (P2--P6) $\rightarrow$ propuestas de región sin clase
+    \item \textbf{Etapa 2, Fast R-CNN} [8]: RoIAlign por propuesta $\rightarrow$ clase (4 + fondo) y caja refinada
+    \item \textbf{Base (EXP-009)}: R50-FPN v2 de torchvision [7], COCO, \textbf{la misma receta que RetinaNet} de la entrega 1 (800 px, \res{frcnn-epochs} épocas, SGD, volteos)
+    \item Ajustes por densidad: 2000/3000 propuestas (train/test) y hasta 1500 detecciones por imagen
+    \item Recursos: Cesvima (Magerit), una \res{frcnn-gpu} por entrenamiento; inferencias en \texttt{debug-gpu} y análisis en CPU
+  \end{itemize}
+  \vspace{0.2cm}
+  \keymessage{Comparar con RetinaNet aísla un solo factor: una etapa frente a dos.}
+  \speakernote{1}{Faster R-CNN separa localizar de clasificar. La RPN propone regiones con objeto y la segunda etapa recorta cada una y la clasifica con un muestreo equilibrado de positivos y negativos. Usamos exactamente la receta de RetinaNet para que la diferencia sea solo la arquitectura. Subimos las propuestas a 3000 porque un tile llega a \res{data-obj-max} objetos y con las 1000 por defecto no se podría alcanzar todo el recall.}
+\end{frame}

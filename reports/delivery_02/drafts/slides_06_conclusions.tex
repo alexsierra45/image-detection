@@ -1,0 +1,14 @@
+\begin{frame}{Conclusiones y siguientes pasos}
+  \begin{itemize}
+    \item \textbf{Dos etapas $>$ una con la misma receta}: +\res{gain-stage} pp sobre RetinaNet (significativo)
+    \item \textbf{Adaptar al dominio pesa más}: anclas de 16 px, NMS 0,5 y TTA llevan Faster R-CNN de \res{frcnn-map50} a \res{final-map50}
+    \item \textbf{No mejoraron} ($\sim$0,5 pp o menos, no concluyente): más muestras por imagen (\res{frcnn-samp-map50}), anclas 16 + 1024 (\res{frcnn-a16-1024-map50}), giros al entrenar (\res{frcnn-rot90-map50})
+    \item \textbf{Ensemble} YOLO11s + Faster R-CNN con TTA: \res{ens-tta-map50} (mezcla las dos familias; no es el modelo de la entrega)
+    \item \textbf{Cesvima}: \texttt{standard-gpu} respondió en horas; \texttt{debug-gpu} permitió iterar la inferencia sin reentrenar
+  \end{itemize}
+  \vspace{0.2cm}
+  \begin{alertblock}{Entrega 3}
+    Mejorar Precision y Accuracy sin perder mAP@50: falsos positivos de Building, umbral por clase y supresión entre clases
+  \end{alertblock}
+  \speakernote{1}{Resumen: la arquitectura de dos etapas gana a una etapa con la misma receta, pero la mayor parte de la mejora viene de adaptar anclas e inferencia a objetos pequeños y densos. Probamos tres cambios de entrenamiento que no dieron mejoras concluyentes. Combinar las dos familias da el mejor número, aunque ya no es un detector de dos etapas puro.}
+\end{frame}

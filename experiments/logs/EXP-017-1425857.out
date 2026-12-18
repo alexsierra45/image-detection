@@ -1,0 +1,84 @@
+apps/avx512-2025: este nodo no es Intel. Para nodos AMD Zen 5 usa 'module load
+apps/zen5-2025' y para GPU usa 'module load apps/gpu-2025'. 
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r2n10.hpc.lan job=1425857 gres=1 commit=fe5fef0 start=2026-12-17T11:48:30+01:00
+cmd: python sweep.py exp017
+name, memory.total [MiB], driver_version
+NVIDIA L40S, 46068 MiB, 615.71.10
+=== EXP-017_frcnn_rot90 (EXP-017) aumento con giros aleatorios de 90 grados
+{
+ "family": "tv",
+ "model": "fasterrcnn_r50_fpn_v2",
+ "pretrained": true,
+ "imgsz": 640,
+ "epochs": 18,
+ "batch": 8,
+ "seed": 0,
+ "fraction": 1.0,
+ "data": "xview_det.yaml",
+ "yolo_args": {
+  "optimizer": "auto",
+  "cos_lr": false,
+  "close_mosaic": 10,
+  "patience": 100,
+  "flipud": 0.5,
+  "workers": 10,
+  "cache": "ram",
+  "time": 2.1
+ },
+ "tv_args": {
+  "lr": 0.01,
+  "momentum": 0.9,
+  "weight_decay": 0.0001,
+  "warmup_iters": 1000,
+  "workers": 10,
+  "min_size": null,
+  "anchor_scales": null,
+  "eval_every": 2,
+  "max_hours": 1.9,
+  "anchor_sizes": [
+   16,
+   32,
+   64,
+   128,
+   256
+  ],
+  "rot90": true
+ },
+ "infer": {
+  "conf": 0.001,
+  "iou": 0.5,
+  "max_det": 1500,
+  "augment": false
+ }
+}
+/media/beegfs/home/y404/y404034/image-detection/.venv/lib/python3.13/site-packages/torch/optim/lr_scheduler.py:227: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+epoch 1/18 {'epoch': 1, 'lr': 0.0085, 'train_time_s': 184.0, 'train_loss_classifier': 0.4347, 'train_loss_box_reg': 0.4596, 'train_loss_objectness': 0.1704, 'train_loss_rpn_box_reg': 0.09, 'train_loss': 1.1546, 'val_loss_classifier': 0.391, 'val_loss_box_reg': 0.4725, 'val_loss_objectness': 0.099, 'val_loss_rpn_box_reg': 0.0745, 'val_loss': 1.0369}
+epoch 2/18 {'epoch': 2, 'lr': 0.0099, 'train_time_s': 181.8, 'train_loss_classifier': 0.363, 'train_loss_box_reg': 0.4473, 'train_loss_objectness': 0.067, 'train_loss_rpn_box_reg': 0.0637, 'train_loss': 0.9409, 'val_loss_classifier': 0.3748, 'val_loss_box_reg': 0.4506, 'val_loss_objectness': 0.0842, 'val_loss_rpn_box_reg': 0.0683, 'val_loss': 0.978, 'val_mAP50': 0.4308, 'val_mean_recall': 0.718, 'val_mean_precision': 0.027}
+epoch 3/18 {'epoch': 3, 'lr': 0.0097, 'train_time_s': 181.9, 'train_loss_classifier': 0.352, 'train_loss_box_reg': 0.4395, 'train_loss_objectness': 0.0575, 'train_loss_rpn_box_reg': 0.0593, 'train_loss': 0.9085, 'val_loss_classifier': 0.3639, 'val_loss_box_reg': 0.4513, 'val_loss_objectness': 0.0822, 'val_loss_rpn_box_reg': 0.0643, 'val_loss': 0.9617}
+epoch 4/18 {'epoch': 4, 'lr': 0.0093, 'train_time_s': 181.5, 'train_loss_classifier': 0.3452, 'train_loss_box_reg': 0.4353, 'train_loss_objectness': 0.0539, 'train_loss_rpn_box_reg': 0.0571, 'train_loss': 0.8916, 'val_loss_classifier': 0.3616, 'val_loss_box_reg': 0.4506, 'val_loss_objectness': 0.0755, 'val_loss_rpn_box_reg': 0.0643, 'val_loss': 0.952, 'val_mAP50': 0.467, 'val_mean_recall': 0.7275, 'val_mean_precision': 0.0294}
+epoch 5/18 {'epoch': 5, 'lr': 0.0088, 'train_time_s': 181.9, 'train_loss_classifier': 0.341, 'train_loss_box_reg': 0.4312, 'train_loss_objectness': 0.0508, 'train_loss_rpn_box_reg': 0.0556, 'train_loss': 0.8785, 'val_loss_classifier': 0.3648, 'val_loss_box_reg': 0.4532, 'val_loss_objectness': 0.0803, 'val_loss_rpn_box_reg': 0.0629, 'val_loss': 0.9612}
+epoch 6/18 {'epoch': 6, 'lr': 0.0081, 'train_time_s': 181.9, 'train_loss_classifier': 0.3357, 'train_loss_box_reg': 0.4276, 'train_loss_objectness': 0.0485, 'train_loss_rpn_box_reg': 0.0544, 'train_loss': 0.8662, 'val_loss_classifier': 0.3598, 'val_loss_box_reg': 0.442, 'val_loss_objectness': 0.0698, 'val_loss_rpn_box_reg': 0.0604, 'val_loss': 0.9321, 'val_mAP50': 0.4554, 'val_mean_recall': 0.727, 'val_mean_precision': 0.0355}
+epoch 7/18 {'epoch': 7, 'lr': 0.0073, 'train_time_s': 181.6, 'train_loss_classifier': 0.3327, 'train_loss_box_reg': 0.4247, 'train_loss_objectness': 0.0469, 'train_loss_rpn_box_reg': 0.0535, 'train_loss': 0.8578, 'val_loss_classifier': 0.3538, 'val_loss_box_reg': 0.4379, 'val_loss_objectness': 0.0699, 'val_loss_rpn_box_reg': 0.0598, 'val_loss': 0.9214}
+epoch 8/18 {'epoch': 8, 'lr': 0.0065, 'train_time_s': 182.0, 'train_loss_classifier': 0.3283, 'train_loss_box_reg': 0.4216, 'train_loss_objectness': 0.0441, 'train_loss_rpn_box_reg': 0.0527, 'train_loss': 0.8467, 'val_loss_classifier': 0.3515, 'val_loss_box_reg': 0.4423, 'val_loss_objectness': 0.0722, 'val_loss_rpn_box_reg': 0.0603, 'val_loss': 0.9263, 'val_mAP50': 0.4846, 'val_mean_recall': 0.7324, 'val_mean_precision': 0.0358}
+epoch 9/18 {'epoch': 9, 'lr': 0.0055, 'train_time_s': 182.1, 'train_loss_classifier': 0.3255, 'train_loss_box_reg': 0.4188, 'train_loss_objectness': 0.0439, 'train_loss_rpn_box_reg': 0.052, 'train_loss': 0.8402, 'val_loss_classifier': 0.3543, 'val_loss_box_reg': 0.4429, 'val_loss_objectness': 0.0705, 'val_loss_rpn_box_reg': 0.0592, 'val_loss': 0.9269}
+epoch 10/18 {'epoch': 10, 'lr': 0.0046, 'train_time_s': 181.7, 'train_loss_classifier': 0.3231, 'train_loss_box_reg': 0.4173, 'train_loss_objectness': 0.0421, 'train_loss_rpn_box_reg': 0.0517, 'train_loss': 0.8341, 'val_loss_classifier': 0.3542, 'val_loss_box_reg': 0.4438, 'val_loss_objectness': 0.0674, 'val_loss_rpn_box_reg': 0.0593, 'val_loss': 0.9247, 'val_mAP50': 0.4949, 'val_mean_recall': 0.7288, 'val_mean_precision': 0.0388}
+epoch 11/18 {'epoch': 11, 'lr': 0.0037, 'train_time_s': 182.0, 'train_loss_classifier': 0.3195, 'train_loss_box_reg': 0.4129, 'train_loss_objectness': 0.0414, 'train_loss_rpn_box_reg': 0.051, 'train_loss': 0.8247, 'val_loss_classifier': 0.356, 'val_loss_box_reg': 0.4442, 'val_loss_objectness': 0.0652, 'val_loss_rpn_box_reg': 0.0587, 'val_loss': 0.9241}
+epoch 12/18 {'epoch': 12, 'lr': 0.0028, 'train_time_s': 182.1, 'train_loss_classifier': 0.3158, 'train_loss_box_reg': 0.4114, 'train_loss_objectness': 0.0404, 'train_loss_rpn_box_reg': 0.0506, 'train_loss': 0.8182, 'val_loss_classifier': 0.3578, 'val_loss_box_reg': 0.4473, 'val_loss_objectness': 0.0692, 'val_loss_rpn_box_reg': 0.0598, 'val_loss': 0.9341, 'val_mAP50': 0.5023, 'val_mean_recall': 0.726, 'val_mean_precision': 0.0452}
+epoch 13/18 {'epoch': 13, 'lr': 0.002, 'train_time_s': 181.9, 'train_loss_classifier': 0.3139, 'train_loss_box_reg': 0.409, 'train_loss_objectness': 0.0392, 'train_loss_rpn_box_reg': 0.05, 'train_loss': 0.8122, 'val_loss_classifier': 0.3539, 'val_loss_box_reg': 0.4393, 'val_loss_objectness': 0.0695, 'val_loss_rpn_box_reg': 0.0588, 'val_loss': 0.9215}
+epoch 14/18 {'epoch': 14, 'lr': 0.0013, 'train_time_s': 182.2, 'train_loss_classifier': 0.3111, 'train_loss_box_reg': 0.4072, 'train_loss_objectness': 0.0393, 'train_loss_rpn_box_reg': 0.0497, 'train_loss': 0.8073, 'val_loss_classifier': 0.3516, 'val_loss_box_reg': 0.4364, 'val_loss_objectness': 0.0671, 'val_loss_rpn_box_reg': 0.058, 'val_loss': 0.9132, 'val_mAP50': 0.512, 'val_mean_recall': 0.7321, 'val_mean_precision': 0.0436}
+epoch 15/18 {'epoch': 15, 'lr': 0.0008, 'train_time_s': 181.8, 'train_loss_classifier': 0.3089, 'train_loss_box_reg': 0.4047, 'train_loss_objectness': 0.0387, 'train_loss_rpn_box_reg': 0.0494, 'train_loss': 0.8016, 'val_loss_classifier': 0.3527, 'val_loss_box_reg': 0.4428, 'val_loss_objectness': 0.0671, 'val_loss_rpn_box_reg': 0.059, 'val_loss': 0.9216}
+epoch 16/18 {'epoch': 16, 'lr': 0.0003, 'train_time_s': 181.5, 'train_loss_classifier': 0.3075, 'train_loss_box_reg': 0.4043, 'train_loss_objectness': 0.0379, 'train_loss_rpn_box_reg': 0.0492, 'train_loss': 0.7989, 'val_loss_classifier': 0.3514, 'val_loss_box_reg': 0.4377, 'val_loss_objectness': 0.0671, 'val_loss_rpn_box_reg': 0.058, 'val_loss': 0.9142, 'val_mAP50': 0.5145, 'val_mean_recall': 0.7299, 'val_mean_precision': 0.0464}
+epoch 17/18 {'epoch': 17, 'lr': 0.0001, 'train_time_s': 181.6, 'train_loss_classifier': 0.3075, 'train_loss_box_reg': 0.4028, 'train_loss_objectness': 0.0381, 'train_loss_rpn_box_reg': 0.0491, 'train_loss': 0.7974, 'val_loss_classifier': 0.3513, 'val_loss_box_reg': 0.438, 'val_loss_objectness': 0.0676, 'val_loss_rpn_box_reg': 0.0584, 'val_loss': 0.9153}
+epoch 18/18 {'epoch': 18, 'lr': 0.0, 'train_time_s': 181.7, 'train_loss_classifier': 0.3068, 'train_loss_box_reg': 0.4038, 'train_loss_objectness': 0.0377, 'train_loss_rpn_box_reg': 0.0492, 'train_loss': 0.7975, 'val_loss_classifier': 0.3518, 'val_loss_box_reg': 0.4378, 'val_loss_objectness': 0.0676, 'val_loss_rpn_box_reg': 0.0581, 'val_loss': 0.9153, 'val_mAP50': 0.5151, 'val_mean_recall': 0.7314, 'val_mean_precision': 0.0453}
+VAL EXP-017_frcnn_rot90: mAP50 0.5151 | mAcc 0.0765 | mPrec 0.0453 | mRec 0.7314 | AP {'Small car': 0.7616, 'Bus': 0.5003, 'Truck': 0.1623, 'Building': 0.6364}
+RUN DONE EXP-017_frcnn_rot90 in 3671 s
+end=2026-12-17T12:49:46+01:00 exit=0

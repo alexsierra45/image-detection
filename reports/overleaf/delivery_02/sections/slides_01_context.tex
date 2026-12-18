@@ -1,0 +1,20 @@
+\begin{frame}{Objetivo, datos y protocolo}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.4\textwidth}
+      \begin{itemize}
+        \item \textbf{4 clases} en tiles de 640$\times$640 px de WorldView-3: \res{data-n-images} anotados y \res{data-n-test} de test
+        \item Objetos \textbf{pequeños} (mediana de \res{data-box-side-median} px) y \textbf{densos} (hasta \res{data-obj-max} por tile)
+        \item \textbf{Mismo protocolo que la entrega 1}: split por escena, métrica del challenge (decide el mAP@50), conf 0,001 y hasta 1500 detecciones
+        \item Un factor por experimento, con IC 95\,\% por bootstrap pareado
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \begin{figure}
+        \centering
+        \safegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figures/dataset.png}{Cajas por clase y tamaño}
+        \caption{\footnotesize \figcaptionshort{dataset}}
+      \end{figure}
+    \end{column}
+  \end{columns}
+  \speakernote{1}{La tarea y los datos son los de la entrega 1, así que los resultados se pueden comparar directamente: mismo split de validación agrupado por escena, misma métrica del profesor e igual inferencia. Lo nuevo es la familia de detector. Recuerdo las dos dificultades: los coches miden unos \res{data-side-smallcar} px y hay tiles con más de mil objetos.}
+\end{frame}

@@ -56,15 +56,51 @@ def epoch_curves(run_id):
 
 _RECORDS = {}
 
+INFER_KEYS = ['mAP50', 'mean_accuracy', 'mean_precision', 'mean_recall', 'n_det'] + ['AP_' + c for c in CLASS_NAMES]
+
+
+def run_rows():
+    """experiments.csv rows by id, plus one pseudo-row per inference variant (CHG-017): every
+    experiments/infer/<stem>_val.json written by predict.py --split val (NMS / TTA variants of a run) or
+    tools/ensemble.py. A variant keeps the training fields of its base run and replaces the val metrics; its
+    `variant` field says what changed ('NMS 0,5 + TTA'); an ensemble has model 'ensemble' and no training fields."""
+    with open(EXP / 'experiments.csv', newline='') as ifs:
+        rows = {r['id']: dict(r, variant='') for r in csv.DictReader(ifs)}
+    for p in sorted((EXP / 'infer').glob('*_val.json')):
+        stem = p.name[:-len('_val.json')]
+        j = json.loads(p.read_text())
+        if 'run_id' in j and j['run_id'] in rows:
+            r = dict(rows[j['run_id']])
+            inf = j.get('infer', {})
+            parts = []
+            if inf.get('iou') is not None:
+                parts.append('NMS %s' % str(inf['iou']).replace('.', ','))
+            if inf.get('augment'):
+                parts.append('TTA')
+            r['variant'] = ' + '.join(parts)
+        elif 'ensemble' in j:
+            r = {k: '' for k in next(iter(rows.values()))}
+            r.update(model='ensemble', exp_id='IDEA-004', pretrained='True', config=json.dumps({'family': 'ensemble'}),
+                     variant=' + '.join(j['ensemble']['stems']))
+        else:
+            continue
+        r['id'] = stem
+        r.update({k: str(j[k]) for k in INFER_KEYS if k in j})
+        rows[stem] = r
+    return rows
+
 
 def input_size(cfg):
     """Real network input side: YOLO imgsz; torchvision resizes inside the model (SSD300: 300, SSDlite: 320,
-    RetinaNet: min side 800) unless tv_args.min_size overrides it."""
+    RetinaNet and Faster R-CNN: min side 800) unless tv_args.min_size overrides it."""
+    if cfg['family'] == 'ensemble':
+        return '--'
     if cfg['family'] == 'yolo':
         return cfg['imgsz']
     if cfg.get('tv_args', {}).get('min_size'):
         return cfg['tv_args']['min_size']
-    return {'ssd300_vgg16': 300, 'ssdlite320': 320, 'retinanet_r50_fpn_v2': 800}[cfg['model']]
+    return {'ssd300_vgg16': 300, 'ssdlite320': 320, 'retinanet_r50_fpn_v2': 800,
+            'fasterrcnn_r50_fpn_v2': 800, 'fasterrcnn_mbv3_fpn': 800}[cfg['model']]
 
 
 def val_records(run_id, gt=None):

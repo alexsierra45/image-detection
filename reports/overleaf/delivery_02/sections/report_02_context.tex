@@ -1,0 +1,25 @@
+\section{Objetivo, datos y protocolo}
+El objetivo es el mismo que en la entrega 1: detectar con cajas alineadas cuatro clases (Small car, Bus, Truck y Building) en tiles de 640$\times$640 px de imágenes WorldView-3 a 0,3 m/px [1]. Hay \res{data-n-images} tiles anotados (\res{data-n-boxes} cajas) y \res{data-n-test} de test, que se evalúan en Codabench.
+
+\paragraph{Dificultades.} Son las que condicionan el diseño (Figura~\ref{fig:dataset}):
+\begin{itemize}
+  \item \textbf{Objetos muy pequeños.} La mediana del lado es de \res{data-box-side-median} px (Small car: \res{data-side-smallcar} px), y el \res{data-small-pct}\,\% de las cajas mide menos de 32 px.
+  \item \textbf{Escenas densas.} Hay una media de \res{data-obj-mean} objetos por tile y un máximo de \res{data-obj-max}.
+  \item \textbf{Desbalance.} Hay \res{data-imbalance-building-bus} cajas de Building por cada una de Bus.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \safegraphics[width=\linewidth]{figures/dataset.png}{Cajas por clase y tamaño}
+  \caption{\figcaption{dataset}}
+  \label{fig:dataset}
+\end{figure}
+
+\paragraph{Protocolo.} Es idéntico al de la entrega 1, así que los resultados de ambas entregas se pueden comparar directamente:
+\begin{itemize}
+  \item \textbf{Validación agrupada por escena:} \res{data-n-val-scenes} escenas, \res{data-n-train} tiles de entrenamiento y \res{data-n-val} de validación.
+  \item \textbf{Métrica del challenge:} la del notebook del profesor, verificada contra el original. AP por clase estilo VOC [5] con IoU $>$ 0,5. El mAP@50 decide; también se reportan Mean Recall, Mean Precision y Mean Accuracy.
+  \item \textbf{Inferencia:} confianza mínima 0,001 y hasta 1500 detecciones por imagen.
+  \item \textbf{Comparaciones:} cada experimento cambia un solo factor. Cada diferencia se acompaña de su IC 95\,\% por bootstrap pareado sobre las imágenes de validación (500 réplicas, umbral 0,01), porque con una sola semilla una diferencia de $\sim$1 pp no es concluyente.
+  \item \textbf{Test de Codabench:} solo se usa para el envío final, nunca para decidir.
+\end{itemize}

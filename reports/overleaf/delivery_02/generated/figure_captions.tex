@@ -1,0 +1,19 @@
+% >>> ARCHIVO GENERADO por scripts/build_figures.py. Se sobrescribe siempre (se carga desde results_macros.tex). <<<
+\renewcommand{\figcaption}[1]{\ifcsname figcap@#1\endcsname\csname figcap@#1\endcsname\else\textcolor{red}{\textbf{[??caption \detokenize{#1}]}}\fi}
+\providecommand{\figcaptionshort}[1]{\ifcsname figcapshort@#1\endcsname\csname figcapshort@#1\endcsname\else\figcaption{#1}\fi}
+\expandafter\def\csname figcap@dataset\endcsname{Split de entrenamiento: cajas por clase (escala logarítmica) y tamaño de las cajas (raíz del área, en píxeles); la línea punteada marca 32 px, el límite de objeto pequeño de COCO.}
+\expandafter\def\csname figcapshort@dataset\endcsname{Cajas por clase (log) y tamaño de caja; punteado: 32 px.}
+\expandafter\def\csname figcap@metric_bars\endcsname{Las cuatro métricas del challenge en validación (conf 0,001, 1500 detecciones por imagen): RetinaNet y YOLO11s de la entrega 1 y los pasos adoptados de Faster R-CNN hasta el modelo final (seis modelos, un run cada uno).}
+\expandafter\def\csname figcapshort@metric_bars\endcsname{Métricas del challenge en validación (conf 0,001).}
+\expandafter\def\csname figcap@class_ap\endcsname{AP@50 de validación por clase de los mismos seis modelos.}
+\expandafter\def\csname figcapshort@class_ap\endcsname{AP@50 de validación por clase.}
+\expandafter\def\csname figcap@losses\endcsname{Pérdida total de entrenamiento (discontinua) y de validación (continua) por época. Faster R-CNN suma las pérdidas de la RPN y de la segunda etapa, y RetinaNet las de clasificación focal y regresión, así que las escalas no son comparables entre paneles. Los pesos del modelo final son los de EXP-010.}
+\expandafter\def\csname figcapshort@losses\endcsname{Pérdida de train (discontinua) y validación (continua).}
+\expandafter\def\csname figcap@map_curves\endcsname{mAP@50 de validación por época con la métrica del challenge (cada 2 épocas, NMS 0,7) para RetinaNet y las cuatro variantes entrenadas de Faster R-CNN (EXP-009 a EXP-012).}
+\expandafter\def\csname figcapshort@map_curves\endcsname{mAP@50 de validación por época (NMS 0,7).}
+\expandafter\def\csname figcap@conf_sweep\endcsname{Métricas del challenge en validación según el umbral de confianza de exportación de Faster R-CNN con anclas de 16 px y NMS 0,5, con un máximo de 1500 detecciones por imagen y sin reentrenar (EXP-013).}
+\expandafter\def\csname figcapshort@conf_sweep\endcsname{Métricas de validación según el umbral de exportación.}
+\expandafter\def\csname figcap@pr_curves\endcsname{Curvas precisión-recall de validación por clase del modelo final de dos etapas (EXP-010 + NMS 0,5 + TTA), con la métrica del challenge.}
+\expandafter\def\csname figcapshort@pr_curves\endcsname{Curvas PR de validación por clase (modelo final).}
+\expandafter\def\csname figcap@confusion\endcsname{Matriz de confusión de detección del modelo final de dos etapas en validación (filas = anotación, normalizada por filas), con las detecciones de confianza de al menos 0,25. La fila BACKGROUND son los falsos positivos y la columna BACKGROUND, los objetos no detectados.}
+\expandafter\def\csname figcapshort@confusion\endcsname{Validación, normalizada por filas; conf de al menos 0,25.}

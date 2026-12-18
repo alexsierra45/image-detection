@@ -1,4 +1,5 @@
-"""torchvision single-stage detectors (SSD, SSDlite, RetinaNet) on xview_detection (CHG-005).
+"""torchvision detectors on xview_detection: single-stage SSD, SSDlite, RetinaNet (CHG-005) and two-stage
+Faster R-CNN (CHG-013, delivery 2).
 
 Same protocol as the YOLO runs: train split -> best epoch by val mAP50 (challenge metric) -> val detections.
 torchvision detection models reserve label 0 for background, so class k of the challenge is label k + 1.
@@ -16,7 +17,8 @@ from torch.utils.data import DataLoader, Dataset
 from torchvision.models import detection as tvd
 from torchvision.models.detection import _utils as det_utils
 from torchvision.models.detection import ssd as tv_ssd
-from torchvision.models.detection.anchor_utils import DefaultBoxGenerator
+from torchvision.models.detection.anchor_utils import AnchorGenerator, DefaultBoxGenerator
+from torchvision.models.detection.faster_rcnn import FastRCNNPredictor
 from torchvision.models.detection.retinanet import RetinaNetClassificationHead
 
 import det_metrics
@@ -26,8 +28,8 @@ N_CLS = len(CATEGORIES)
 
 
 class XviewDet(Dataset):
-    def __init__(self, files, anns=None, train=False):
-        self.files, self.anns, self.train = files, anns, train
+    def __init__(self, files, anns=None, train=False, rot90=False):
+        self.files, self.anns, self.train, self.rot90 = files, anns, train, rot90
 
     def __len__(self):
         return len(self.files)
@@ -48,6 +50,11 @@ class XviewDet(Dataset):
                 if np.random.rand() < 0.5:
                     img = img[::-1]
                     boxes[:, [1, 3]] = h - boxes[:, [3, 1]]
+                if self.rot90:            # EXP-017: random k*90 deg (overhead imagery has no canonical orientation)
+                    for _ in range(np.random.randint(4)):
+                        img = np.rot90(img)                        # counter-clockwise: (x, y) -> (y, w - x)
+                        boxes = np.stack([boxes[:, 1], w - boxes[:, 2], boxes[:, 3], w - boxes[:, 0]], 1)
+                        h, w = w, h
             target = {'boxes': torch.from_numpy(boxes.reshape(-1, 4)), 'labels': torch.from_numpy(labels + 1).long()}
         x = torch.from_numpy(np.ascontiguousarray(img)).permute(2, 0, 1).float().div_(255)
         return x, target, f
@@ -86,6 +93,30 @@ def build(cfg):
         num_anchors = model.head.classification_head.num_anchors
         model.head.classification_head = RetinaNetClassificationHead(256, num_anchors, N_CLS + 1,
                                                                      norm_layer=lambda c: torch.nn.GroupNorm(32, c))
+    elif name in ('fasterrcnn_r50_fpn_v2', 'fasterrcnn_mbv3_fpn'):
+        # two-stage (CHG-013): RPN proposals -> RoIAlign -> box head. Proposals kept >= max_det: a tile has up to
+        # 1029 objects and torchvision keeps only 1000 proposals at test time by default.
+        kw = dict(box_score_thresh=infer['conf'], box_nms_thresh=infer.get('iou', 0.5),
+                  box_detections_per_img=infer['max_det'], rpn_score_thresh=0.0,   # MobileNet builder defaults to 0.05
+                  rpn_pre_nms_top_n_train=a.get('rpn_pre_train', 2000), rpn_post_nms_top_n_train=a.get('rpn_post_train', 2000),
+                  rpn_pre_nms_top_n_test=a.get('rpn_pre_test', 3000), rpn_post_nms_top_n_test=a.get('rpn_post_test', 3000),
+                  # EXP-015: sampled anchors (RPN) / RoIs (box head) per image; torchvision defaults 256 / 512
+                  rpn_batch_size_per_image=a.get('rpn_batch', 256), box_batch_size_per_image=a.get('box_batch', 512))
+        if name == 'fasterrcnn_r50_fpn_v2':
+            w = tvd.FasterRCNN_ResNet50_FPN_V2_Weights.COCO_V1 if cfg['pretrained'] else None
+            bw = None if cfg['pretrained'] else torchvision.models.ResNet50_Weights.IMAGENET1K_V1
+            model = tvd.fasterrcnn_resnet50_fpn_v2(weights=w, weights_backbone=bw, **kw)
+        else:
+            assert not a.get('anchor_sizes'), 'anchor_sizes solo para R50-FPN (MobileNet usa 5 tallas por nivel)'
+            w = tvd.FasterRCNN_MobileNet_V3_Large_FPN_Weights.COCO_V1 if cfg['pretrained'] else None
+            bw = None if cfg['pretrained'] else torchvision.models.MobileNet_V3_Large_Weights.IMAGENET1K_V1
+            model = tvd.fasterrcnn_mobilenet_v3_large_fpn(weights=w, weights_backbone=bw, **kw)
+        if a.get('anchor_sizes'):   # one size per FPN level, same 3 aspect ratios -> COCO RPN head weights still fit
+            sizes = tuple((int(s),) for s in a['anchor_sizes'])
+            assert len(sizes) == len(model.rpn.anchor_generator.sizes)
+            model.rpn.anchor_generator = AnchorGenerator(sizes, ((0.5, 1.0, 2.0),) * len(sizes))
+        in_features = model.roi_heads.box_predictor.cls_score.in_features
+        model.roi_heads.box_predictor = FastRCNNPredictor(in_features, N_CLS + 1)
     else:
         raise ValueError(name)
     if a.get('min_size'):    # input resolution of GeneralizedRCNNTransform (SSD: fixed size; RetinaNet: min/max side)
@@ -98,8 +129,8 @@ def build(cfg):
     return model
 
 
-def _loader(files, anns, train, bs, workers):
-    return DataLoader(XviewDet(files, anns, train), batch_size=bs, shuffle=train, num_workers=workers,
+def _loader(files, anns, train, bs, workers, rot90=False):
+    return DataLoader(XviewDet(files, anns, train, rot90), batch_size=bs, shuffle=train, num_workers=workers,
                       collate_fn=collate, pin_memory=True, persistent_workers=workers > 0, drop_last=train)
 
 
@@ -143,7 +174,7 @@ def train(run_id, cfg, run_dir):
     split = get_split(anns)
     train_files = split['train'][:int(len(split['train']) * cfg['fraction'])]
     val_files = split['val'] if cfg['fraction'] >= 1 else split['val'][:max(16, int(len(split['val']) * cfg['fraction']))]
-    tl = _loader(train_files, anns, True, cfg['batch'], a['workers'])
+    tl = _loader(train_files, anns, True, cfg['batch'], a['workers'], a.get('rot90', False))
     vl = _loader(val_files, anns, False, cfg['batch'], a['workers'])
     model = build(cfg).to(dev)
     params = [p for p in model.parameters() if p.requires_grad]
@@ -205,4 +236,27 @@ def predict(weights, cfg, files):
     model = build(cfg)
     model.load_state_dict(torch.load(weights, map_location='cpu'))
     model.to(dev)
-    return _detect(model, _loader(files, None, False, cfg['batch'], cfg['tv_args']['workers']), dev)
+    loader = _loader(files, None, False, cfg['batch'], cfg['tv_args']['workers'])
+    if cfg['infer'].get('augment'):
+        return _detect_tta(model, loader, dev, cfg['infer'])
+    return _detect(model, loader, dev)
+
+
+@torch.no_grad()
+def _detect_tta(model, loader, dev, infer):
+    """IDEA-005 / CHG-016: the 8 D4 views (flips x 90 deg rotations), boxes mapped back and fused (fusion.fuse)."""
+    from fusion import VIEWS, fuse, unview_boxes, view_image
+    model.eval()
+    dets = {}
+    for xs, _, fs in loader:
+        per = [([], [], []) for _ in xs]
+        for view in VIEWS:
+            with torch.autocast('cuda', dtype=torch.float16):
+                out = model([view_image(x.to(dev, non_blocking=True), view) for x in xs])
+            for i, (x, o) in enumerate(zip(xs, out)):
+                per[i][0].append(unview_boxes(o['boxes'].float(), view, x.shape[1], x.shape[2]))
+                per[i][1].append(o['scores'].float()); per[i][2].append(o['labels'])
+        for f, (bl, sl, ll) in zip(fs, per):
+            b, s, l = fuse(bl, sl, ll, [1.0] * len(VIEWS), infer.get('iou', 0.5), infer['max_det'], infer['conf'])
+            dets[f] = (b.cpu().numpy().astype(np.float64), s.cpu().numpy().astype(np.float64), l.cpu().numpy().astype(np.int64) - 1)
+    return dets

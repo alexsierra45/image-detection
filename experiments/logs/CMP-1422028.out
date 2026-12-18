@@ -1,0 +1,16 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r3n14.hpc.lan job=1422028 commit=fe5fef0 start=2026-12-14T11:54:57+01:00
+cmd: python tools/compare.py EXP-009_frcnn EXP-011_frcnn_1024 --conf 0.01
+mAP50           EXP-009_frcnn 0.4401 | EXP-011_frcnn_1024 0.4594 | delta +0.0193
+mean_accuracy   EXP-009_frcnn 0.1182 | EXP-011_frcnn_1024 0.1178 | delta -0.0004
+mean_precision  EXP-009_frcnn 0.0804 | EXP-011_frcnn_1024 0.0816 | delta +0.0012
+mean_recall     EXP-009_frcnn 0.6467 | EXP-011_frcnn_1024 0.6695 | delta +0.0228
+delta mAP50 +0.0193, IC95 [+0.0088, +0.0300], P(delta<=0) = 0.000 -> mejora
+end=2026-12-14T12:05:12+01:00 exit=0

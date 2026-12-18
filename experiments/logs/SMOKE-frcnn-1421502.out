@@ -1,0 +1,97 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r2n6.hpc.lan job=1421502 gres=1 commit=fe5fef0 start=2026-12-14T01:30:43+01:00
+cmd: python sweep.py smoke_frcnn smoke_frcnn1024
+name, memory.total [MiB], driver_version
+Tesla V100-PCIE-16GB, 16384 MiB, 580.196.07
+=== SMOKE_frcnn (SMOKE) smoke test Faster R-CNN (5 % train, 1 época)
+{
+ "family": "tv",
+ "model": "fasterrcnn_r50_fpn_v2",
+ "pretrained": true,
+ "imgsz": 640,
+ "epochs": 1,
+ "batch": 8,
+ "seed": 0,
+ "fraction": 0.05,
+ "data": "xview_det.yaml",
+ "yolo_args": {
+  "optimizer": "auto",
+  "cos_lr": false,
+  "close_mosaic": 10,
+  "patience": 100,
+  "flipud": 0.5,
+  "workers": 10,
+  "cache": "ram",
+  "time": 2.1
+ },
+ "tv_args": {
+  "lr": 0.01,
+  "momentum": 0.9,
+  "weight_decay": 0.0001,
+  "warmup_iters": 1000,
+  "workers": 4,
+  "min_size": null,
+  "anchor_scales": null,
+  "eval_every": 1,
+  "max_hours": null
+ },
+ "infer": {
+  "conf": 0.001,
+  "iou": 0.7,
+  "max_det": 1500,
+  "augment": false
+ }
+}
+epoch 1/1 {'epoch': 1, 'lr': 0.0, 'train_time_s': 16.2, 'train_loss_classifier': 0.6352, 'train_loss_box_reg': 0.4974, 'train_loss_objectness': 0.5645, 'train_loss_rpn_box_reg': 0.1622, 'train_loss': 1.8593, 'val_loss_classifier': 0.4426, 'val_loss_box_reg': 0.4938, 'val_loss_objectness': 0.2883, 'val_loss_rpn_box_reg': 0.184, 'val_loss': 1.4088, 'val_mAP50': 0.1302, 'val_mean_recall': 0.4478, 'val_mean_precision': 0.0183}
+VAL SMOKE_frcnn: mAP50 0.1210 | mAcc 0.0290 | mPrec 0.0173 | mRec 0.4960 | AP {'Small car': 0.1359, 'Bus': 0.03, 'Truck': 0.0139, 'Building': 0.3041}
+RUN DONE SMOKE_frcnn in 68 s
+=== SMOKE_frcnn1024 (SMOKE) smoke test Faster R-CNN entrada 1024 (memoria)
+{
+ "family": "tv",
+ "model": "fasterrcnn_r50_fpn_v2",
+ "pretrained": true,
+ "imgsz": 640,
+ "epochs": 1,
+ "batch": 8,
+ "seed": 0,
+ "fraction": 0.05,
+ "data": "xview_det.yaml",
+ "yolo_args": {
+  "optimizer": "auto",
+  "cos_lr": false,
+  "close_mosaic": 10,
+  "patience": 100,
+  "flipud": 0.5,
+  "workers": 10,
+  "cache": "ram",
+  "time": 2.1
+ },
+ "tv_args": {
+  "lr": 0.01,
+  "momentum": 0.9,
+  "weight_decay": 0.0001,
+  "warmup_iters": 1000,
+  "workers": 4,
+  "min_size": 1024,
+  "anchor_scales": null,
+  "eval_every": 1,
+  "max_hours": null
+ },
+ "infer": {
+  "conf": 0.001,
+  "iou": 0.7,
+  "max_det": 1500,
+  "augment": false
+ }
+}
+epoch 1/1 {'epoch': 1, 'lr': 0.0, 'train_time_s': 19.3, 'train_loss_classifier': 0.6481, 'train_loss_box_reg': 0.5194, 'train_loss_objectness': 0.4211, 'train_loss_rpn_box_reg': 0.1124, 'train_loss': 1.7009, 'val_loss_classifier': 0.4626, 'val_loss_box_reg': 0.5161, 'val_loss_objectness': 0.2485, 'val_loss_rpn_box_reg': 0.1339, 'val_loss': 1.3611, 'val_mAP50': 0.1381, 'val_mean_recall': 0.4672, 'val_mean_precision': 0.0194}
+VAL SMOKE_frcnn1024: mAP50 0.1273 | mAcc 0.0309 | mPrec 0.0177 | mRec 0.4928 | AP {'Small car': 0.1447, 'Bus': 0.0319, 'Truck': 0.0165, 'Building': 0.3162}
+RUN DONE SMOKE_frcnn1024 in 67 s
+end=2026-12-14T01:33:04+01:00 exit=0

@@ -1,0 +1,56 @@
+\section{Decisiones y resultados}
+Cada decisión compara runs que difieren en un solo factor. Las diferencias se dan en puntos de mAP@50 de validación (a conf 0,001), con su IC 95\,\% por bootstrap pareado.
+
+\subsection{Una etapa frente a dos}
+\decisionpoint{Con el mismo backbone, FPN, entrada, épocas e inferencia, dos etapas detectan mejor objetos pequeños y densos. La RPN filtra el fondo y la segunda etapa reclasifica cada propuesta con un muestreo equilibrado de positivos y negativos [2, 8].}{RetinaNet (EXP-007) \res{retinanet-map50} frente a Faster R-CNN (EXP-009) \res{frcnn-map50} (Figura~\ref{fig:map_curves}).}{Se confirma: +\res{gain-stage} pp, IC [\res{cmp-stage-ci-lo}; \res{cmp-stage-ci-hi}]. Faster R-CNN va por delante desde la primera evaluación, y las mayores ganancias están en Small car (\res{retinanet-ap-smallcar} $\to$ \res{frcnn-ap-smallcar}) y Bus (\res{retinanet-ap-bus} $\to$ \res{frcnn-ap-bus}).}{Faster R-CNN es la base de la entrega 2.}
+
+\begin{figure}[t]
+  \centering
+  \safegraphics[width=0.85\linewidth]{figures/map_curves.png}{mAP por época}
+  \caption{\figcaption{map_curves}}
+  \label{fig:map_curves}
+\end{figure}
+
+\subsection{Anclas, resolución y backbone}
+\decisionpoint{Las anclas mínimas de la RPN (32 px) son grandes para los coches. Un ancla cuenta como positiva con IoU $\geq$ 0,7 [2, \S 3.1.2], y para dos cuadrados concéntricos de lados $s < a$ el IoU es $(s/a)^2$: un objeto de 16 px frente a un ancla de 32 se queda en 0,25. Hay dos remedios: anclas de 16--256 px (EXP-010) o entrada de 1024 px (EXP-011). Como contraste, se prueba un backbone ligero, MobileNetV3-FPN (EXP-012).}{mAP@50 de \res{frcnn-anch16-map50} (anclas 16), \res{frcnn-1024-map50} (entrada 1024) y \res{frcnn-mbv3-map50} (MobileNetV3), frente a \res{frcnn-map50} de la base (Figura~\ref{fig:class_ap}).}{Las anclas pequeñas dan la mayor mejora: +\res{gain-anch16} pp, IC [\res{cmp-anch16-ci-lo}; \res{cmp-anch16-ci-hi}], casi toda en Small car (\res{frcnn-ap-smallcar} $\to$ \res{frcnn-anch16-ap-smallcar}). La entrada de 1024 px aporta menos (+\res{gain-1024} pp, IC [\res{cmp-1024-ci-lo}; \res{cmp-1024-ci-hi}]) y entrena un 40\,\% más lento (\res{frcnn-1024-s-per-epoch} frente a \res{frcnn-s-per-epoch} s/época). MobileNetV3 se hunde (\res{gain-mbv3} pp, IC [\res{cmp-mbv3-ci-lo}; \res{cmp-mbv3-ci-hi}]): su FPN en torchvision solo usa los mapas de stride 16 y 32, sin niveles finos, y Small car cae a \res{frcnn-mbv3-ap-smallcar}.}{Anclas de 16--256 px (EXP-010). Se descarta el backbone ligero.}
+
+\begin{figure}[t]
+  \centering
+  \safegraphics[width=0.85\linewidth]{figures/class_ap.png}{AP por clase}
+  \caption{\figcaption{class_ap}}
+  \label{fig:class_ap}
+\end{figure}
+
+\subsection{Inferencia: NMS de la segunda etapa y TTA}
+\decisionpoint{Con NMS 0,7, la segunda etapa deja varias cajas sobre el mismo objeto, y los duplicados son falsos positivos que bajan la curva PR. Además, en imagen cenital la orientación es arbitraria, así que promediar predicciones de varias orientaciones (TTA) debería ordenar mejor por confianza. Ninguno de los dos cambios requiere reentrenar.}{EXP-013, NMS de la segunda etapa en 0,4 / 0,5 / 0,6 / 0,7: mAP@50 \res{frcnn-nms04-map50} / \res{frcnn-nms05-map50} / \res{frcnn-nms06-map50} / \res{frcnn-anch16-map50}. TTA con las 8 vistas del grupo diédrico (volteo y giros de 90$^\circ$), cajas devueltas al marco original y fusionadas por votación ponderada (como WBF [9]): \res{final-map50} (Figura~\ref{fig:metric_bars}).}{NMS 0,5 mejora +\res{gain-nms} pp (IC [\res{cmp-nms-ci-lo}; \res{cmp-nms-ci-hi}]) y casi reduce a la mitad las detecciones (\res{frcnn-anch16-n-det} $\to$ \res{frcnn-nms05-n-det}). La TTA añade +\res{gain-tta} pp (IC [\res{cmp-tta-ci-lo}; \res{cmp-tta-ci-hi}]) y sube las cuatro clases. Como contraste, a YOLO11s NMS 0,5 y su TTA (volteo y escalas) le aportan poco: +\res{gain-yolo-nms} y +\res{gain-yolo-tta} pp.}{Modelo final de dos etapas: EXP-010 con NMS 0,5 y TTA.}
+
+\begin{figure}[t]
+  \centering
+  \safegraphics[width=0.85\linewidth]{figures/metric_bars.png}{Métricas del challenge}
+  \caption{\figcaption{metric_bars}}
+  \label{fig:metric_bars}
+\end{figure}
+
+\subsection{Lo que no mejoró}
+Tres entrenamientos más, cada uno con un solo cambio sobre EXP-010 con NMS 0,5 (\res{frcnn-nms05-map50}), no superan $\sim$0,5 pp de diferencia, un margen no concluyente con una semilla:
+\begin{itemize}
+  \item \textbf{Más muestras por imagen} (EXP-015): RPN 512 y cabeza 2048, frente a los 256/512 por defecto [2, 8], porque el 48\,\% de los objetos de train está en tiles con más de 128. Da \res{frcnn-samp-map50}, con un 55\,\% más de tiempo por época.
+  \item \textbf{Anclas de 16 px más entrada de 1024} (EXP-016): \res{frcnn-a16-1024-map50}. Los dos remedios atacan el mismo desajuste entre objeto y ancla y no se suman.
+  \item \textbf{Giros de 90$^\circ$ en entrenamiento} (EXP-017): \res{frcnn-rot90-map50}. Su curva aún subía en la última época, así que podría necesitar más épocas.
+\end{itemize}
+
+\subsection{Umbral de exportación}
+El mAP@50 solo depende del orden por confianza, mientras que Mean Precision y Mean Accuracy cuentan cada detección exportada (Figura~\ref{fig:conf_sweep}):
+\begin{itemize}
+  \item \textbf{Conf 0,001:} mAP@50 \res{sw-c0001-map50} y Mean Precision \res{sw-c0001-mean-prec}.
+  \item \textbf{Conf 0,01:} \res{sw-c001-map50} y \res{sw-c001-mean-prec}.
+  \item \textbf{Conf 0,4:} el mAP@50 cae a \res{sw-c04-map50} y la Mean Accuracy sube a \res{sw-c04-mean-acc}.
+\end{itemize}
+Como el leaderboard ordena solo por mAP@50, el envío usa 0,001.
+
+\begin{figure}[t]
+  \centering
+  \safegraphics[width=0.8\linewidth]{figures/conf_sweep.png}{Métricas según el umbral}
+  \caption{\figcaption{conf_sweep}}
+  \label{fig:conf_sweep}
+\end{figure}

@@ -1,0 +1,76 @@
+# Delivery 2: two-stage detectors (Faster R-CNN, torchvision) on xview_detection, compared with delivery 1
+# (LOGBOOK DEC-007..009, CHG-013..017, EXP-009 -> EXP-017, IDEA-004/005). Same split (val_scenes.json), metric and
+# protocol as delivery 1, so delivery-1 runs can be mixed in tables and figures.
+# Every number comes from experiments/ (csv rows, inference variants in experiments/infer/*_val.json, bootstraps in
+# experiments/compare/) through the keys below (scripts/build_results.py). Only the Codabench scores are typed.
+number: 2
+title_es: "Detectores de dos etapas para objetos en imágenes de satélite"
+short_title_es: "Detección en xView (2 etapas)"
+subtitle_es: "Entrega 2: Faster R-CNN frente a los detectores de una etapa"
+date: auto
+baseline_experiment: EXP-009
+final_experiment: EXP-010        # + NMS 0,5 (EXP-013) + TTA (IDEA-005): mejor de dos etapas en val; envío DEC-009
+
+format: {metric: 3, pct: 1, pp: 1}
+
+# key -> run id (experiments.csv) or inference variant (experiments/infer/<id>_val.json)
+models:
+  retinanet: EXP-007_retinanet              # entrega 1: misma receta, una etapa
+  yolo-s: EXP-002_yolo11s                   # entrega 1: modelo final
+  yolo-s-nms05: EXP-002_yolo11s_nms05       # YOLO11s con el mismo NMS 0,5 (comparación justa)
+  yolo-s-tta: EXP-002_yolo11s_nms05_tta
+  frcnn: EXP-009_frcnn
+  frcnn-anch16: EXP-010_frcnn_anch16
+  frcnn-1024: EXP-011_frcnn_1024
+  frcnn-mbv3: EXP-012_frcnn_mbv3
+  frcnn-nms04: EXP-010_frcnn_anch16_nms04
+  frcnn-nms05: EXP-010_frcnn_anch16_nms05
+  frcnn-nms06: EXP-010_frcnn_anch16_nms06
+  frcnn-samp: EXP-015_frcnn_samp
+  frcnn-a16-1024: EXP-016_frcnn_anch16_1024
+  frcnn-rot90: EXP-017_frcnn_rot90
+  final: EXP-010_frcnn_anch16_nms05_tta
+  ens: ens_yolo_frcnn
+  ens-tta: ens_yolo_frcnn_tta
+table_models: [retinanet, frcnn, frcnn-anch16, frcnn-1024, frcnn-mbv3, frcnn-nms05, final, yolo-s, ens-tta]
+
+deltas:
+  - {key: gain-stage, a: frcnn, b: retinanet, metric: mAP50}
+  - {key: gain-anch16, a: frcnn-anch16, b: frcnn, metric: mAP50}
+  - {key: gain-1024, a: frcnn-1024, b: frcnn, metric: mAP50}
+  - {key: gain-mbv3, a: frcnn-mbv3, b: frcnn, metric: mAP50}
+  - {key: gain-nms, a: frcnn-nms05, b: frcnn-anch16, metric: mAP50}
+  - {key: gain-samp, a: frcnn-samp, b: frcnn-nms05, metric: mAP50}
+  - {key: gain-a16-1024, a: frcnn-a16-1024, b: frcnn-nms05, metric: mAP50}
+  - {key: gain-rot90, a: frcnn-rot90, b: frcnn-nms05, metric: mAP50}
+  - {key: gain-tta, a: final, b: frcnn-nms05, metric: mAP50}
+  - {key: gain-final-d1, a: final, b: yolo-s, metric: mAP50}
+  - {key: gain-ens-tta, a: ens-tta, b: final, metric: mAP50}
+  - {key: gain-yolo-nms, a: yolo-s-nms05, b: yolo-s, metric: mAP50}
+  - {key: gain-yolo-tta, a: yolo-s-tta, b: yolo-s-nms05, metric: mAP50}
+
+comparisons:                      # tools/compare.py <base> <new> (conf 0.01) -> experiments/compare/
+  - {key: cmp-stage, base: retinanet, new: frcnn}
+  - {key: cmp-anch16, base: frcnn, new: frcnn-anch16}
+  - {key: cmp-1024, base: frcnn, new: frcnn-1024}
+  - {key: cmp-mbv3, base: frcnn, new: frcnn-mbv3}
+  - {key: cmp-yolo, base: frcnn-anch16, new: yolo-s}
+  - {key: cmp-nms, base: frcnn-anch16, new: frcnn-nms05}
+  - {key: cmp-nms-yolo, base: yolo-s, new: frcnn-nms05}
+  - {key: cmp-tta, base: frcnn-nms05, new: final}
+  - {key: cmp-ens, base: frcnn-nms05, new: ens}
+  - {key: cmp-ens-tta, base: ens, new: ens-tta}
+
+infer_sweeps:                     # EXP-013: export threshold of EXP-010 + NMS 0,5 (experiments/infer/<run>_sweep.csv)
+  - {key: sw-c0001, run: EXP-010_frcnn_anch16_nms05, conf: 0.001}
+  - {key: sw-c001, run: EXP-010_frcnn_anch16_nms05, conf: 0.01}
+  - {key: sw-c005, run: EXP-010_frcnn_anch16_nms05, conf: 0.05}
+  - {key: sw-c025, run: EXP-010_frcnn_anch16_nms05, conf: 0.25}
+  - {key: sw-c04, run: EXP-010_frcnn_anch16_nms05, conf: 0.4}
+codabench:                        # leaderboard de Codabench (competición 17966); test, nunca para decidir
+  - {key: cb-d1, exp: EXP-002, mAP50: 0.4478, mean_accuracy: 0.0886, mean_precision: 0.0697, mean_recall: 0.5970, source: "leaderboard 2026-11-25, conf 0.001 (entrega 1)"}
+  - {key: cb-final, exp: EXP-010, mAP50: 0.4836, mean_accuracy: 0.0644, mean_precision: 0.0363, mean_recall: 0.7436, source: "leaderboard 2026-12-18, EXP-010 + NMS 0,5 + TTA, conf 0.001 (DEC-009)"}
+
+key_messages_es:
+  - "Una etapa frente a dos con el mismo backbone, FPN, entrada, épocas e inferencia: el único factor es la arquitectura."
+  - "Objetos muy pequeños y densos: anclas, NMS e inferencia (TTA) pesan más que la resolución o el muestreo."

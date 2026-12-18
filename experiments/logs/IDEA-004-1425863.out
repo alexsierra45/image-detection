@@ -1,0 +1,12 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r3n1.hpc.lan job=1425863 commit=fe5fef0 start=2026-12-17T04:24:02+01:00
+cmd: python tools/ensemble.py --tag ens_yolo_frcnn EXP-002_yolo11s_nms05 EXP-010_frcnn_anch16_nms05
+VAL ens_yolo_frcnn {'stems': ['EXP-002_yolo11s_nms05', 'EXP-010_frcnn_anch16_nms05'], 'weights': [1.0, 1.0], 'iou': 0.5, 'conf': 0.001, 'max_det': 1500}: {'mAP50': 0.5496, 'mean_accuracy': 0.0825, 'mean_precision': 0.0511, 'mean_recall': 0.7348, 'n_det': 527024.0, 'AP_Small car': 0.8055, 'AP_Bus': 0.5442, 'AP_Truck': 0.18, 'AP_Building': 0.6687}
+end=2026-12-17T04:24:31+01:00 exit=0

@@ -1,0 +1,28 @@
+{
+ "base": "EXP-007_retinanet",
+ "new": "EXP-009_frcnn",
+ "conf": 0.01,
+ "max_det": null,
+ "base_metrics": {
+  "mAP50": 0.31900579055375444,
+  "mean_accuracy": 0.03245298348404507,
+  "mean_precision": 0.02766815274545643,
+  "mean_recall": 0.5478848789409982
+ },
+ "new_metrics": {
+  "mAP50": 0.44014877492002913,
+  "mean_accuracy": 0.11817878936662692,
+  "mean_precision": 0.0803769046160327,
+  "mean_recall": 0.6466939289406477
+ },
+ "bootstrap": {
+  "delta": 0.12114298436627469,
+  "ci95": [
+   0.09399702967901677,
+   0.1425300992153333
+  ],
+  "p_le_0": 0.0,
+  "n_boot": 500
+ },
+ "verdict": "mejora"
+}

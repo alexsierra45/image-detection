@@ -1,0 +1,3052 @@
+{
+ "cb-d1-map50": {
+  "note": "leaderboard 2026-11-25, conf 0.001 (entrega 1)",
+  "source": "Codabench (delivery.yaml)",
+  "value": "0,448"
+ },
+ "cb-d1-mean-acc": {
+  "note": "leaderboard 2026-11-25, conf 0.001 (entrega 1)",
+  "source": "Codabench (delivery.yaml)",
+  "value": "0,089"
+ },
+ "cb-d1-mean-prec": {
+  "note": "leaderboard 2026-11-25, conf 0.001 (entrega 1)",
+  "source": "Codabench (delivery.yaml)",
+  "value": "0,070"
+ },
+ "cb-d1-mean-rec": {
+  "note": "leaderboard 2026-11-25, conf 0.001 (entrega 1)",
+  "source": "Codabench (delivery.yaml)",
+  "value": "0,597"
+ },
+ "cb-final-map50": {
+  "note": "leaderboard 2026-12-18, EXP-010 + NMS 0,5 + TTA, conf 0.001 (DEC-009)",
+  "source": "Codabench (delivery.yaml)",
+  "value": "0,484"
+ },
+ "cb-final-mean-acc": {
+  "note": "leaderboard 2026-12-18, EXP-010 + NMS 0,5 + TTA, conf 0.001 (DEC-009)",
+  "source": "Codabench (delivery.yaml)",
+  "value": "0,064"
+ },
+ "cb-final-mean-prec": {
+  "note": "leaderboard 2026-12-18, EXP-010 + NMS 0,5 + TTA, conf 0.001 (DEC-009)",
+  "source": "Codabench (delivery.yaml)",
+  "value": "0,036"
+ },
+ "cb-final-mean-rec": {
+  "note": "leaderboard 2026-12-18, EXP-010 + NMS 0,5 + TTA, conf 0.001 (DEC-009)",
+  "source": "Codabench (delivery.yaml)",
+  "value": "0,744"
+ },
+ "cmp-1024-ci-hi": {
+  "field": "bootstrap.ci95[1] x100",
+  "source": "experiments/compare/EXP-009_frcnn__EXP-011_frcnn_1024.json",
+  "value": "3,0"
+ },
+ "cmp-1024-ci-lo": {
+  "field": "bootstrap.ci95[0] x100",
+  "source": "experiments/compare/EXP-009_frcnn__EXP-011_frcnn_1024.json",
+  "value": "0,9"
+ },
+ "cmp-1024-delta": {
+  "field": "bootstrap.delta x100",
+  "source": "experiments/compare/EXP-009_frcnn__EXP-011_frcnn_1024.json",
+  "value": "1,9"
+ },
+ "cmp-1024-verdict": {
+  "field": "verdict",
+  "source": "experiments/compare/EXP-009_frcnn__EXP-011_frcnn_1024.json",
+  "value": "mejora"
+ },
+ "cmp-anch16-ci-hi": {
+  "field": "bootstrap.ci95[1] x100",
+  "source": "experiments/compare/EXP-009_frcnn__EXP-010_frcnn_anch16.json",
+  "value": "6,0"
+ },
+ "cmp-anch16-ci-lo": {
+  "field": "bootstrap.ci95[0] x100",
+  "source": "experiments/compare/EXP-009_frcnn__EXP-010_frcnn_anch16.json",
+  "value": "3,5"
+ },
+ "cmp-anch16-delta": {
+  "field": "bootstrap.delta x100",
+  "source": "experiments/compare/EXP-009_frcnn__EXP-010_frcnn_anch16.json",
+  "value": "4,9"
+ },
+ "cmp-anch16-verdict": {
+  "field": "verdict",
+  "source": "experiments/compare/EXP-009_frcnn__EXP-010_frcnn_anch16.json",
+  "value": "mejora"
+ },
+ "cmp-ens-ci-hi": {
+  "field": "bootstrap.ci95[1] x100",
+  "source": "experiments/compare/EXP-010_frcnn_anch16_nms05__ens_yolo_frcnn.json",
+  "value": "4,8"
+ },
+ "cmp-ens-ci-lo": {
+  "field": "bootstrap.ci95[0] x100",
+  "source": "experiments/compare/EXP-010_frcnn_anch16_nms05__ens_yolo_frcnn.json",
+  "value": "3,2"
+ },
+ "cmp-ens-delta": {
+  "field": "bootstrap.delta x100",
+  "source": "experiments/compare/EXP-010_frcnn_anch16_nms05__ens_yolo_frcnn.json",
+  "value": "3,9"
+ },
+ "cmp-ens-tta-ci-hi": {
+  "field": "bootstrap.ci95[1] x100",
+  "source": "experiments/compare/ens_yolo_frcnn__ens_yolo_frcnn_tta.json",
+  "value": "1,7"
+ },
+ "cmp-ens-tta-ci-lo": {
+  "field": "bootstrap.ci95[0] x100",
+  "source": "experiments/compare/ens_yolo_frcnn__ens_yolo_frcnn_tta.json",
+  "value": "0,7"
+ },
+ "cmp-ens-tta-delta": {
+  "field": "bootstrap.delta x100",
+  "source": "experiments/compare/ens_yolo_frcnn__ens_yolo_frcnn_tta.json",
+  "value": "1,2"
+ },
+ "cmp-ens-tta-verdict": {
+  "field": "verdict",
+  "source": "experiments/compare/ens_yolo_frcnn__ens_yolo_frcnn_tta.json",
+  "value": "mejora"
+ },
+ "cmp-ens-verdict": {
+  "field": "verdict",
+  "source": "experiments/compare/EXP-010_frcnn_anch16_nms05__ens_yolo_frcnn.json",
+  "value": "mejora"
+ },
+ "cmp-mbv3-ci-hi": {
+  "field": "bootstrap.ci95[1] x100",
+  "source": "experiments/compare/EXP-009_frcnn__EXP-012_frcnn_mbv3.json",
+  "value": "$-$23,4"
+ },
+ "cmp-mbv3-ci-lo": {
+  "field": "bootstrap.ci95[0] x100",
+  "source": "experiments/compare/EXP-009_frcnn__EXP-012_frcnn_mbv3.json",
+  "value": "$-$27,7"
+ },
+ "cmp-mbv3-delta": {
+  "field": "bootstrap.delta x100",
+  "source": "experiments/compare/EXP-009_frcnn__EXP-012_frcnn_mbv3.json",
+  "value": "$-$25,5"
+ },
+ "cmp-mbv3-verdict": {
+  "field": "verdict",
+  "source": "experiments/compare/EXP-009_frcnn__EXP-012_frcnn_mbv3.json",
+  "value": "empeora"
+ },
+ "cmp-nms-ci-hi": {
+  "field": "bootstrap.ci95[1] x100",
+  "source": "experiments/compare/EXP-010_frcnn_anch16__EXP-010_frcnn_anch16_nms05.json",
+  "value": "2,0"
+ },
+ "cmp-nms-ci-lo": {
+  "field": "bootstrap.ci95[0] x100",
+  "source": "experiments/compare/EXP-010_frcnn_anch16__EXP-010_frcnn_anch16_nms05.json",
+  "value": "1,6"
+ },
+ "cmp-nms-delta": {
+  "field": "bootstrap.delta x100",
+  "source": "experiments/compare/EXP-010_frcnn_anch16__EXP-010_frcnn_anch16_nms05.json",
+  "value": "1,8"
+ },
+ "cmp-nms-verdict": {
+  "field": "verdict",
+  "source": "experiments/compare/EXP-010_frcnn_anch16__EXP-010_frcnn_anch16_nms05.json",
+  "value": "mejora"
+ },
+ "cmp-nms-yolo-ci-hi": {
+  "field": "bootstrap.ci95[1] x100",
+  "source": "experiments/compare/EXP-002_yolo11s__EXP-010_frcnn_anch16_nms05.json",
+  "value": "2,9"
+ },
+ "cmp-nms-yolo-ci-lo": {
+  "field": "bootstrap.ci95[0] x100",
+  "source": "experiments/compare/EXP-002_yolo11s__EXP-010_frcnn_anch16_nms05.json",
+  "value": "$-$0,2"
+ },
+ "cmp-nms-yolo-delta": {
+  "field": "bootstrap.delta x100",
+  "source": "experiments/compare/EXP-002_yolo11s__EXP-010_frcnn_anch16_nms05.json",
+  "value": "1,4"
+ },
+ "cmp-nms-yolo-verdict": {
+  "field": "verdict",
+  "source": "experiments/compare/EXP-002_yolo11s__EXP-010_frcnn_anch16_nms05.json",
+  "value": "no concluyente"
+ },
+ "cmp-stage-ci-hi": {
+  "field": "bootstrap.ci95[1] x100",
+  "source": "experiments/compare/EXP-007_retinanet__EXP-009_frcnn.json",
+  "value": "14,3"
+ },
+ "cmp-stage-ci-lo": {
+  "field": "bootstrap.ci95[0] x100",
+  "source": "experiments/compare/EXP-007_retinanet__EXP-009_frcnn.json",
+  "value": "9,4"
+ },
+ "cmp-stage-delta": {
+  "field": "bootstrap.delta x100",
+  "source": "experiments/compare/EXP-007_retinanet__EXP-009_frcnn.json",
+  "value": "12,1"
+ },
+ "cmp-stage-verdict": {
+  "field": "verdict",
+  "source": "experiments/compare/EXP-007_retinanet__EXP-009_frcnn.json",
+  "value": "mejora"
+ },
+ "cmp-tta-ci-hi": {
+  "field": "bootstrap.ci95[1] x100",
+  "source": "experiments/compare/EXP-010_frcnn_anch16_nms05__EXP-010_frcnn_anch16_nms05_tta.json",
+  "value": "3,7"
+ },
+ "cmp-tta-ci-lo": {
+  "field": "bootstrap.ci95[0] x100",
+  "source": "experiments/compare/EXP-010_frcnn_anch16_nms05__EXP-010_frcnn_anch16_nms05_tta.json",
+  "value": "2,3"
+ },
+ "cmp-tta-delta": {
+  "field": "bootstrap.delta x100",
+  "source": "experiments/compare/EXP-010_frcnn_anch16_nms05__EXP-010_frcnn_anch16_nms05_tta.json",
+  "value": "3,0"
+ },
+ "cmp-tta-verdict": {
+  "field": "verdict",
+  "source": "experiments/compare/EXP-010_frcnn_anch16_nms05__EXP-010_frcnn_anch16_nms05_tta.json",
+  "value": "mejora"
+ },
+ "cmp-yolo-ci-hi": {
+  "field": "bootstrap.ci95[1] x100",
+  "source": "experiments/compare/EXP-010_frcnn_anch16__EXP-002_yolo11s.json",
+  "value": "2,0"
+ },
+ "cmp-yolo-ci-lo": {
+  "field": "bootstrap.ci95[0] x100",
+  "source": "experiments/compare/EXP-010_frcnn_anch16__EXP-002_yolo11s.json",
+  "value": "$-$1,1"
+ },
+ "cmp-yolo-delta": {
+  "field": "bootstrap.delta x100",
+  "source": "experiments/compare/EXP-010_frcnn_anch16__EXP-002_yolo11s.json",
+  "value": "0,4"
+ },
+ "cmp-yolo-verdict": {
+  "field": "verdict",
+  "source": "experiments/compare/EXP-010_frcnn_anch16__EXP-002_yolo11s.json",
+  "value": "no concluyente"
+ },
+ "data-box-side-median": {
+  "formula": "median sqrt(area) clipped, px",
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "23"
+ },
+ "data-boxes-building": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "275\\,943"
+ },
+ "data-boxes-bus": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "6\\,269"
+ },
+ "data-boxes-smallcar": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "188\\,300"
+ },
+ "data-boxes-truck": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "10\\,600"
+ },
+ "data-clipped": {
+  "source": "cache/yolo/export_stats.json",
+  "value": "44\\,344"
+ },
+ "data-dropped": {
+  "source": "cache/yolo/export_stats.json",
+  "value": "7"
+ },
+ "data-imbalance-building-bus": {
+  "formula": "boxes Building / boxes Bus",
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "44"
+ },
+ "data-n-boxes": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "481\\,112"
+ },
+ "data-n-images": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "7\\,606"
+ },
+ "data-n-scenes": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "581"
+ },
+ "data-n-test": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "852"
+ },
+ "data-n-train": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "6\\,838"
+ },
+ "data-n-val": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "768"
+ },
+ "data-n-val-scenes": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "55"
+ },
+ "data-obj-max": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "1\\,029"
+ },
+ "data-obj-mean": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "63"
+ },
+ "data-obj-median": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "36"
+ },
+ "data-obj-p99": {
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "334"
+ },
+ "data-side-building": {
+  "formula": "median sqrt(area) per class",
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "39"
+ },
+ "data-side-bus": {
+  "formula": "median sqrt(area) per class",
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "19"
+ },
+ "data-side-smallcar": {
+  "formula": "median sqrt(area) per class",
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "12"
+ },
+ "data-side-truck": {
+  "formula": "median sqrt(area) per class",
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "18"
+ },
+ "data-small-pct": {
+  "formula": "% boxes with sqrt(area) < 32 px (COCO small)",
+  "source": "xview_det.load_annotations / experiments/splits/val_scenes.json",
+  "value": "61,9"
+ },
+ "ens-ap-building": {
+  "column": "AP_Building",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "0,669"
+ },
+ "ens-ap-bus": {
+  "column": "AP_Bus",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "0,544"
+ },
+ "ens-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "0,806"
+ },
+ "ens-ap-truck": {
+  "column": "AP_Truck",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "0,180"
+ },
+ "ens-batch": {
+  "column": "config.batch",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "--"
+ },
+ "ens-best-epoch": {
+  "column": "best_epoch",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "--"
+ },
+ "ens-epochs": {
+  "column": "actual_epochs",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "--"
+ },
+ "ens-exp": {
+  "column": "exp_id",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "IDEA-004"
+ },
+ "ens-gpu": {
+  "column": "gpu",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "--"
+ },
+ "ens-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "--"
+ },
+ "ens-map50": {
+  "column": "mAP50",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "0,550"
+ },
+ "ens-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "55,0"
+ },
+ "ens-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "0,082"
+ },
+ "ens-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "8,2"
+ },
+ "ens-mean-prec": {
+  "column": "mean_precision",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "0,051"
+ },
+ "ens-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "5,1"
+ },
+ "ens-mean-rec": {
+  "column": "mean_recall",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "0,735"
+ },
+ "ens-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "73,5"
+ },
+ "ens-model": {
+  "column": "model + variant",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "Ensemble YOLO11s + Faster R-CNN"
+ },
+ "ens-n-det": {
+  "column": "n_det",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "527\\,024"
+ },
+ "ens-pretrained": {
+  "column": "pretrained",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "COCO"
+ },
+ "ens-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "--"
+ },
+ "ens-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "ens_yolo_frcnn",
+  "source": "experiments/infer/ens_yolo_frcnn_val.json",
+  "value": "--"
+ },
+ "ens-tta-ap-building": {
+  "column": "AP_Building",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "0,686"
+ },
+ "ens-tta-ap-bus": {
+  "column": "AP_Bus",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "0,558"
+ },
+ "ens-tta-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "0,809"
+ },
+ "ens-tta-ap-truck": {
+  "column": "AP_Truck",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "0,191"
+ },
+ "ens-tta-batch": {
+  "column": "config.batch",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "--"
+ },
+ "ens-tta-best-epoch": {
+  "column": "best_epoch",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "--"
+ },
+ "ens-tta-epochs": {
+  "column": "actual_epochs",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "--"
+ },
+ "ens-tta-exp": {
+  "column": "exp_id",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "IDEA-004"
+ },
+ "ens-tta-gpu": {
+  "column": "gpu",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "--"
+ },
+ "ens-tta-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "--"
+ },
+ "ens-tta-map50": {
+  "column": "mAP50",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "0,561"
+ },
+ "ens-tta-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "56,1"
+ },
+ "ens-tta-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "0,070"
+ },
+ "ens-tta-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "7,0"
+ },
+ "ens-tta-mean-prec": {
+  "column": "mean_precision",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "0,042"
+ },
+ "ens-tta-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "4,2"
+ },
+ "ens-tta-mean-rec": {
+  "column": "mean_recall",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "0,741"
+ },
+ "ens-tta-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "74,1"
+ },
+ "ens-tta-model": {
+  "column": "model + variant",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "Ensemble YOLO11s + Faster R-CNN + TTA"
+ },
+ "ens-tta-n-det": {
+  "column": "n_det",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "630\\,095"
+ },
+ "ens-tta-pretrained": {
+  "column": "pretrained",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "COCO"
+ },
+ "ens-tta-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "--"
+ },
+ "ens-tta-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "ens_yolo_frcnn_tta",
+  "source": "experiments/infer/ens_yolo_frcnn_tta_val.json",
+  "value": "--"
+ },
+ "final-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "0,663"
+ },
+ "final-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "0,528"
+ },
+ "final-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "0,790"
+ },
+ "final-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "0,176"
+ },
+ "final-batch": {
+  "column": "config.batch",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "8"
+ },
+ "final-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "14"
+ },
+ "final-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "18"
+ },
+ "final-exp": {
+  "column": "exp_id",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "EXP-010"
+ },
+ "final-gpu": {
+  "column": "gpu",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "L40S"
+ },
+ "final-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "800"
+ },
+ "final-map50": {
+  "column": "mAP50",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "0,539"
+ },
+ "final-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "53,9"
+ },
+ "final-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "0,060"
+ },
+ "final-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "6,0"
+ },
+ "final-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "0,036"
+ },
+ "final-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "3,6"
+ },
+ "final-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "0,747"
+ },
+ "final-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "74,7"
+ },
+ "final-model": {
+  "column": "model + variant",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "Faster R-CNN R50-FPN v2 + NMS 0,5 + TTA"
+ },
+ "final-n-det": {
+  "column": "n_det",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "728\\,751"
+ },
+ "final-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "COCO"
+ },
+ "final-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "208"
+ },
+ "final-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-010_frcnn_anch16_nms05_tta",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json",
+  "value": "62"
+ },
+ "frcnn-1024-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "0,597"
+ },
+ "frcnn-1024-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "0,441"
+ },
+ "frcnn-1024-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "0,664"
+ },
+ "frcnn-1024-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "0,143"
+ },
+ "frcnn-1024-batch": {
+  "column": "config.batch",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "8"
+ },
+ "frcnn-1024-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "18"
+ },
+ "frcnn-1024-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "18"
+ },
+ "frcnn-1024-exp": {
+  "column": "exp_id",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "EXP-011"
+ },
+ "frcnn-1024-gpu": {
+  "column": "gpu",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "L40S"
+ },
+ "frcnn-1024-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "1024"
+ },
+ "frcnn-1024-map50": {
+  "column": "mAP50",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "0,461"
+ },
+ "frcnn-1024-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "46,1"
+ },
+ "frcnn-1024-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "0,059"
+ },
+ "frcnn-1024-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "5,9"
+ },
+ "frcnn-1024-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "0,041"
+ },
+ "frcnn-1024-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "4,1"
+ },
+ "frcnn-1024-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "0,711"
+ },
+ "frcnn-1024-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "71,1"
+ },
+ "frcnn-1024-model": {
+  "column": "model + variant",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "Faster R-CNN R50-FPN v2"
+ },
+ "frcnn-1024-n-det": {
+  "column": "n_det",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "703\\,108"
+ },
+ "frcnn-1024-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "COCO"
+ },
+ "frcnn-1024-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "287"
+ },
+ "frcnn-1024-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-011_frcnn_1024",
+  "source": "experiments.csv",
+  "value": "86"
+ },
+ "frcnn-a16-1024-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "0,631"
+ },
+ "frcnn-a16-1024-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "0,450"
+ },
+ "frcnn-a16-1024-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "0,771"
+ },
+ "frcnn-a16-1024-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "0,170"
+ },
+ "frcnn-a16-1024-batch": {
+  "column": "config.batch",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "8"
+ },
+ "frcnn-a16-1024-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "12"
+ },
+ "frcnn-a16-1024-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "18"
+ },
+ "frcnn-a16-1024-exp": {
+  "column": "exp_id",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "EXP-016"
+ },
+ "frcnn-a16-1024-gpu": {
+  "column": "gpu",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "L40S"
+ },
+ "frcnn-a16-1024-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "1024"
+ },
+ "frcnn-a16-1024-map50": {
+  "column": "mAP50",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "0,506"
+ },
+ "frcnn-a16-1024-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "50,6"
+ },
+ "frcnn-a16-1024-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "0,086"
+ },
+ "frcnn-a16-1024-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "8,6"
+ },
+ "frcnn-a16-1024-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "0,054"
+ },
+ "frcnn-a16-1024-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "5,4"
+ },
+ "frcnn-a16-1024-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "0,734"
+ },
+ "frcnn-a16-1024-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "73,4"
+ },
+ "frcnn-a16-1024-model": {
+  "column": "model + variant",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "Faster R-CNN R50-FPN v2"
+ },
+ "frcnn-a16-1024-n-det": {
+  "column": "n_det",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "493\\,687"
+ },
+ "frcnn-a16-1024-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "COCO"
+ },
+ "frcnn-a16-1024-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "281"
+ },
+ "frcnn-a16-1024-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-016_frcnn_anch16_1024",
+  "source": "experiments.csv",
+  "value": "84"
+ },
+ "frcnn-anch16-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "0,600"
+ },
+ "frcnn-anch16-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "0,468"
+ },
+ "frcnn-anch16-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "0,746"
+ },
+ "frcnn-anch16-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "0,148"
+ },
+ "frcnn-anch16-batch": {
+  "column": "config.batch",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "8"
+ },
+ "frcnn-anch16-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "14"
+ },
+ "frcnn-anch16-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "18"
+ },
+ "frcnn-anch16-exp": {
+  "column": "exp_id",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "EXP-010"
+ },
+ "frcnn-anch16-gpu": {
+  "column": "gpu",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "L40S"
+ },
+ "frcnn-anch16-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "800"
+ },
+ "frcnn-anch16-map50": {
+  "column": "mAP50",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "0,491"
+ },
+ "frcnn-anch16-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "49,1"
+ },
+ "frcnn-anch16-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "0,046"
+ },
+ "frcnn-anch16-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "4,6"
+ },
+ "frcnn-anch16-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "0,028"
+ },
+ "frcnn-anch16-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "2,8"
+ },
+ "frcnn-anch16-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "0,737"
+ },
+ "frcnn-anch16-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "73,7"
+ },
+ "frcnn-anch16-model": {
+  "column": "model + variant",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "Faster R-CNN R50-FPN v2"
+ },
+ "frcnn-anch16-n-det": {
+  "column": "n_det",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "943\\,402"
+ },
+ "frcnn-anch16-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "COCO"
+ },
+ "frcnn-anch16-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "208"
+ },
+ "frcnn-anch16-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-010_frcnn_anch16",
+  "source": "experiments.csv",
+  "value": "62"
+ },
+ "frcnn-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "0,580"
+ },
+ "frcnn-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "0,414"
+ },
+ "frcnn-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "0,638"
+ },
+ "frcnn-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "0,135"
+ },
+ "frcnn-batch": {
+  "column": "config.batch",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "8"
+ },
+ "frcnn-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "16"
+ },
+ "frcnn-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "18"
+ },
+ "frcnn-exp": {
+  "column": "exp_id",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "EXP-009"
+ },
+ "frcnn-gpu": {
+  "column": "gpu",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "L40S"
+ },
+ "frcnn-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "800"
+ },
+ "frcnn-map50": {
+  "column": "mAP50",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "0,442"
+ },
+ "frcnn-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "44,2"
+ },
+ "frcnn-mbv3-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "0,464"
+ },
+ "frcnn-mbv3-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "0,158"
+ },
+ "frcnn-mbv3-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "0,097"
+ },
+ "frcnn-mbv3-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "0,023"
+ },
+ "frcnn-mbv3-batch": {
+  "column": "config.batch",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "8"
+ },
+ "frcnn-mbv3-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "18"
+ },
+ "frcnn-mbv3-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "18"
+ },
+ "frcnn-mbv3-exp": {
+  "column": "exp_id",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "EXP-012"
+ },
+ "frcnn-mbv3-gpu": {
+  "column": "gpu",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "L40S"
+ },
+ "frcnn-mbv3-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "800"
+ },
+ "frcnn-mbv3-map50": {
+  "column": "mAP50",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "0,186"
+ },
+ "frcnn-mbv3-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "18,6"
+ },
+ "frcnn-mbv3-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "0,031"
+ },
+ "frcnn-mbv3-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "3,1"
+ },
+ "frcnn-mbv3-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "0,017"
+ },
+ "frcnn-mbv3-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "1,7"
+ },
+ "frcnn-mbv3-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "0,489"
+ },
+ "frcnn-mbv3-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "48,9"
+ },
+ "frcnn-mbv3-model": {
+  "column": "model + variant",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "Faster R-CNN MobileNetV3-FPN"
+ },
+ "frcnn-mbv3-n-det": {
+  "column": "n_det",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "987\\,863"
+ },
+ "frcnn-mbv3-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "COCO"
+ },
+ "frcnn-mbv3-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "80"
+ },
+ "frcnn-mbv3-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-012_frcnn_mbv3",
+  "source": "experiments.csv",
+  "value": "24"
+ },
+ "frcnn-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "0,060"
+ },
+ "frcnn-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "6,0"
+ },
+ "frcnn-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "0,041"
+ },
+ "frcnn-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "4,1"
+ },
+ "frcnn-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "0,686"
+ },
+ "frcnn-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "68,6"
+ },
+ "frcnn-model": {
+  "column": "model + variant",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "Faster R-CNN R50-FPN v2"
+ },
+ "frcnn-n-det": {
+  "column": "n_det",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "680\\,480"
+ },
+ "frcnn-nms04-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "0,615"
+ },
+ "frcnn-nms04-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "0,483"
+ },
+ "frcnn-nms04-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "0,769"
+ },
+ "frcnn-nms04-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "0,165"
+ },
+ "frcnn-nms04-batch": {
+  "column": "config.batch",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "8"
+ },
+ "frcnn-nms04-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "14"
+ },
+ "frcnn-nms04-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "18"
+ },
+ "frcnn-nms04-exp": {
+  "column": "exp_id",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "EXP-010"
+ },
+ "frcnn-nms04-gpu": {
+  "column": "gpu",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "L40S"
+ },
+ "frcnn-nms04-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "800"
+ },
+ "frcnn-nms04-map50": {
+  "column": "mAP50",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "0,508"
+ },
+ "frcnn-nms04-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "50,8"
+ },
+ "frcnn-nms04-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "0,100"
+ },
+ "frcnn-nms04-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "10,0"
+ },
+ "frcnn-nms04-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "0,061"
+ },
+ "frcnn-nms04-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "6,1"
+ },
+ "frcnn-nms04-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "0,717"
+ },
+ "frcnn-nms04-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "71,7"
+ },
+ "frcnn-nms04-model": {
+  "column": "model + variant",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "Faster R-CNN R50-FPN v2 + NMS 0,4"
+ },
+ "frcnn-nms04-n-det": {
+  "column": "n_det",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "409\\,261"
+ },
+ "frcnn-nms04-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "COCO"
+ },
+ "frcnn-nms04-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "208"
+ },
+ "frcnn-nms04-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-010_frcnn_anch16_nms04",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms04_val.json",
+  "value": "62"
+ },
+ "frcnn-nms05-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "0,624"
+ },
+ "frcnn-nms05-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "0,482"
+ },
+ "frcnn-nms05-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "0,770"
+ },
+ "frcnn-nms05-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "0,163"
+ },
+ "frcnn-nms05-batch": {
+  "column": "config.batch",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "8"
+ },
+ "frcnn-nms05-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "14"
+ },
+ "frcnn-nms05-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "18"
+ },
+ "frcnn-nms05-exp": {
+  "column": "exp_id",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "EXP-010"
+ },
+ "frcnn-nms05-gpu": {
+  "column": "gpu",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "L40S"
+ },
+ "frcnn-nms05-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "800"
+ },
+ "frcnn-nms05-map50": {
+  "column": "mAP50",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "0,510"
+ },
+ "frcnn-nms05-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "51,0"
+ },
+ "frcnn-nms05-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "0,081"
+ },
+ "frcnn-nms05-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "8,1"
+ },
+ "frcnn-nms05-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "0,049"
+ },
+ "frcnn-nms05-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "4,9"
+ },
+ "frcnn-nms05-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "0,730"
+ },
+ "frcnn-nms05-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "73,0"
+ },
+ "frcnn-nms05-model": {
+  "column": "model + variant",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "Faster R-CNN R50-FPN v2 + NMS 0,5"
+ },
+ "frcnn-nms05-n-det": {
+  "column": "n_det",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "522\\,438"
+ },
+ "frcnn-nms05-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "COCO"
+ },
+ "frcnn-nms05-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "208"
+ },
+ "frcnn-nms05-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-010_frcnn_anch16_nms05",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_val.json",
+  "value": "62"
+ },
+ "frcnn-nms06-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "0,621"
+ },
+ "frcnn-nms06-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "0,477"
+ },
+ "frcnn-nms06-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "0,767"
+ },
+ "frcnn-nms06-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "0,158"
+ },
+ "frcnn-nms06-batch": {
+  "column": "config.batch",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "8"
+ },
+ "frcnn-nms06-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "14"
+ },
+ "frcnn-nms06-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "18"
+ },
+ "frcnn-nms06-exp": {
+  "column": "exp_id",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "EXP-010"
+ },
+ "frcnn-nms06-gpu": {
+  "column": "gpu",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "L40S"
+ },
+ "frcnn-nms06-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "800"
+ },
+ "frcnn-nms06-map50": {
+  "column": "mAP50",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "0,506"
+ },
+ "frcnn-nms06-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "50,6"
+ },
+ "frcnn-nms06-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "0,062"
+ },
+ "frcnn-nms06-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "6,2"
+ },
+ "frcnn-nms06-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "0,037"
+ },
+ "frcnn-nms06-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "3,7"
+ },
+ "frcnn-nms06-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "0,736"
+ },
+ "frcnn-nms06-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "73,6"
+ },
+ "frcnn-nms06-model": {
+  "column": "model + variant",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "Faster R-CNN R50-FPN v2 + NMS 0,6"
+ },
+ "frcnn-nms06-n-det": {
+  "column": "n_det",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "695\\,962"
+ },
+ "frcnn-nms06-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "COCO"
+ },
+ "frcnn-nms06-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "208"
+ },
+ "frcnn-nms06-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-010_frcnn_anch16_nms06",
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms06_val.json",
+  "value": "62"
+ },
+ "frcnn-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "COCO"
+ },
+ "frcnn-rot90-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "0,636"
+ },
+ "frcnn-rot90-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "0,500"
+ },
+ "frcnn-rot90-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "0,762"
+ },
+ "frcnn-rot90-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "0,162"
+ },
+ "frcnn-rot90-batch": {
+  "column": "config.batch",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "8"
+ },
+ "frcnn-rot90-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "18"
+ },
+ "frcnn-rot90-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "18"
+ },
+ "frcnn-rot90-exp": {
+  "column": "exp_id",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "EXP-017"
+ },
+ "frcnn-rot90-gpu": {
+  "column": "gpu",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "L40S"
+ },
+ "frcnn-rot90-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "800"
+ },
+ "frcnn-rot90-map50": {
+  "column": "mAP50",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "0,515"
+ },
+ "frcnn-rot90-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "51,5"
+ },
+ "frcnn-rot90-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "0,077"
+ },
+ "frcnn-rot90-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "7,7"
+ },
+ "frcnn-rot90-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "0,045"
+ },
+ "frcnn-rot90-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "4,5"
+ },
+ "frcnn-rot90-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "0,731"
+ },
+ "frcnn-rot90-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "73,1"
+ },
+ "frcnn-rot90-model": {
+  "column": "model + variant",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "Faster R-CNN R50-FPN v2"
+ },
+ "frcnn-rot90-n-det": {
+  "column": "n_det",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "556\\,227"
+ },
+ "frcnn-rot90-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "COCO"
+ },
+ "frcnn-rot90-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "203"
+ },
+ "frcnn-rot90-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-017_frcnn_rot90",
+  "source": "experiments.csv",
+  "value": "61"
+ },
+ "frcnn-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "204"
+ },
+ "frcnn-samp-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "0,613"
+ },
+ "frcnn-samp-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "0,508"
+ },
+ "frcnn-samp-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "0,780"
+ },
+ "frcnn-samp-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "0,158"
+ },
+ "frcnn-samp-batch": {
+  "column": "config.batch",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "8"
+ },
+ "frcnn-samp-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "10"
+ },
+ "frcnn-samp-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "18"
+ },
+ "frcnn-samp-exp": {
+  "column": "exp_id",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "EXP-015"
+ },
+ "frcnn-samp-gpu": {
+  "column": "gpu",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "L40S"
+ },
+ "frcnn-samp-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "800"
+ },
+ "frcnn-samp-map50": {
+  "column": "mAP50",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "0,515"
+ },
+ "frcnn-samp-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "51,5"
+ },
+ "frcnn-samp-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "0,078"
+ },
+ "frcnn-samp-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "7,8"
+ },
+ "frcnn-samp-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "0,051"
+ },
+ "frcnn-samp-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "5,1"
+ },
+ "frcnn-samp-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "0,726"
+ },
+ "frcnn-samp-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "72,6"
+ },
+ "frcnn-samp-model": {
+  "column": "model + variant",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "Faster R-CNN R50-FPN v2"
+ },
+ "frcnn-samp-n-det": {
+  "column": "n_det",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "536\\,928"
+ },
+ "frcnn-samp-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "COCO"
+ },
+ "frcnn-samp-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "321"
+ },
+ "frcnn-samp-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-015_frcnn_samp",
+  "source": "experiments.csv",
+  "value": "96"
+ },
+ "frcnn-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-009_frcnn",
+  "source": "experiments.csv",
+  "value": "61"
+ },
+ "gain-1024": {
+  "column": "mAP50",
+  "formula": "100*(frcnn-1024-frcnn)",
+  "source": "experiments.csv",
+  "value": "1,9"
+ },
+ "gain-a16-1024": {
+  "column": "mAP50",
+  "formula": "100*(frcnn-a16-1024-frcnn-nms05)",
+  "source": "experiments.csv",
+  "value": "$-$0,4"
+ },
+ "gain-anch16": {
+  "column": "mAP50",
+  "formula": "100*(frcnn-anch16-frcnn)",
+  "source": "experiments.csv",
+  "value": "4,9"
+ },
+ "gain-ens-tta": {
+  "column": "mAP50",
+  "formula": "100*(ens-tta-final)",
+  "source": "experiments.csv",
+  "value": "2,2"
+ },
+ "gain-final-d1": {
+  "column": "mAP50",
+  "formula": "100*(final-yolo-s)",
+  "source": "experiments.csv",
+  "value": "4,4"
+ },
+ "gain-mbv3": {
+  "column": "mAP50",
+  "formula": "100*(frcnn-mbv3-frcnn)",
+  "source": "experiments.csv",
+  "value": "$-$25,6"
+ },
+ "gain-nms": {
+  "column": "mAP50",
+  "formula": "100*(frcnn-nms05-frcnn-anch16)",
+  "source": "experiments.csv",
+  "value": "1,9"
+ },
+ "gain-rot90": {
+  "column": "mAP50",
+  "formula": "100*(frcnn-rot90-frcnn-nms05)",
+  "source": "experiments.csv",
+  "value": "0,5"
+ },
+ "gain-samp": {
+  "column": "mAP50",
+  "formula": "100*(frcnn-samp-frcnn-nms05)",
+  "source": "experiments.csv",
+  "value": "0,5"
+ },
+ "gain-stage": {
+  "column": "mAP50",
+  "formula": "100*(frcnn-retinanet)",
+  "source": "experiments.csv",
+  "value": "12,3"
+ },
+ "gain-tta": {
+  "column": "mAP50",
+  "formula": "100*(final-frcnn-nms05)",
+  "source": "experiments.csv",
+  "value": "2,9"
+ },
+ "gain-yolo-nms": {
+  "column": "mAP50",
+  "formula": "100*(yolo-s-nms05-yolo-s)",
+  "source": "experiments.csv",
+  "value": "0,4"
+ },
+ "gain-yolo-tta": {
+  "column": "mAP50",
+  "formula": "100*(yolo-s-tta-yolo-s-nms05)",
+  "source": "experiments.csv",
+  "value": "0,5"
+ },
+ "retinanet-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "0,550"
+ },
+ "retinanet-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "0,254"
+ },
+ "retinanet-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "0,400"
+ },
+ "retinanet-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "0,073"
+ },
+ "retinanet-batch": {
+  "column": "config.batch",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "8"
+ },
+ "retinanet-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "14"
+ },
+ "retinanet-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "18"
+ },
+ "retinanet-exp": {
+  "column": "exp_id",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "EXP-007"
+ },
+ "retinanet-gpu": {
+  "column": "gpu",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "L40S"
+ },
+ "retinanet-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "800"
+ },
+ "retinanet-map50": {
+  "column": "mAP50",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "0,319"
+ },
+ "retinanet-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "31,9"
+ },
+ "retinanet-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "0,031"
+ },
+ "retinanet-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "3,1"
+ },
+ "retinanet-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "0,026"
+ },
+ "retinanet-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "2,6"
+ },
+ "retinanet-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "0,548"
+ },
+ "retinanet-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "54,8"
+ },
+ "retinanet-model": {
+  "column": "model + variant",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "RetinaNet-R50-FPN v2"
+ },
+ "retinanet-n-det": {
+  "column": "n_det",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "1\\,150\\,439"
+ },
+ "retinanet-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "COCO"
+ },
+ "retinanet-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "143"
+ },
+ "retinanet-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-007_retinanet",
+  "source": "experiments.csv",
+  "value": "43"
+ },
+ "sw-c0001-map50": {
+  "column": "mAP50",
+  "conf": 0.001,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,510"
+ },
+ "sw-c0001-mean-acc": {
+  "column": "mean_accuracy",
+  "conf": 0.001,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,081"
+ },
+ "sw-c0001-mean-prec": {
+  "column": "mean_precision",
+  "conf": 0.001,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,049"
+ },
+ "sw-c0001-mean-rec": {
+  "column": "mean_recall",
+  "conf": 0.001,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,730"
+ },
+ "sw-c0001-n-det": {
+  "conf": 0.001,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "522\\,438"
+ },
+ "sw-c001-map50": {
+  "column": "mAP50",
+  "conf": 0.01,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,507"
+ },
+ "sw-c001-mean-acc": {
+  "column": "mean_accuracy",
+  "conf": 0.01,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,166"
+ },
+ "sw-c001-mean-prec": {
+  "column": "mean_precision",
+  "conf": 0.01,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,108"
+ },
+ "sw-c001-mean-rec": {
+  "column": "mean_recall",
+  "conf": 0.01,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,684"
+ },
+ "sw-c001-n-det": {
+  "conf": 0.01,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "248\\,349"
+ },
+ "sw-c005-map50": {
+  "column": "mAP50",
+  "conf": 0.05,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,499"
+ },
+ "sw-c005-mean-acc": {
+  "column": "mean_accuracy",
+  "conf": 0.05,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,280"
+ },
+ "sw-c005-mean-prec": {
+  "column": "mean_precision",
+  "conf": 0.05,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,194"
+ },
+ "sw-c005-mean-rec": {
+  "column": "mean_recall",
+  "conf": 0.05,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,630"
+ },
+ "sw-c005-n-det": {
+  "conf": 0.05,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "138\\,914"
+ },
+ "sw-c025-map50": {
+  "column": "mAP50",
+  "conf": 0.25,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,458"
+ },
+ "sw-c025-mean-acc": {
+  "column": "mean_accuracy",
+  "conf": 0.25,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,459"
+ },
+ "sw-c025-mean-prec": {
+  "column": "mean_precision",
+  "conf": 0.25,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,345"
+ },
+ "sw-c025-mean-rec": {
+  "column": "mean_recall",
+  "conf": 0.25,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,513"
+ },
+ "sw-c025-n-det": {
+  "conf": 0.25,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "68\\,640"
+ },
+ "sw-c04-map50": {
+  "column": "mAP50",
+  "conf": 0.4,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,427"
+ },
+ "sw-c04-mean-acc": {
+  "column": "mean_accuracy",
+  "conf": 0.4,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,497"
+ },
+ "sw-c04-mean-prec": {
+  "column": "mean_precision",
+  "conf": 0.4,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,411"
+ },
+ "sw-c04-mean-rec": {
+  "column": "mean_recall",
+  "conf": 0.4,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "0,454"
+ },
+ "sw-c04-n-det": {
+  "conf": 0.4,
+  "source": "experiments/infer/EXP-010_frcnn_anch16_nms05_sweep.csv",
+  "value": "53\\,828"
+ },
+ "yolo-s-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,625"
+ },
+ "yolo-s-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,466"
+ },
+ "yolo-s-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,755"
+ },
+ "yolo-s-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,135"
+ },
+ "yolo-s-batch": {
+  "column": "config.batch",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "16"
+ },
+ "yolo-s-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "78"
+ },
+ "yolo-s-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "178"
+ },
+ "yolo-s-exp": {
+  "column": "exp_id",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "EXP-002"
+ },
+ "yolo-s-gpu": {
+  "column": "gpu",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "L40S"
+ },
+ "yolo-s-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "640"
+ },
+ "yolo-s-map50": {
+  "column": "mAP50",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,495"
+ },
+ "yolo-s-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "49,5"
+ },
+ "yolo-s-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,085"
+ },
+ "yolo-s-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "8,5"
+ },
+ "yolo-s-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,078"
+ },
+ "yolo-s-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "7,8"
+ },
+ "yolo-s-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,620"
+ },
+ "yolo-s-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "62,0"
+ },
+ "yolo-s-model": {
+  "column": "model + variant",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "YOLO11s"
+ },
+ "yolo-s-n-det": {
+  "column": "n_det",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "498\\,850"
+ },
+ "yolo-s-nms05-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "0,629"
+ },
+ "yolo-s-nms05-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "0,467"
+ },
+ "yolo-s-nms05-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "0,761"
+ },
+ "yolo-s-nms05-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "0,139"
+ },
+ "yolo-s-nms05-batch": {
+  "column": "config.batch",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "16"
+ },
+ "yolo-s-nms05-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "78"
+ },
+ "yolo-s-nms05-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "178"
+ },
+ "yolo-s-nms05-exp": {
+  "column": "exp_id",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "EXP-002"
+ },
+ "yolo-s-nms05-gpu": {
+  "column": "gpu",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "L40S"
+ },
+ "yolo-s-nms05-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "640"
+ },
+ "yolo-s-nms05-map50": {
+  "column": "mAP50",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "0,499"
+ },
+ "yolo-s-nms05-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "49,9"
+ },
+ "yolo-s-nms05-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "0,124"
+ },
+ "yolo-s-nms05-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "12,4"
+ },
+ "yolo-s-nms05-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "0,104"
+ },
+ "yolo-s-nms05-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "10,4"
+ },
+ "yolo-s-nms05-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "0,609"
+ },
+ "yolo-s-nms05-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "60,9"
+ },
+ "yolo-s-nms05-model": {
+  "column": "model + variant",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "YOLO11s + NMS 0,5"
+ },
+ "yolo-s-nms05-n-det": {
+  "column": "n_det",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "333\\,086"
+ },
+ "yolo-s-nms05-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "COCO"
+ },
+ "yolo-s-nms05-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "28"
+ },
+ "yolo-s-nms05-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "83"
+ },
+ "yolo-s-nms05-ul-map50": {
+  "column": "ul_mAP50",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "0,521"
+ },
+ "yolo-s-nms05-ul-map5095": {
+  "column": "ul_mAP50_95",
+  "run": "EXP-002_yolo11s_nms05",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_val.json",
+  "value": "0,251"
+ },
+ "yolo-s-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "COCO"
+ },
+ "yolo-s-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "28"
+ },
+ "yolo-s-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "83"
+ },
+ "yolo-s-tta-ap-building": {
+  "column": "AP_Building",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "0,641"
+ },
+ "yolo-s-tta-ap-bus": {
+  "column": "AP_Bus",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "0,472"
+ },
+ "yolo-s-tta-ap-smallcar": {
+  "column": "AP_Small car",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "0,763"
+ },
+ "yolo-s-tta-ap-truck": {
+  "column": "AP_Truck",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "0,139"
+ },
+ "yolo-s-tta-batch": {
+  "column": "config.batch",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "16"
+ },
+ "yolo-s-tta-best-epoch": {
+  "column": "best_epoch",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "78"
+ },
+ "yolo-s-tta-epochs": {
+  "column": "actual_epochs",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "178"
+ },
+ "yolo-s-tta-exp": {
+  "column": "exp_id",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "EXP-002"
+ },
+ "yolo-s-tta-gpu": {
+  "column": "gpu",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "L40S"
+ },
+ "yolo-s-tta-imgsz": {
+  "column": "config",
+  "formula": "plot_utils.input_size",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "640"
+ },
+ "yolo-s-tta-map50": {
+  "column": "mAP50",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "0,504"
+ },
+ "yolo-s-tta-map50-pct": {
+  "column": "mAP50",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "50,4"
+ },
+ "yolo-s-tta-mean-acc": {
+  "column": "mean_accuracy",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "0,097"
+ },
+ "yolo-s-tta-mean-acc-pct": {
+  "column": "mean_accuracy",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "9,7"
+ },
+ "yolo-s-tta-mean-prec": {
+  "column": "mean_precision",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "0,077"
+ },
+ "yolo-s-tta-mean-prec-pct": {
+  "column": "mean_precision",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "7,7"
+ },
+ "yolo-s-tta-mean-rec": {
+  "column": "mean_recall",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "0,628"
+ },
+ "yolo-s-tta-mean-rec-pct": {
+  "column": "mean_recall",
+  "formula": "x100",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "62,8"
+ },
+ "yolo-s-tta-model": {
+  "column": "model + variant",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "YOLO11s + NMS 0,5 + TTA"
+ },
+ "yolo-s-tta-n-det": {
+  "column": "n_det",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "436\\,963"
+ },
+ "yolo-s-tta-pretrained": {
+  "column": "pretrained",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "COCO"
+ },
+ "yolo-s-tta-s-per-epoch": {
+  "column": "s_per_epoch",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "28"
+ },
+ "yolo-s-tta-train-min": {
+  "column": "time_train_s",
+  "formula": "/60",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "83"
+ },
+ "yolo-s-tta-ul-map50": {
+  "column": "ul_mAP50",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "0,521"
+ },
+ "yolo-s-tta-ul-map5095": {
+  "column": "ul_mAP50_95",
+  "run": "EXP-002_yolo11s_nms05_tta",
+  "source": "experiments/infer/EXP-002_yolo11s_nms05_tta_val.json",
+  "value": "0,251"
+ },
+ "yolo-s-ul-map50": {
+  "column": "ul_mAP50",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,521"
+ },
+ "yolo-s-ul-map5095": {
+  "column": "ul_mAP50_95",
+  "run": "EXP-002_yolo11s",
+  "source": "experiments.csv",
+  "value": "0,251"
+ }
+}

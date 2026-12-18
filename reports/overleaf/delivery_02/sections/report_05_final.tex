@@ -1,0 +1,51 @@
+\section{Resultado final}
+\paragraph{El modelo.} El modelo final de dos etapas es \res{final-model} (pesos de \res{final-exp}, mejor época \res{final-best-epoch} de \res{final-epochs}), preentrenado en \res{final-pretrained}.
+\begin{itemize}
+  \item \textbf{Validación (conf 0,001):} mAP@50 \res{final-map50}, Mean Recall \res{final-mean-rec}, Mean Precision \res{final-mean-prec} y Mean Accuracy \res{final-mean-acc}.
+  \item \textbf{Codabench (test, conf 0,001):} mAP@50 \res{cb-final-map50}, Mean Recall \res{cb-final-mean-rec}, Mean Precision \res{cb-final-mean-prec} y Mean Accuracy \res{cb-final-mean-acc}.
+\end{itemize}
+
+\paragraph{Entrega 1 $\to$ entrega 2.}
+\begin{itemize}
+  \item \textbf{Validación:} el mAP@50 pasa de \res{yolo-s-map50} (YOLO11s) a \res{final-map50} (+\res{gain-final-d1} pp).
+  \item \textbf{Test:} el primer envío de la entrega 1, también con conf 0,001, obtuvo \res{cb-d1-map50}, frente al \res{cb-final-map50} actual.
+  \item \textbf{Comparación justa:} con el mismo NMS 0,5 y sin TTA en ninguno de los dos, Faster R-CNN supera a YOLO11s en +\res{cmp-nms-yolo-delta} pp, pero con un IC [\res{cmp-nms-yolo-ci-lo}; \res{cmp-nms-yolo-ci-hi}] que roza el cero. Dos etapas bien adaptadas igualan o superan ligeramente a una etapa; la ventaja clara viene de la TTA, que a Faster R-CNN le sienta mucho mejor que a YOLO.
+  \item \textbf{Precio:} Faster R-CNN exporta más detecciones de baja confianza, así que su Mean Precision es menor que la de YOLO11s (\res{final-mean-prec} frente a \res{yolo-s-mean-prec}) y su Mean Recall, mayor (\res{final-mean-rec} frente a \res{yolo-s-mean-rec}).
+\end{itemize}
+
+\paragraph{Entrenamiento.} Las pérdidas (Figura~\ref{fig:losses}) bajan sin divergir. En los dos Faster R-CNN, la de validación se estabiliza hacia la época 7 y luego oscila, mientras que la de entrenamiento sigue bajando. Es un sobreajuste leve que no se traslada al mAP de validación, que se aplana a partir de la época 10 (Figura~\ref{fig:map_curves}). Más épocas no parecen necesarias con esta receta.
+
+\begin{figure}[t]
+  \centering
+  \safegraphics[width=\linewidth]{figures/losses.png}{Pérdidas de train y validación}
+  \caption{\figcaption{losses}}
+  \label{fig:losses}
+\end{figure}
+
+\paragraph{Curvas PR por clase.} La Figura~\ref{fig:pr_curves} ordena las clases por dificultad:
+\begin{itemize}
+  \item \textbf{Small car} (AP \res{final-ap-smallcar}) mantiene una precisión alta hasta un recall alto.
+  \item \textbf{Building} (AP \res{final-ap-building}) pierde precisión de forma gradual.
+  \item \textbf{Bus} (AP \res{final-ap-bus}) tiene una curva escalonada, por las pocas muestras.
+  \item \textbf{Truck} (AP \res{final-ap-truck}) sigue siendo la clase más difícil: pocas muestras y una apariencia muy variable.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \safegraphics[width=0.6\linewidth]{figures/pr_curves.png}{Curvas PR}
+  \caption{\figcaption{pr_curves}}
+  \label{fig:pr_curves}
+\end{figure}
+
+\paragraph{Matriz de confusión.} Se calcula con conf $\geq$ 0,25 (Figura~\ref{fig:confusion}). La evaluación es por clase, así que las confusiones entre clases no aparecen como tales: cada error va contra BACKGROUND.
+\begin{itemize}
+  \item \textbf{Columna BACKGROUND (objetos no detectados):} pesa sobre todo en Truck y en Bus.
+  \item \textbf{Fila BACKGROUND (falsos positivos):} está dominada por Building. Es la vía para mejorar Precision y Accuracy en la entrega 3.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \safegraphics[width=0.6\linewidth]{figures/confusion.png}{Matriz de confusión}
+  \caption{\figcaption{confusion}}
+  \label{fig:confusion}
+\end{figure}

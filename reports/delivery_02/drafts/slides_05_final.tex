@@ -1,0 +1,30 @@
+\begin{frame}{Resultado final y comparación con la entrega 1}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.4\textwidth}
+      \begin{itemize}
+        \item \res{final-model}
+        \item Validación: mAP@50 \textbf{\res{final-map50}} (YOLO11s, entrega 1: \res{yolo-s-map50})
+        \item Codabench: mAP@50 \textbf{\res{cb-final-map50}} (entrega 1: \res{cb-d1-map50})
+        \item Sin TTA, frente a YOLO11s: +\res{cmp-nms-yolo-delta} pp, IC [\res{cmp-nms-yolo-ci-lo}; \res{cmp-nms-yolo-ci-hi}], no concluyente
+        \item Truck sigue siendo la clase difícil (AP \res{final-ap-truck})
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \begin{figure}
+        \centering
+        \safegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figures/pr_curves.png}{Curvas PR por clase}
+        \caption{\footnotesize \figcaptionshort{pr_curves}}
+      \end{figure}
+    \end{column}
+  \end{columns}
+  \speakernote{1}{El modelo final de dos etapas supera al de la entrega 1 tanto en validación como en test. Siendo honestos: sin TTA, Faster R-CNN y YOLO11s empatan dentro del ruido, y la ventaja clara la da la TTA, que a Faster R-CNN le sienta mucho mejor. Por clases, Small car y Building son las más fáciles. Truck no pasa de una precisión de 0,4: pocos ejemplos y apariencia variable.}
+\end{frame}
+
+\begin{frame}{Matriz de confusión del modelo final}
+  \begin{figure}
+    \centering
+    \safegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/confusion.png}{Matriz de confusión}
+    \caption{\footnotesize \figcaptionshort{confusion}}
+  \end{figure}
+  \speakernote{0.5}{La métrica es por clase, así que cada error va contra BACKGROUND. Los objetos no detectados se concentran en Truck y Bus. Los falsos positivos son sobre todo de Building: ahí está el margen para mejorar Precision y Accuracy.}
+\end{frame}

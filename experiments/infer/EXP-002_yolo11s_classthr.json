@@ -1,0 +1,190 @@
+{
+ "run_id": "EXP-002_yolo11s",
+ "thresholds_grid": [
+  0.001,
+  0.005,
+  0.01,
+  0.02,
+  0.05,
+  0.1,
+  0.15,
+  0.2,
+  0.25,
+  0.3,
+  0.35,
+  0.4,
+  0.45,
+  0.5,
+  0.6,
+  0.7,
+  1.01
+ ],
+ "ref_conf0001": {
+  "mAP50": 0.4952354578014005,
+  "mean_accuracy": 0.08511983458751254,
+  "mean_precision": 0.07817153135736753,
+  "mean_recall": 0.6198284823056077
+ },
+ "objectives": {
+  "mean4": {
+   "per_class_thr": {
+    "Small car": 0.25,
+    "Bus": 0.25,
+    "Truck": 0.7,
+    "Building": 0.35
+   },
+   "per_class": {
+    "mAP50": 0.4029344752445375,
+    "mean_accuracy": 0.4889438285064955,
+    "mean_precision": 0.5695250754128205,
+    "mean_recall": 0.38990125184388735
+   },
+   "n_det": 50014,
+   "global_thr": 0.25,
+   "global": {
+    "mAP50": 0.4275901643175925,
+    "mean_accuracy": 0.46890560875512993,
+    "mean_precision": 0.4118018349785729,
+    "mean_recall": 0.43576449673703044
+   },
+   "cv2_scene_folds": [
+    {
+     "per_class": {
+      "mAP50": 0.4029719280227998,
+      "mean_accuracy": 0.4763505589867876,
+      "mean_precision": 0.5735725038957241,
+      "mean_recall": 0.38279360565206744
+     },
+     "global": {
+      "mAP50": 0.4315050238156725,
+      "mean_accuracy": 0.45441166633219615,
+      "mean_precision": 0.3868477518062666,
+      "mean_recall": 0.43984081938641034
+     },
+     "thr_per_class": [
+      0.3,
+      0.25,
+      0.7,
+      0.35
+     ],
+     "thr_global": 0.25
+    },
+    {
+     "per_class": {
+      "mAP50": 0.4007502675978339,
+      "mean_accuracy": 0.49633451684589647,
+      "mean_precision": 0.5630687256240379,
+      "mean_recall": 0.38887360157322337
+     },
+     "global": {
+      "mAP50": 0.428402620254284,
+      "mean_accuracy": 0.4789361603629462,
+      "mean_precision": 0.44023334584141904,
+      "mean_recall": 0.43121630241571995
+     },
+     "thr_per_class": [
+      0.25,
+      0.2,
+      0.7,
+      0.35
+     ],
+     "thr_global": 0.25
+    }
+   ],
+   "cv2_mean": {
+    "per_class": {
+     "mAP50": 0.40186109781031687,
+     "mean_accuracy": 0.486342537916342,
+     "mean_precision": 0.5683206147598809,
+     "mean_recall": 0.3858336036126454
+    },
+    "global": {
+     "mAP50": 0.42995382203497823,
+     "mean_accuracy": 0.46667391334757113,
+     "mean_precision": 0.41354054882384284,
+     "mean_recall": 0.4355285609010652
+    }
+   }
+  },
+  "map_guard": {
+   "per_class_thr": {
+    "Small car": 0.05,
+    "Bus": 0.05,
+    "Truck": 0.005,
+    "Building": 0.1
+   },
+   "per_class": {
+    "mAP50": 0.48532794952536507,
+    "mean_accuracy": 0.30105261550909496,
+    "mean_precision": 0.22199758405774794,
+    "mean_recall": 0.5810196448216327
+   },
+   "n_det": 123498,
+   "global_thr": 0.02,
+   "global": {
+    "mAP50": 0.49109592094401555,
+    "mean_accuracy": 0.192125715024997,
+    "mean_precision": 0.1692892248111711,
+    "mean_recall": 0.5903705911251993
+   },
+   "cv2_scene_folds": [
+    {
+     "per_class": {
+      "mAP50": 0.48667912755105036,
+      "mean_accuracy": 0.30078799962024116,
+      "mean_precision": 0.2051767327485226,
+      "mean_recall": 0.5948654653581293
+     },
+     "global": {
+      "mAP50": 0.49550466270577276,
+      "mean_accuracy": 0.18030336522773444,
+      "mean_precision": 0.15298859740796034,
+      "mean_recall": 0.6104674107570174
+     },
+     "thr_per_class": [
+      0.1,
+      0.005,
+      0.01,
+      0.1
+     ],
+     "thr_global": 0.02
+    },
+    {
+     "per_class": {
+      "mAP50": 0.49039413904669227,
+      "mean_accuracy": 0.32057357291552535,
+      "mean_precision": 0.22557046206285142,
+      "mean_recall": 0.5674489116287647
+     },
+     "global": {
+      "mAP50": 0.4946374268216379,
+      "mean_accuracy": 0.20137533456866377,
+      "mean_precision": 0.18308964577621153,
+      "mean_recall": 0.5781022273531721
+     },
+     "thr_per_class": [
+      0.05,
+      0.02,
+      0.01,
+      0.1
+     ],
+     "thr_global": 0.02
+    }
+   ],
+   "cv2_mean": {
+    "per_class": {
+     "mAP50": 0.4885366332988713,
+     "mean_accuracy": 0.31068078626788326,
+     "mean_precision": 0.215373597405687,
+     "mean_recall": 0.581157188493447
+    },
+    "global": {
+     "mAP50": 0.49507104476370534,
+     "mean_accuracy": 0.19083934989819912,
+     "mean_precision": 0.16803912159208595,
+     "mean_recall": 0.5942848190550947
+    }
+   }
+  }
+ }
+}

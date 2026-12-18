@@ -33,7 +33,9 @@ CLASSES = ['Small car', 'Bus', 'Truck', 'Building']
 CLASS_KEY = {'Small car': 'smallcar', 'Bus': 'bus', 'Truck': 'truck', 'Building': 'building'}
 METRICS = [('mAP50', 'map50'), ('mean_recall', 'mean-rec'), ('mean_precision', 'mean-prec'), ('mean_accuracy', 'mean-acc')]
 MODEL_NAMES = {'yolo11n': 'YOLO11n', 'yolo11s': 'YOLO11s', 'yolo11m': 'YOLO11m', 'ssd300_vgg16': 'SSD300-VGG16',
-               'ssdlite320': 'SSDlite320', 'retinanet_r50_fpn_v2': 'RetinaNet-R50-FPN v2'}
+               'ssdlite320': 'SSDlite320', 'retinanet_r50_fpn_v2': 'RetinaNet-R50-FPN v2',
+               'fasterrcnn_r50_fpn_v2': 'Faster R-CNN R50-FPN v2', 'fasterrcnn_mbv3_fpn': 'Faster R-CNN MobileNetV3-FPN',
+               'ensemble': 'Ensemble YOLO11s + Faster R-CNN'}
 
 
 def tex(s):
@@ -84,8 +86,20 @@ def table(path, header, rows, align):
 
 
 def load_rows():
-    with open(os.path.join(EXP, 'experiments.csv'), newline='') as ifs:
-        return {r['id']: r for r in csv.DictReader(ifs)}
+    """experiments.csv + inference variants (NMS / TTA / ensemble) from experiments/infer/*_val.json (CHG-017)."""
+    from plot_utils import run_rows
+    return run_rows()
+
+
+def display_name(r):
+    if r['model'] == 'ensemble':
+        return MODEL_NAMES['ensemble'] + (' + TTA' if 'tta' in r['id'] else '')
+    name = MODEL_NAMES.get(r['model'], r['model'])
+    return name + (' + ' + r['variant'] if r.get('variant') and r['model'] != 'ensemble' else '')
+
+
+def opt_num(x, d, scale=1.0):
+    return num(float(x) * scale, d) if x not in (None, '') else '--'
 
 
 def dataset_macros(M):
@@ -129,20 +143,20 @@ def dataset_macros(M):
 def model_macros(M, rows, key, run_id, fmt):
     r = rows[run_id]
     cfg = json.loads(r['config'])
-    src = {'source': 'experiments.csv', 'run': run_id}
+    src = {'source': 'experiments.csv' if not r.get('variant') else 'experiments/infer/%s_val.json' % run_id, 'run': run_id}
     for col, name in METRICS:
         M.add('%s-%s' % (key, name), num(r[col], fmt['metric']), dict(src, column=col))
         M.add('%s-%s-pct' % (key, name), num(100 * float(r[col]), fmt['pct']), dict(src, column=col, formula='x100'))
     for c in CLASSES:
         M.add('%s-ap-%s' % (key, CLASS_KEY[c]), num(r['AP_' + c], fmt['metric']), dict(src, column='AP_' + c))
-    M.add('%s-model' % key, tex(MODEL_NAMES.get(r['model'], r['model'])), dict(src, column='model'))
+    M.add('%s-model' % key, tex(display_name(r)), dict(src, column='model + variant'))
     M.add('%s-exp' % key, r['exp_id'], dict(src, column='exp_id'))
     M.add('%s-imgsz' % key, str(input_size(cfg)), dict(src, column='config', formula='plot_utils.input_size'))
-    M.add('%s-epochs' % key, str(r['actual_epochs']), dict(src, column='actual_epochs'))
+    M.add('%s-epochs' % key, str(r['actual_epochs'] or '--'), dict(src, column='actual_epochs'))
     M.add('%s-best-epoch' % key, str(r['best_epoch'] or '--'), dict(src, column='best_epoch'))
-    M.add('%s-batch' % key, str(cfg['batch']), dict(src, column='config.batch'))
-    M.add('%s-train-min' % key, num(float(r['time_train_s']) / 60, 0), dict(src, column='time_train_s', formula='/60'))
-    M.add('%s-s-per-epoch' % key, num(r['s_per_epoch'], 0), dict(src, column='s_per_epoch'))
+    M.add('%s-batch' % key, str(cfg.get('batch', '--')), dict(src, column='config.batch'))
+    M.add('%s-train-min' % key, opt_num(r['time_train_s'], 0, 1 / 60), dict(src, column='time_train_s', formula='/60'))
+    M.add('%s-s-per-epoch' % key, opt_num(r['s_per_epoch'], 0), dict(src, column='s_per_epoch'))
     M.add('%s-n-det' % key, thousands(r['n_det']), dict(src, column='n_det'))
     M.add('%s-gpu' % key, tex((r.get('gpu') or '--').replace('NVIDIA ', '')), dict(src, column='gpu'))
     M.add('%s-pretrained' % key, 'COCO' if r['pretrained'] == 'True' else 'desde cero', dict(src, column='pretrained'))
@@ -205,9 +219,9 @@ def main(delivery_dir):
         trows = []
         for k in keys:
             r = rows[models[k]]
-            trows.append([tex(MODEL_NAMES.get(r['model'], r['model'])), r['exp_id'], str(input_size(json.loads(r['config']))),
-                          'COCO' if r['pretrained'] == 'True' else 'no', str(r['actual_epochs'])]
-                         + [bold(r[col], col) for col, _ in METRICS] + [num(float(r['time_train_s']) / 60, 0)])
+            trows.append([tex(display_name(r)), r['exp_id'], str(input_size(json.loads(r['config']))),
+                          'COCO' if r['pretrained'] == 'True' else 'no', str(r['actual_epochs'] or '--')]
+                         + [bold(r[col], col) for col, _ in METRICS] + [opt_num(r['time_train_s'], 0, 1 / 60)])
         table(os.path.join(out, 'tables', 'models.tex'),
               ['Modelo', 'EXP', 'Entrada', 'Preentr.', 'Épocas', 'mAP@50', 'mRecall', 'mPrecision', 'mAcc', 'min'],
               trows, 'llrlrrrrrr')
@@ -215,7 +229,7 @@ def main(delivery_dir):
         crows = []
         for k in keys:
             r = rows[models[k]]
-            crows.append([tex(MODEL_NAMES.get(r['model'], r['model']))] +
+            crows.append([tex(display_name(r))] +
                          [(r'\textbf{%s}' if float(r['AP_' + c]) == best_ap[c] else '%s') % num(r['AP_' + c], fmt['metric']) for c in CLASSES]
                          + [num(r['mAP50'], fmt['metric'])])
         table(os.path.join(out, 'tables', 'class_ap.tex'), ['Modelo'] + CLASSES + ['mAP@50'], crows, 'lrrrrr')

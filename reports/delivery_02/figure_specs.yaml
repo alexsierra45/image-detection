@@ -1,0 +1,84 @@
+# Curated figures of delivery 2, redrawn from experiments/ with plot_utils.py (same style as the notebook), English
+# labels, PNG: overleaf/delivery_02/figures/<id>.png. Captions (caption_es) are document text, in Spanish.
+# Selection: RetinaNet (one-stage reference, same recipe), the Faster R-CNN steps that were adopted, YOLO11s
+# (delivery-1 final) and the ensemble; validation split only. Final = EXP-010 + NMS 0,5 + TTA (DEC-009).
+
+- id: dataset
+  type: dataset
+  layout: full
+  caption_es: "Split de entrenamiento: cajas por clase (escala logarítmica) y tamaño de las cajas (raíz del área, en píxeles); la línea punteada marca 32 px, el límite de objeto pequeño de COCO."
+  caption_slides_es: "Cajas por clase (log) y tamaño de caja; punteado: 32 px."
+
+- id: metric_bars
+  type: metric_bars
+  select:
+    runs:
+      - {model: retinanet, label: "RetinaNet (1 stage)"}
+      - {model: frcnn, label: "Faster R-CNN"}
+      - {model: frcnn-anch16, label: "+ anchors 16"}
+      - {model: frcnn-nms05, label: "+ NMS 0.5"}
+      - {model: final, label: "+ TTA (final)"}
+      - {model: yolo-s, label: "YOLO11s (delivery 1)"}
+  layout: full
+  caption_es: "Las cuatro métricas del challenge en validación (conf 0,001, 1500 detecciones por imagen): RetinaNet y YOLO11s de la entrega 1 y los pasos adoptados de Faster R-CNN hasta el modelo final (seis modelos, un run cada uno)."
+  caption_slides_es: "Métricas del challenge en validación (conf 0,001)."
+
+- id: class_ap
+  type: class_ap
+  select:
+    runs:
+      - {model: retinanet, label: "RetinaNet (1 stage)"}
+      - {model: frcnn, label: "Faster R-CNN"}
+      - {model: frcnn-anch16, label: "+ anchors 16"}
+      - {model: frcnn-nms05, label: "+ NMS 0.5"}
+      - {model: final, label: "+ TTA (final)"}
+      - {model: yolo-s, label: "YOLO11s (delivery 1)"}
+  layout: full
+  caption_es: "AP@50 de validación por clase de los mismos seis modelos."
+  caption_slides_es: "AP@50 de validación por clase."
+
+- id: losses
+  type: losses
+  select:
+    runs:
+      - {model: retinanet, label: "RetinaNet (EXP-007)"}
+      - {model: frcnn, label: "Faster R-CNN (EXP-009)"}
+      - {model: frcnn-anch16, label: "anchors 16 (EXP-010, final weights)"}
+  layout: full
+  caption_es: "Pérdida total de entrenamiento (discontinua) y de validación (continua) por época. Faster R-CNN suma las pérdidas de la RPN y de la segunda etapa, y RetinaNet las de clasificación focal y regresión, así que las escalas no son comparables entre paneles. Los pesos del modelo final son los de EXP-010."
+  caption_slides_es: "Pérdida de train (discontinua) y validación (continua)."
+
+- id: map_curves
+  type: map_curves
+  select:
+    runs:
+      - {model: retinanet, label: "RetinaNet"}
+      - {model: frcnn, label: "Faster R-CNN"}
+      - {model: frcnn-anch16, label: "anchors 16-256"}
+      - {model: frcnn-1024, label: "input 1024"}
+      - {model: frcnn-mbv3, label: "MobileNetV3"}
+  layout: full
+  caption_es: "mAP@50 de validación por época con la métrica del challenge (cada 2 épocas, NMS 0,7) para RetinaNet y las cuatro variantes entrenadas de Faster R-CNN (EXP-009 a EXP-012)."
+  caption_slides_es: "mAP@50 de validación por época (NMS 0,7)."
+
+- id: conf_sweep
+  type: conf_sweep
+  select: {model: frcnn-nms05}
+  layout: full
+  caption_es: "Métricas del challenge en validación según el umbral de confianza de exportación de Faster R-CNN con anclas de 16 px y NMS 0,5, con un máximo de 1500 detecciones por imagen y sin reentrenar (EXP-013)."
+  caption_slides_es: "Métricas de validación según el umbral de exportación."
+
+- id: pr_curves
+  type: pr_curves
+  select: {model: final}
+  layout: half
+  caption_es: "Curvas precisión-recall de validación por clase del modelo final de dos etapas (EXP-010 + NMS 0,5 + TTA), con la métrica del challenge."
+  caption_slides_es: "Curvas PR de validación por clase (modelo final)."
+
+- id: confusion                    # SIEMPRE: diapositiva propia justo antes de las conclusiones (DEC-012)
+  type: confusion
+  select: {model: final}
+  options: {conf: 0.25}
+  layout: half
+  caption_es: "Matriz de confusión de detección del modelo final de dos etapas en validación (filas = anotación, normalizada por filas), con las detecciones de confianza de al menos 0,25. La fila BACKGROUND son los falsos positivos y la columna BACKGROUND, los objetos no detectados."
+  caption_slides_es: "Validación, normalizada por filas; conf de al menos 0,25."

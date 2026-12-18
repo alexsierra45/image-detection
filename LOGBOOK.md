@@ -18,13 +18,13 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 
 | | |
 |---|---|
-| Etapa del curso | **Entrega 1: detectores de una etapa** (cierra el 2026-11-29 a las 23:00, DEC-004) |
+| Etapa del curso | **Entrega 2: detectores de dos etapas** (cierra el 2026-12-20, DEC-007). Entrega 1 cerrada el 29/11 (EXP-001..008) |
 | Entorno | Magerit: `.venv` con Python 3.13.5, torch 2.6.0+cu124, Ultralytics 8.4.218 (CHG-001). GPU *pendiente de verificar* (`slurm/gpu_check.sbatch`) |
 | Datos | Split por escena fijo (DEC-002): train 6838 / val 768 tiles (55 escenas). Export a YOLO en `cache/yolo` (CHG-002): 481 105 cajas, 7 descartadas, 44 344 recortadas al borde |
 | Métrica | Port 1:1 de la del profesor (CHG-003), validado: GT → mAP 1; versión rápida == referencia |
-| Mejor experimento | EXP-002 (YOLO11s): mAP@50 49,52 % en val. +3,94 pp sobre EXP-001, IC 95 % [+2,69, +5,28] |
+| Mejor experimento | Mejor de una etapa: EXP-002 (YOLO11s), 49,52 %. Mejor de dos etapas: **EXP-010 + NMS 0,5 (EXP-013), 50,99 %**; con TTA, 53,91 (IC +2,26/+3,66). Mejor global: **ensemble YOLO11s + Faster R-CNN con TTA (IDEA-004/005), 56,11 %** (IC frente al ensemble sin TTA +0,67/+1,66); sin TTA, 54,96 (IC frente a FRCNN +3,19/+4,82) |
 | Referencia | Notebook del profesor (KerasCV YOLOv8-xs, 40 épocas, split aleatorio por tile): mAP 19,73 %, mRecall 21,07 %, mPrecision 37,37 %, mAccuracy 33,92 %. No comparable con nuestro split |
-| Próximo paso | Subir `submissions/EXP-002_c001/prediction.zip` (conf 0.01, DEC-006) a Codabench y anotar la nota como `cb-final` en `delivery.yaml` y en EXP-008; después, `make bundle D=01` sin errores y subir el zip a Overleaf |
+| Próximo paso | Entrega 2: envío DEC-009 hecho (Codabench mAP 48,36). Informe y slides redactados (CHG-017, bundle con 0 errores); notebook `xview_detection_d2.ipynb` ejecutado (trabajo 1428005, val 53,90 %). Entrega 3: IDEA-006 (mejorar las cuatro métricas, EXP-018). Cierre de la entrega 2: 20/12 |
 
 ## Índice de experimentos
 
@@ -39,9 +39,193 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 | EXP-007 | 2026-11-24 | P4 | RetinaNet-R50-FPN v2 COCO (torchvision), 18 ép. | — | 31,90 | 54,79 | 2,61 | 3,12 | `EXP-007_retinanet` | validado (1394536) |
 | EXP-008 | 2026-11-25 | P5 | Umbral de exportación 0.01 (DEC-006), sin reentrenar | EXP-002 | 49,30 | 60,13 | 13,73 | 15,60 | — | validado; 1.er envío (conf 0.001) Codabench 44,78 (2.º); envío final (conf 0.01) pendiente de subir |
 
+| EXP-009 | 2026-12-14 | P6 | Faster R-CNN R50-FPN v2 COCO, entrada 800, 18 ép. (dos etapas) | EXP-007 | 44,17 | 68,62 | 4,14 | 5,96 | `EXP-009_frcnn` | validado (1421503); IC [+9,40, +14,25] frente a EXP-007 |
+| EXP-010 | 2026-12-14 | P7 | Anclas RPN 16–256 | EXP-009 | 49,05 | 73,72 | 2,81 | 4,63 | `EXP-010_frcnn_anch16` | validado (1421504); IC [+3,50, +5,96] frente a EXP-009; frente a YOLO11s, [−1,10, +1,96], no concluyente |
+| EXP-011 | 2026-12-14 | P7 | Entrada 1024 | EXP-009 | 46,11 | 71,15 | 4,09 | 5,90 | `EXP-011_frcnn_1024` | validado (1421505); IC [+0,88, +3,00] |
+| EXP-012 | 2026-12-14 | P7 | Backbone MobileNetV3-Large-FPN (con su FPN y anclas) | EXP-009 | 18,57 | 48,90 | 1,66 | 3,09 | `EXP-012_frcnn_mbv3` | validado (1421506); IC [−27,69, −23,44] |
+| EXP-013 | 2026-12-14 | P8 | Inferencia: NMS 0,5 en vez de 0,7 (y barrido de umbral) | EXP-010 | 50,99 | 72,99 | 4,88 | 8,11 | `EXP-010_frcnn_anch16` + `nms05` | validado; IC frente a NMS 0,7 [+1,60, +2,03]; frente a YOLO11s [−0,23, +2,89], no concluyente |
+| EXP-014 | 2026-12-14 | P8 | Umbral de exportación por clase (rejilla 17⁴, CV por escenas) | EXP-002, EXP-010 | ver entrada | | | | — | validado (1422158): gana al global en CV |
+| EXP-018 | 2026-12-18 | P9 | Post-proceso: diagnóstico de FP y supresión entre clases | EXP-010 + NMS 0,5 + TTA | | | | | — | código escrito; aplazado a la entrega 3 |
+| EXP-015 | 2026-12-17 | P9 | Muestreo por imagen: RPN 256→512 anclas, cabeza 512→2048 RoIs | EXP-010 + NMS 0,5 | | | | | `EXP-015_frcnn_samp` | validado (1425855): 51,47 (+0,48), no concluyente |
+| EXP-016 | 2026-12-17 | P9 | Entrada 1024 | EXP-010 + NMS 0,5 | | | | | `EXP-016_frcnn_anch16_1024` | validado (1425856): 50,57 (−0,42) |
+| EXP-017 | 2026-12-17 | P9 | Giros aleatorios de 90° | EXP-010 + NMS 0,5 | | | | | `EXP-017_frcnn_rot90` | validado (1425857): 51,51 (+0,52), no concluyente |
 ---
 
 ## Experimentos
+
+### EXP-018: post-proceso para exportar menos detecciones y ordenar mejor (sobre `EXP-010_frcnn_anch16_nms05_tta`)
+- **Fecha:** 2026-12-18 · **Fase:** P9 · **Base:** EXP-010 + NMS 0,5 + TTA (envío de DEC-009) · **Estado:** código escrito (`tools/postproc.py`), comprobado en 8 imágenes de val en el nodo de acceso (los TP del diagnóstico coinciden con `det_metrics.match`: 110 de 4408). Ejecución completa *pendiente de autorización*
+- **Motivación (usuario):** reducir el número de detecciones exportadas y puntuar mejor las correctas.
+- **Hipótesis:** parte de los FP son la misma caja con otra clase (coche también como Truck). Una supresión entre clases (NMS agnóstica a la clase) los elimina, o los baja en el orden, sin perder TP.
+- **Cambio:** (1) diagnóstico de los FP (duplicado, localización, otra clase, fondo); (2) supresión entre clases, dura (IoU 0,6/0,7/0,8) o suave (score × 0,1/0,3); (3) cada variante cruzada con conf 0.001–0.05.
+- **Fundamento:** Faster R-CNN aplica NMS por clase de forma independiente [R9, §3.3], así que una misma región puede salir con varias clases. La NMS agnóstica y la supresión suave son heurísticas empíricas; la versión suave sigue la idea de Soft-NMS (bajar la confianza en lugar de eliminar), sin cita verificada aquí.
+- **Indicio** (8 imágenes, no concluyente): la mayoría de los FP son fondo; los de otra clase son pocos y la supresión baja algo el mAP.
+- **Resultados:** *pendiente*. **Aplazado a la entrega 3** (decisión del usuario, 2026-12-18): hacer el análisis completo para intentar mejorar las cuatro métricas a la vez; la entrega 2 se cierra con DEC-009.
+
+### EXP-015: muestreo de la RPN y de la cabeza por imagen (sobre EXP-010 + NMS 0,5)
+- **Fecha:** 2026-12-17 · **Fase:** P9 · **Base:** EXP-010 evaluado con NMS 0,5 (`EXP-010_frcnn_anch16_nms05`, 50,99) · **Estado:** ejecutado y validado (1425855, L40S r2n10, 1 h 37 min, COMPLETED, exit 0, sin errores; smoke 1425854 OK). IC no calculado
+- **Hipótesis:** con más positivos muestreados por imagen, la segunda etapa aprende de todos los objetos de las escenas densas y ordena mejor (menos FP con confianza alta).
+- **Cambio (un factor):** `rpn_batch_size_per_image` 256 → 512 y `box_batch_size_per_image` 512 → 2048 (fracción de positivos sin cambiar: 0,5 y 0,25). Pasa de 128 a 256 anclas positivas y de 128 a 512 RoIs positivas por imagen.
+- **Fundamento:** los valores por defecto vienen de los artículos originales: 256 anclas por imagen en la RPN [R9, §3.1.3] y 128 RoIs por cada 2 imágenes con un 25 % de positivas [R13, §2.3], pensados para VOC/COCO, con pocos objetos por imagen. Diagnóstico (2026-12-16) de EXP-010: a conf 0.001 el recall es de 0,88–0,94 por clase, pero hay 898 k FP (Building 533 k, Small car 230 k, Truck 102 k). El AP lo limita la ordenación (FP con confianza alta), no la cobertura. En train, el 15 % de los tiles tiene > 128 objetos y concentra el 48 % de los objetos; el 18 % de los objetos queda fuera del cupo de 128 RoIs positivas por imagen. Que subir el cupo mejore el AP es una hipótesis empírica.
+- **Éxito:** IC 95 % de Δ mAP@50 frente a la base que excluya 0.
+- **Resultados** (run `EXP-015_frcnn_samp`, NMS 0,5, conf 0.001):
+  - mAP@50 **51,47 %** (+0,48 pp sobre 50,99) · mRecall 72,63 · mPrecision 5,15 · mAcc 7,83. 536 928 detecciones.
+  - AP: Small car 78,03 (+1,00) · Bus 50,84 (+2,60) · Truck 15,76 (−0,56) · Building 61,27 (−1,10).
+  - 18/18 épocas, mejor época 10, 321 s/época (+55 % frente a EXP-010, por las 2048 RoIs por imagen). El mAP se estanca desde la época 10 (51,4); la val loss no es comparable con la de EXP-010 (cambia el muestreo).
+- **Conclusión:** mejora pequeña (+0,48 pp), por debajo de ~1 pp: **no concluyente** con una semilla, y sin IC calculado. Sube Small car y Bus (clases densas o grandes) y baja Building. No se adopta, por un 55 % más de coste sin evidencia.
+
+### EXP-016: anclas 16–256 + entrada 1024 (sobre EXP-010 + NMS 0,5)
+- **Fecha:** 2026-12-17 · **Fase:** P9 · **Base:** EXP-010 + NMS 0,5 · **Estado:** ejecutado y validado (1425856, L40S r2n9, 1 h 25 min, COMPLETED, exit 0). IC no calculado
+- **Hipótesis:** la mejora de la entrada 1024 (EXP-011: +1,93, IC [+0,88, +3,00] sobre EXP-009) se suma a la de las anclas pequeñas.
+- **Cambio (un factor):** `min_size` 1024 en vez de 800.
+- **Fundamento:** escala del objeto frente al stride y al ancla [R7, §4.1]. A 1024, un coche de 15 px pasa a unos 24 px y queda cubierto por las anclas de 16 y de 32. Que los dos efectos se sumen es empírico: puede haber solapamiento (ambos atacan lo mismo).
+- **Resultados** (run `EXP-016_frcnn_anch16_1024`):
+  - mAP@50 **50,57 %** (−0,42 pp) · mRecall 73,42 · mPrecision 5,44 · mAcc 8,63. 493 687 detecciones.
+  - AP: Small car 77,14 (+0,11) · Bus 45,01 (−3,23) · Truck 17,00 (+0,68) · Building 63,11 (+0,74).
+  - 18/18 épocas, mejor época 12, 281 s/época.
+- **Conclusión:** **no suma**. Con anclas de 16 px, subir a 1024 no aporta: los dos cambios atacan lo mismo (el desajuste entre objeto y ancla), y una vez resuelto con las anclas, más resolución no ayuda. Baja Bus (−3,2); a 1024, los buses grandes quedan peor cubiertos por la talla máxima de ancla (256). Hipótesis no confirmada; se descarta.
+
+### EXP-017: aumento con giros aleatorios de 90° (sobre EXP-010 + NMS 0,5)
+- **Fecha:** 2026-12-17 · **Fase:** P9 · **Base:** EXP-010 + NMS 0,5 · **Estado:** ejecutado y validado (1425857, L40S r2n10, 1 h 01 min, COMPLETED, exit 0). IC no calculado
+- **Hipótesis:** las imágenes cenitales no tienen orientación canónica. Con giros de k·90° (k aleatorio entre 0 y 3) además de los volteos, el entrenamiento ve las 8 orientaciones del grupo diédrico y la clasificación generaliza mejor.
+- **Cambio (un factor):** `tv_args.rot90 = True` en el dataset de entrenamiento.
+- **Fundamento:** heurística empírica de aumento de datos para imágenes aéreas; no tengo una cita verificada que cuantifique su efecto. La transformación se comprobó en datos sintéticos: las cajas siguen el contenido en los 4 giros y vuelven al origen.
+- **Resultados** (run `EXP-017_frcnn_rot90`):
+  - mAP@50 **51,51 %** (+0,52 pp) · mRecall 73,14 · mPrecision 4,53 · mAcc 7,65. 556 227 detecciones.
+  - AP: Small car 76,16 (−0,87) · Bus 50,03 (+1,79) · Truck 16,23 (−0,09) · Building 63,64 (+1,27).
+  - 18/18 épocas, **mejor época 18**, 203 s/época (sin coste extra).
+  - **Curvas:** el mAP sigue subiendo al final (50,2 en la ép. 12 → 51,1 en la 14 → 51,5 en la 18) y la val loss baja hasta 0,915 (EXP-010: 0,93). Más aumento de datos regulariza y podría necesitar más épocas.
+- **Conclusión:** mejora pequeña (+0,52 pp), **no concluyente** sin IC. Sin coste extra y con curva aún creciente: candidato si hubiera tiempo para entrenar más épocas, pero no cabe en el calendario (cierre el 20/12). Tampoco se adopta.
+
+### EXP-013: inferencia del mejor de dos etapas (umbral de exportación y NMS 0,5), sobre EXP-010
+- **Fecha:** 2026-12-14 · **Fase:** P8 · **Base:** EXP-010 · **Estado:** ejecutado y validado: barrido de umbral 1422156 (`debug`, r3n22, 1 min 54 s) y NMS 0,5 en val 1422157 (`debug-gpu`, A100 r2n4, 38 s). Ambos COMPLETED, exit 0. IC de NMS 0,5 pendiente
+- **Hipótesis:**
+  - (a) Como en EXP-008, subir el umbral de exportación mejora mAcc y mPrecision con poca pérdida de mAP. EXP-010 genera muchas más detecciones que YOLO11s (943 k frente a 499 k a conf 0.001).
+  - (b) El NMS de la segunda etapa a 0,5 (valor por defecto de torchvision) en vez de 0,7 elimina duplicados y sube la precisión, pero puede suprimir coches adyacentes en aparcamientos densos.
+- **Cambio:** (a) solo el umbral de exportación, sin reentrenar (`tools/infer_sweep.py`); (b) solo `box_nms_thresh` = 0,5 en inferencia (`predict.py --split val --iou 0.5 --tag nms05`).
+- **Fundamento:** el mAP solo depende del orden por confianza, mientras que mAcc, mPrecision y mRecall cuentan todas las detecciones exportadas (EXP-008, `det_metrics.py`). La NMS voraz suprime toda caja con IoU > umbral respecto a otra de más confianza [R9, §3.3]; en escenas densas, la elección del umbral es empírica.
+- **Resultados:**
+  - **(a) Umbral global** (`experiments/infer/EXP-010_frcnn_anch16_sweep.csv`, max_det 1500):
+
+    | conf | mAP@50 | mAcc | mPrec | mRec |
+    |---|---|---|---|---|
+    | 0,001 | 49,05 | 4,64 | 2,81 | 73,72 |
+    | 0,01 | 48,90 | 9,13 | 6,17 | 69,73 |
+    | 0,05 | 48,33 | 16,71 | 12,46 | 64,43 |
+    | 0,25 | 44,89 | 37,27 | 28,92 | 52,05 |
+    | 0,5 | 39,41 | 47,16 | 41,62 | 41,44 |
+
+    - Mismo compromiso que EXP-008, pero a cualquier umbral EXP-010 tiene menos mPrecision que YOLO11s (a conf 0,25: 28,9 frente a 41,2): sus confianzas son más bajas y menos selectivas.
+  - **(b) NMS 0,5** (`experiments/infer/EXP-010_frcnn_anch16_nms05_val.json`, conf 0.001):
+    - mAP@50 **50,99 %** (+1,94 pp sobre NMS 0,7) · mRecall 72,99 · mPrecision 4,88 · mAcc 8,11. 522 438 detecciones (−45 %).
+    - AP: Small car 77,03 (+2,45) · Bus 48,24 (+1,45) · Truck 16,32 (+1,52) · Building 62,37 (+2,33).
+- **Conclusión:**
+  - (b) **refuta** la hipótesis de que NMS 0,5 suprimiría coches adyacentes. Sube el AP de todas las clases, incluida Small car, y elimina casi la mitad de las detecciones: con 0,7 quedaban muchos duplicados de la segunda etapa (FP que penalizan la curva PR).
+  - Supera en estimación puntual a YOLO11s (49,52). Hacen falta los IC frente a EXP-010 y frente a EXP-002 antes de adoptarlo.
+  - Nota: el protocolo común de la entrega 1 usaba NMS 0,7 en todos los modelos. En YOLO no se ha probado 0,5.
+- **Seguimiento (2026-12-15, enviado con autorización; los 7 trabajos COMPLETED, exit 0):**
+  - **IC de NMS 0,5 frente a 0,7** (CMP 1423096, conf 0.01): Δ mAP@50 **+1,83 pp, IC 95 % [+1,60, +2,03]**, P(Δ ≤ 0) = 0,000: **mejora**. Además mAcc +7,51 y mPrec +4,65; mRec −1,38.
+  - **Barrido del NMS de la segunda etapa en EXP-010** (val, conf 0.001): 0,4 → 50,81 (409 k det.) · **0,5 → 50,99** (522 k) · 0,6 → 50,57 (696 k) · 0,7 → 49,05 (943 k). Óptimo en 0,5, con una meseta entre 0,4 y 0,6 (±0,4 pp).
+  - **YOLO11s con NMS 0,5** (1423102): mAP@50 49,91 (+0,39 sobre su 0,7) · mAcc 12,40 · mPrec 10,40 · mRec 60,92; 333 k detecciones. A YOLO le afecta poco: su NMS ya es por clase y sus duplicados son menos (499 k frente a 943 k detecciones a 0,7).
+  - **EXP-010 con NMS 0,5 frente a YOLO11s** (CMP 1423097, YOLO con su NMS 0,7, conf 0.01): Δ +1,43 pp, IC 95 % [−0,23, +2,89], P(Δ ≤ 0) = 0,048: **no concluyente** (el IC roza 0). Frente a YOLO con NMS 0,5 la diferencia puntual es menor (+1,08 pp), así que tampoco sería concluyente.
+  - **Umbral global sobre NMS 0,5** (1423098, `EXP-010_frcnn_anch16_nms05_sweep.csv`), en mAP / mAcc / mPrec / mRec:
+    - conf 0,001: 50,99 / 8,11 / 4,88 / 72,99;
+    - conf 0,01: 50,73 / 16,64 / 10,82 / 68,35;
+    - conf 0,05: 49,89 / 28,03 / 19,43 / 63,01;
+    - conf 0,25: 45,84 / 45,90 / 34,52 / 51,31;
+    - conf 0,4: 42,73 / 49,72 / 41,09 / 45,41.
+- **Conclusión de EXP-013:** NMS 0,5 se adopta para el modelo final de dos etapas: **EXP-010 + NMS 0,5**, mAP@50 50,99 en val. Es el mejor mAP@50 de val del proyecto, pero su ventaja sobre YOLO11s no es concluyente con una semilla.
+
+### EXP-014: umbral de exportación por clase (sobre EXP-002 y EXP-010)
+- **Fecha:** 2026-12-14 · **Fase:** P8 · **Base:** EXP-002 (YOLO11s) y EXP-010 (mejor de dos etapas), con umbral global · **Estado:** ejecutado y validado (1422158, `debug`, r3n22, 2 min 36 s, exit 0; la forma cerrada coincide con `det_metrics.metrics` en los umbrales elegidos, por el `assert` del script)
+- **Motivación:** en el leaderboard, otro equipo tiene mAP@50 45,48, mAcc 51,08, mPrecision 41,03 y mRecall 48,55. Según el barrido de EXP-008 es compatible con un umbral de exportación alto (unos 0,25–0,3) y un modelo algo mejor en ese punto. No usamos su nota para decidir: solo motiva la pregunta. Se decide en val.
+- **Hipótesis:** un umbral por clase domina al umbral global. Truck (AP ≈ 0,14) aporta casi solo FP y tolera un umbral más alto que Small car, y la mPrecision y la mRecall son medias macro por clase.
+- **Cambio (un factor):** cuatro umbrales, uno por clase, en vez de uno global; mismas detecciones de val guardadas, sin reentrenar.
+- **Fundamento:**
+  - El umbral óptimo para una métrica que depende de los conteos (F1 y similares) depende de la clase y de su tasa base; con medias macro, conviene optimizarlo por clase [R11].
+  - Particularidades de la métrica (leídas en `det_metrics.reference_evaluate`):
+    - mAcc es la accuracy global, TP / (TP + FP + FN);
+    - mPrecision y mRecall son medias macro sobre las 4 clases más BACKGROUND, y BACKGROUND aporta 0 siempre que haya FN o FP, así que su máximo práctico es 0,8.
+- **Método:**
+  - Rejilla de 17 umbrales por clase (0,001 a 0,7, más "descartar la clase"), es decir 17⁴ combinaciones, evaluadas en forma cerrada desde conteos por clase y AP truncado. Comprobado igual a `det_metrics.metrics` en datos sintéticos (5 combinaciones, incluida descartar todas) y, en el run real, sobre los umbrales elegidos.
+  - Dos objetivos, porque no sabemos con certeza cómo ordena el leaderboard:
+    - `mean4`, la media de las 4 métricas;
+    - `map_guard`, la media de mAcc, mPrecision y mRecall con mAP ≥ mAP(conf 0.001) − 1 pp.
+  - Estimación honesta con validación cruzada de 2 particiones por escena (se ajusta en una mitad y se evalúa en la otra), frente al mejor umbral global con el mismo procedimiento.
+- **Criterio:** se adopta para el envío si, en la validación cruzada, el umbral por clase supera al global en el objetivo elegido.
+- **Resultados** (`experiments/infer/<run>_classthr.json`; mAP / mAcc / mPrec / mRec; "CV" = media de las 2 particiones por escena, umbrales ajustados en la otra mitad):
+
+  | Run | Objetivo | Umbrales (Small car / Bus / Truck / Building) | Val completo | CV por clase | CV global |
+  |---|---|---|---|---|---|
+  | EXP-002 | `mean4` | 0,25 / 0,25 / 0,7 / 0,35 | 40,29 / 48,89 / 56,95 / 38,99 | 40,19 / 48,63 / 56,83 / 38,58 (media 46,06) | 43,00 / 46,67 / 41,35 / 43,55 (media 43,64) |
+  | EXP-002 | `map_guard` | 0,05 / 0,05 / 0,005 / 0,1 | 48,53 / 30,11 / 22,20 / 58,10 | 48,85 / 31,07 / 21,54 / 58,12 (Acc/Prec/Rec 36,91) | 49,51 / 19,08 / 16,80 / 59,43 (31,77) |
+  | EXP-010 | `mean4` | 0,45 / 0,15 / descartar / 0,5 | 40,30 / 46,92 / 50,66 / 42,23 | 40,27 / 46,71 / 50,66 / 42,21 (media 44,96) | 42,30 / 44,67 / 37,38 / 46,48 (media 42,71) |
+  | EXP-010 | `map_guard` | 0,15 / 0,01 / 0,01 / 0,15 | 48,10 / 23,55 / 15,55 / 66,74 | 48,47 / 23,39 / 15,27 / 67,41 (35,36) | 48,78 / 16,60 / 12,40 / 65,45 (31,48) |
+
+  - **El umbral por clase gana en la validación cruzada en los dos objetivos y los dos modelos:** +2,4 / +2,3 pp en `mean4` y +5,1 / +3,9 pp en la media de Acc, Prec y Rec con `map_guard`. Las cifras de CV coinciden con las de val completo (diferencia ≤ 1 pp), así que el ajuste de 4 umbrales apenas sobreajusta.
+  - **Qué hace:** sube mucho el umbral de Truck (0,7, o descartar la clase en EXP-010). Pierde su AP (≈ 3,5 pp de mAP) pero gana precisión de Truck: con 0 detecciones, `zero_division=1` cuenta la precisión de Truck como 1. Es una particularidad de la métrica del profesor, no una mejora de la detección.
+  - Con `map_guard` (−1 pp de mAP como máximo), YOLO11s pasa de mAcc 19,1 a 31,1 y de mPrec 16,8 a 21,5 (CV).
+- **Conclusión:** hipótesis confirmada en val. Qué objetivo usar depende de cómo ordene el leaderboard (pregunta abierta al usuario). Si decide el mAP@50, el envío debe ir con conf baja y global. Repetido sobre EXP-010 con NMS 0,5 (1423099, COMPLETED):
+  - `mean4`: umbrales 0,35 / 0,15 / descartar / 0,45 → val 42,01 / 50,04 / 52,34 / 43,07.
+    - CV por clase 42,30 / 49,57 / 51,90 / 43,44 (media **46,80**), frente al global (0,4) 43,06 / 49,53 / 41,31 / 46,01 (media 44,98).
+  - `map_guard`: umbrales 0,1 / 0,005 / 0,01 / 0,1 → val 49,99 / 29,64 / 19,38 / 66,85.
+    - CV por clase 50,42 / 30,44 / 19,37 / 66,33 (Acc/Prec/Rec **38,71**), frente al global (0,02) 51,02 / 20,68 / 13,83 / 67,38 (33,96).
+  - Con los dos objetivos, EXP-010 + NMS 0,5 con umbral por clase es lo mejor que tenemos en CV: `mean4` 46,80 frente a 46,06 de YOLO11s; `map_guard` 38,71 frente a 36,91, y con más mAP (50,42 frente a 48,85).
+
+### EXP-009: Faster R-CNN R50-FPN v2 (torchvision, COCO), dos etapas
+- **Fecha:** 2026-12-14 · **Fase:** P6 · **Base:** EXP-007 (RetinaNet R50-FPN v2) · **Estado:** ejecutado y validado (trabajo 1421503, L40S r2n8, standard-gpu, 1 h 02 min; COMPLETED, exit 0, sin errores en el log). IC validado (CMP 1422026)
+- **Hipótesis:** con el mismo backbone, FPN, entrada, calendario e inferencia, pasar de una a dos etapas mejora la detección. La RPN filtra el fondo y la segunda etapa reclasifica y refina cada propuesta con RoIAlign.
+- **Cambio (un factor):** el paradigma, de una a dos etapas: `fasterrcnn_resnet50_fpn_v2` en vez de `retinanet_resnet50_fpn_v2`. Mismos 800 px, 18 épocas, batch 8, SGD 0,01 y conf 0.001 / 1500 det. Proposals 2000/3000 y NMS 0,7 (CHG-013).
+- **Fundamento:** Faster R-CNN [R9, §3]: RPN con anclas más cabeza Fast R-CNN sobre las propuestas, con muestreo equilibrado de positivos y negativos en la segunda etapa. La receta v2 (BN y cabezas convolucionales) es la de [R10]. RetinaNet resuelve el desbalance con la focal loss [R3, §3–4]. Que dos etapas gane en objetos diminutos y densos es empírico.
+- **Resultados** (run `EXP-009_frcnn`, val de 768 tiles, conf 0.001, max_det 1500):
+  - mAP@50 **44,17 %** · mRecall 68,62 % · mPrecision 4,14 % · mAcc 5,96 %.
+  - AP: Small car 63,81 · Bus 41,39 · Truck 13,45 · Building 58,04. 680 480 detecciones.
+  - 18/18 épocas (`max_hours` no actuó), mejor época 16, 204 s/época con la evaluación.
+  - **Curvas:** el mAP sube de 35,2 (ép. 2) a 42,7 (ép. 8) y a 44,2 (ép. 16). La val loss toca mínimo hacia la ép. 7–13 (0,944) y sube un poco al final (0,969), mientras la de train sigue bajando: un sobreajuste leve en la pérdida que no se ve en el mAP.
+  - La mejor época se elige con val, igual que en EXP-007 (protocolo común; ligero sesgo optimista para todos).
+- **Conclusión:** frente a EXP-007, **+12,27 pp** de mAP@50. IC 95 % **[+9,40, +14,25] pp** (Δ +12,11 (bootstrap pareado por imagen, 500 réplicas, `--conf 0.01`, ISS-007; a ese umbral el mAP de cada run baja ≤ 0,2 pp)), P(Δ ≤ 0) = 0,000: **mejora**. La mejora más grande está en Small car (40,0 → 63,8) y en Bus (25,4 → 41,4). Queda 5,35 pp por debajo de YOLO11s (EXP-002). **Hipótesis confirmada.**
+
+### EXP-010: anclas de la RPN 16–256 (sobre EXP-009)
+- **Fecha:** 2026-12-14 · **Fase:** P7 · **Base:** EXP-009 · **Estado:** ejecutado y validado (1421504, L40S r2n11, 1 h 03 min, exit 0). IC validado (CMP 1422027; frente a YOLO11s, 1422030)
+- **Hipótesis:** anclas a la mitad de tamaño dan más positivos de RPN para coches de 15–20 px y suben el AP de Small car.
+- **Cambio (un factor):** `anchor_sizes` [16, 32, 64, 128, 256] en vez de [32, …, 512]. Misma razón de aspecto y mismo número de anclas por posición, así que la cabeza RPN COCO sigue encajando.
+- **Fundamento:** umbral de positivo IoU ≥ 0,7 de la RPN [R9, §3.1.2]. Para un coche de 15 px, el IoU con un ancla de 32 es ≈ 0,22 y con una de 16, ≈ 0,88 (DEC-007). P2 (stride 4) admite anclas de 16 px [R7, §4.1].
+- **Resultados** (run `EXP-010_frcnn_anch16`):
+  - mAP@50 **49,05 %** · mRecall 73,72 % · mPrecision 2,81 % · mAcc 4,63 %.
+  - AP: Small car **74,58** · Bus 46,79 · Truck 14,80 · Building 60,04. 943 402 detecciones.
+  - 18/18 épocas, mejor época 14, 208 s/época.
+  - **Curvas:** arranca mucho más alto (42,5 en la ép. 2, frente a 35,2 en EXP-009) y se aplana desde la ép. 10–14 (48,6–49,1). La val loss queda en 0,92–0,93, por debajo de EXP-009.
+- **Conclusión:** **+4,88 pp** sobre EXP-009. IC 95 % **[+3,50, +5,96] pp** (Δ +4,89 (bootstrap pareado por imagen, 500 réplicas, `--conf 0.01`, ISS-007; a ese umbral el mAP de cada run baja ≤ 0,2 pp)): **mejora**. Casi todo viene de Small car (+10,8 pp); las demás clases suben entre 1,4 y 5,4 pp. La hipótesis se confirma en el AP.
+  - El recall sube, pero la mPrecision y la mAcc bajan: hay más detecciones (943 k frente a 680 k) con conf 0.001, así que importará el umbral de exportación (EXP-013).
+  - **Frente a YOLO11s** (EXP-002, CMP 1422030, conf 0.01): Δ (YOLO − EXP-010) +0,40 pp, IC 95 % **[−1,10, +1,96]**, P(Δ ≤ 0) = 0,318: **no concluyente, empate estadístico** en mAP@50. A conf 0.01, YOLO11s tiene más mPrecision (13,73 frente a 6,17) y mAcc (15,60 frente a 9,13), y EXP-010 más mRecall (69,73 frente a 60,13).
+  - Es el **mejor de dos etapas** y la base de EXP-013.
+
+### EXP-011: entrada 1024 (sobre EXP-009)
+- **Fecha:** 2026-12-14 · **Fase:** P7 · **Base:** EXP-009 · **Estado:** ejecutado y validado (1421505, L40S r2n11, 1 h 27 min, exit 0). IC validado (CMP 1422028)
+- **Hipótesis:** al reescalar más (×1,6 en vez de ×1,25), los objetos pequeños ocupan más píxeles en P2 y P3 y casan mejor con las anclas de 32 px.
+- **Cambio (un factor):** `min_size` 1024 en vez de 800.
+- **Fundamento:** la escala del objeto respecto al stride y al ancla determina qué nivel de la FPN lo detecta [R7, §4.1]. Ampliar la entrada es la alternativa a reducir las anclas: a 1024, un coche de 15 px pasa a unos 24 px, con IoU ≈ 0,56 frente a un ancla de 32. La magnitud de la mejora es empírica.
+- **Resultados** (run `EXP-011_frcnn_1024`):
+  - mAP@50 **46,11 %** · mRecall 71,15 % · mPrecision 4,09 % · mAcc 5,90 %.
+  - AP: Small car 66,38 · Bus 44,13 · Truck 14,25 · Building 59,67.
+  - 18/18 épocas (el tope de 1,9 h no actuó; el riesgo de CHG-013 no se materializó), mejor época 18, 287 s/época (+41 % frente a EXP-009).
+  - **Curvas:** el mAP sigue subiendo en la última época (45,3 → 46,1) y la val loss sube un poco desde la ép. 11 (0,912 → 0,946).
+- **Conclusión:** **+1,94 pp** sobre EXP-009. IC 95 % **[+0,88, +3,00] pp** (Δ +1,93 (bootstrap pareado por imagen, 500 réplicas, `--conf 0.01`, ISS-007; a ese umbral el mAP de cada run baja ≤ 0,2 pp)): **mejora**, con un 41 % más de coste. Aprovecha menos que reducir las anclas (+4,88 pp). Coherente con el argumento de IoU: a 1024 el coche típico sigue lejos del ancla de 32. No se combina con EXP-010 en esta entrega por presupuesto (IDEA si sobra tiempo).
+
+### EXP-012: backbone MobileNetV3-Large-FPN (sobre EXP-009)
+- **Fecha:** 2026-12-14 · **Fase:** P7 · **Base:** EXP-009 · **Estado:** ejecutado y validado (1421506, L40S r2n8, 24 min, exit 0). IC validado (CMP 1422029)
+- **Hipótesis:** un backbone ligero reduce mucho el coste a cambio de algo de precisión (compromiso velocidad/precisión).
+- **Cambio:** `fasterrcnn_mobilenet_v3_large_fpn` COCO en vez de R50-FPN v2.
+  - **No es un único factor:** el builder de torchvision fija también su FPN y sus anclas. Su FPN solo devuelve las **dos últimas etapas** de MobileNetV3 (stride 16 y 32) más un nivel de pooling, según `torchvision/models/detection/backbone_utils.py::_mobilenet_extractor`, `returned_layers = [num_stages-2, num_stages-1]`. Usa 5 tamaños de 32–512 en cada nivel.
+  - Todo va ligado a la elección del backbone en la API de torchvision.
+- **Fundamento:** la FPN con P2 de stride 4 es la que da resolución a los objetos pequeños [R7, §4.1]. Sin P2 ni P3, un coche de unos 19 px (tras el ×1,25) ocupa algo más de 1 celda de stride 16. La hipótesis del compromiso velocidad/precisión es empírica.
+- **Resultados** (run `EXP-012_frcnn_mbv3`):
+  - mAP@50 **18,57 %** · mRecall 48,90 % · mPrecision 1,66 % · mAcc 3,09 %.
+  - AP: Small car **9,71** · Bus 15,84 · Truck 2,31 · Building 46,40.
+  - 18/18 épocas, mejor época 18, 80 s/época (2,6 veces más rápido que EXP-009).
+  - **Curvas:** el mAP sigue subiendo lento al final (17,4 → 18,6) y la val loss baja hasta 1,01. Es underfitting y falta de resolución, no sobreajuste.
+- **Conclusión:** **−25,61 pp** frente a EXP-009. IC 95 % **[−27,69, −23,44] pp** (Δ −25,48 (bootstrap pareado por imagen, 500 réplicas, `--conf 0.01`, ISS-007; a ese umbral el mAP de cada run baja ≤ 0,2 pp)): **empeora**. El hundimiento es casi todo en las clases pequeñas: Small car pierde 54 pp, mientras que Building (cajas grandes) solo pierde 11,6. Es lo esperado sin niveles finos en la FPN.
+  - Se descarta: la ganancia de velocidad no compensa. Un MobileNet con un nivel de stride 8 exigiría construir la FPN a mano, fuera del alcance de DEC-007.
 
 ### EXP-002: YOLO11s (talla s)
 - **Fecha:** 2026-11-24 · **Fase:** P1 · **Base:** EXP-001 · **Estado:** ejecutado y validado (trabajo 1394534, L40S r2n7, standard-gpu-centos, 1 h 23 min)
@@ -325,6 +509,65 @@ Por ISS-004 y con autorización del usuario, se bajó con `scontrol update` el `
   - informe de unas 6,7 páginas, sobre el rango de 4–6;
   - 11 diapositivas de contenido, sobre las 8–10 esperadas.
 
+### CHG-013: Faster R-CNN (dos etapas) en `tv_detectors.py` y experimentos de la entrega 2 (2026-12-14)
+- **`tv_detectors.build`:** nuevas ramas `fasterrcnn_r50_fpn_v2` y `fasterrcnn_mbv3_fpn` (pesos COCO de torchvision; `FastRCNNPredictor` para 4+1 clases). `train`, `_val_loss` y `predict` no cambian: ya sumaban el dict de pérdidas (RPN: objectness + box; cabeza: clasificador + box).
+  - **Proposals:** 2000 en train y 3000 en test (por defecto, 2000 y 1000). Un tile llega a 1029 objetos y exportamos hasta 1500 detecciones; con 1000 proposals, los tiles más densos no podrían alcanzar el recall completo.
+  - **Inferencia común:** `box_score_thresh` 0.001, `box_nms_thresh` 0,7 y `box_detections_per_img` 1500, igual que en la entrega 1. `rpn_score_thresh` 0,0 en las dos variantes (el builder de MobileNet trae 0,05 por defecto).
+  - **`tv_args.anchor_sizes`:** sustituye el `AnchorGenerator` de la RPN después de construir el modelo (el builder v2 ya fija el suyo). Mantiene una talla por nivel FPN y las mismas 3 relaciones de aspecto, así que la cabeza RPN preentrenada sigue encajando.
+  - **Comprobado en el nodo de acceso** (solo construcción, sin forward): anclas, proposals, detecciones, NMS, `min_size` y 5 salidas de clase, como se esperaba en las 4 variantes. MobileNet usa su propio esquema de anclas (5 tallas en cada uno de 3 niveles); va ligado al backbone.
+- **`predict.py --split val --tag`:** variante de inferencia sobre val sin reentrenar (EXP-013). Escribe `preds/<run>_<tag>_val.npz` y `experiments/infer/<run>_<tag>_val.json`.
+- **Otros:** `plot_utils.input_size` (800 para las dos variantes), `build_results.MODEL_NAMES` y `tools/fetch_weights.py`, que ha descargado en `cache/torch` los dos pesos nuevos (175 MB y 78 MB).
+- **`sweep.py`:** base `FRCNN` = calendario de EXP-007 (18 épocas, batch 8, SGD 0,01, `max_hours` 1,9). Runs: `smoke_frcnn`, `smoke_frcnn1024` (memoria a 1024), `exp009`–`exp012`.
+- **Enviados con autorización (14/12, 00:20):** smoke 1421502 (`debug-gpu`, 6 CPU × 6 GB, 15 min, `smoke_frcnn smoke_frcnn1024`); EXP-009/010/011/012 = 1421503/4/5/6 (`standard-gpu`, 1 GPU, 12 CPU, 48 GB, 2:15).
+- **Smoke validado** (1421502, COMPLETED en 2 min 22 s, `debug-gpu`, r2n6): 5 % de train, 1 época, sin errores ni OOM. Pérdidas finitas (RPN objectness + box, clasificador + box); val npz y filas en `experiments.csv` escritas.
+  - 800 px: 16,2 s/época de train en el 5 %, val mAP@50 0,121 (`SMOKE_frcnn`).
+  - 1024 px: 19,3 s/época (`SMOKE_frcnn1024`, la memoria cabe con batch 8).
+  - **Estimación lineal** (cota alta, porque incluye el arranque de los workers): unos 320 s/época a 800 y unos 390 s a 1024. A 1024 las 18 épocas podrían no caber en `max_hours` 1,9; si el tope actúa, EXP-011 tendrá menos épocas que EXP-009 y quedará anotado en `actual_epochs`.
+- **Cola (14/12, 00:14):** `standard-gpu-centos` está INACTIVE (solo r2n1). Con `--test-only`, EXP-009 en `standard-gpu` arrancaría el 15/12 a las 18:17 (peor caso) y el smoke en `debug-gpu` hoy a las 03:27.
+
+### CHG-017: informe y slides de la entrega 2 y notebook `xview_detection_d2.ipynb` (2026-12-18)
+- **Pipeline del informe:**
+  - `plot_utils.run_rows()` junta las filas de `experiments.csv` y pseudo-filas de `experiments/infer/*_val.json`. Así, las variantes de inferencia (NMS, TTA) y los ensembles entran en tablas y figuras sin reentrenar. Cada variante copia la fila de su run base y sobrescribe `variant` y las métricas.
+  - `build_results.py` y `build_figures.py` la usan; también `display_name` y los campos de entrenamiento vacíos del ensemble.
+- **Entrega 2** (`reports/delivery_02/`):
+  - `delivery.yaml` y `figure_specs.yaml` con el modelo final `EXP-010_frcnn_anch16_nms05_tta` (DEC-009) y las 8 figuras;
+  - informe (6 secciones) y slides (10 frames, unos 10 min) redactados;
+  - `make bundle D=02`: 0 errores y 0 avisos, unas 6,3 páginas estimadas. Las cifras derivadas a mano se anotan en `review_notes.md`.
+- **Notebook `xview_detection_d2.ipynb`:**
+  - copia del de la entrega 1 (que no se toca) con `EXP_ID = 'EXP-010'`, `NMS_IOU = 0.5`, `TTA = True` y `EXPORT_CONF = 0.001`;
+  - val y test se predicen con `tv_detectors.predict` y la misma inferencia del envío;
+  - el zip se escribe en `submissions/notebook_d2/` para no pisar el `prediction.zip` de la entrega 1;
+  - **Ejecutado:** trabajo 1428005 (debug-gpu, A100), COMPLETED en 5 min 13 s, sin errores en las celdas.
+    - Val: mAP@50 53,90 %, frente a 53,91 % de `infer/EXP-010_frcnn_anch16_nms05_tta_val.json`, calculado en una V100. La diferencia de 0,02 pp se atribuye a la inferencia en float16 en otra GPU (no comprobado). mRecall 74,70 · mPrecision 3,62 · mAcc 6,04.
+    - Test: 852 imágenes y 843 014 detecciones, las mismas que el envío DEC-009.
+
+### CHG-016: fusión de detecciones (`fusion.py`), TTA de torchvision y `tools/ensemble.py` (2026-12-17)
+- **`fusion.fuse`:** por imagen y clase, NMS sobre la unión de fuentes (IoU 0,5) para elegir los centros. Cada caja se asigna al centro con más IoU (> 0,5). La caja fusionada es la media de coordenadas ponderada por confianza (box voting). La confianza es Σ(score·peso) / Σ pesos (máximo 1), así que una caja que solo vio una de n fuentes queda dividida por n, como el reescalado de WBF [R12, §3]. Es una aproximación vectorizada de WBF (agrupación por NMS en lugar del recorrido secuencial).
+- **TTA (IDEA-005):** `tv_detectors.predict` con `infer.augment` evalúa las 8 vistas D4 (volteo horizontal × k·90°), devuelve las cajas al marco original (`fusion.unview_boxes`) y las fusiona. Se activa con `predict.py <run> --augment`.
+- **Ensemble (IDEA-004):** `tools/ensemble.py` fusiona npz guardados de varios runs (val: métricas y `preds/<tag>_val.npz`, utilizable por `compare.py`; test: `submissions/<tag>/`).
+- **Comprobado en el nodo de acceso:**
+  - en datos sintéticos, la inversa de las 8 vistas devuelve las cajas exactas;
+  - `fuse` con dos fuentes: la caja compartida se promedia (score (0,9 + 0,7)/2 = 0,8) y la caja vista por una sola fuente pasa a 0,6/2 = 0,3;
+  - en 20 imágenes reales de val, unos 0,04 s por imagen.
+
+### CHG-015: muestreo configurable y giros de 90° en `tv_detectors.py`; runs P9 en `sweep.py` (2026-12-17)
+- **`build`:** `tv_args.rpn_batch` y `tv_args.box_batch` → `rpn_batch_size_per_image` y `box_batch_size_per_image` de Faster R-CNN. Por defecto, los de torchvision (256 y 512); los runs anteriores no cambian.
+- **`XviewDet(rot90=True)`:** tras los volteos, giro de k·90° (k ∈ {0..3}) con la transformación de cajas (x, y) → (y, w − x) por giro. Solo en train y solo si `tv_args.rot90`.
+- **`sweep.py`:**
+  - base `FRCNN2` = EXP-010 con `infer.iou` 0,5 (EXP-013);
+  - runs `smoke_frcnn2` (combina los tres cambios a la vez, al 5 %, para el peor caso de memoria), `exp015`, `exp016` y `exp017`.
+- **Comprobado en el nodo de acceso** (sin forward): giros correctos en datos sintéticos; el modelo de `exp015` construye los samplers 512/2048, NMS 0,5 y anclas 16–256.
+- **Enviados con autorización (17/12):**
+  - smoke 1425854 (`debug-gpu`, 6 CPU × 6 GB, 15 min);
+  - EXP-015/016/017 = 1425855/6/7 (`standard-gpu`, 2:15, `--dependency=afterok` del smoke).
+
+### CHG-014: estructura del informe de la entrega 2 (2026-12-14)
+- **`reports/delivery_02/`** (comando `/new-delivery 2 EXP-009`): `drafts/` con los esqueletos de `reports/template/`, `delivery.yaml`, `figure_specs.yaml` y `review_notes.md`. `make results D=02` y `make sections D=02` crean `reports/overleaf/delivery_02/` y `delivery_02_{report,slides}.tex`.
+- **Mismo split, métrica e inferencia que la entrega 1** (DEC-002, DEC-007), así que se mezclan en tablas y figuras: RetinaNet (EXP-007, referencia de una etapa con la misma receta) y YOLO11s (EXP-002, final de la entrega 1) junto a EXP-009..012.
+- **`delivery.yaml`:** deltas `gain-stage/anch16/1024/mbv3` y `gap-yolo`; bootstraps `cmp-stage` (007→009), `cmp-anch16`, `cmp-1024`, `cmp-mbv3` (009→010/011/012) y `cmp-yolo` (final→EXP-002); barridos de EXP-013; Codabench de la entrega 1 como `cb-d1`.
+- **`final`:** EXP-010_frcnn_anch16 (actualizado el 14/12 al terminar EXP-009..012; antes, EXP-009 como provisional).
+- **Pendiente:** `make figures D=02`, la redacción (los borradores conservan los `\todoslot`) y `make bundle D=02`. `make results` avisa de las macros sin resultados (aún saldrían en rojo).
+
 ---
 
 ## Incidencias (ISS)
@@ -385,10 +628,16 @@ Probablemente Codabench usa el mismo código. Por eso `to_submission` escribe si
   3. Dejarlo así y declarar la comparación confundida en el informe.
 - **Decisión del usuario (2026-11-24):** opción 1, aplicada en CHG-010.
 
-### ISS-007: `compare.py` SSD300 vs RetinaNet no cabe en 30 min · abierta
+### ISS-008: `load_dets` descomprimía el npz entero una vez por imagen · resuelta (CHG-016)
+- **Qué pasó:** `xview_det.load_dets` leía `z['image']`, `z['boxes']`… dentro del bucle de imágenes; en un `NpzFile` cada acceso descomprime el array completo. Con 768 imágenes y unas 0,5 M detecciones tardaba minutos (en el nodo de acceso agotó un `timeout` de 120 s, 2026-12-17).
+- **Efecto:** solo tiempo de CPU (también en `compare.py`, `infer_sweep.py` y `class_thresholds.py`; probablemente contribuyó a ISS-007). Los resultados no cambian.
+- **Solución:** leer cada array una vez y repartir por imagen con un `argsort` estable. Comprobado: mismas detecciones y en el mismo orden que antes; la carga pasa a 0,2 s.
+
+### ISS-007: `compare.py` SSD300 vs RetinaNet no cabe en 30 min · mitigada (2026-12-14)
 - **Qué pasó:** el trabajo 1399468 agotó su `--time` de 30 min sin escribir resultado.
 - **Por qué:** cada uno de esos runs exporta unas 1,15 M detecciones (SSD llega al tope de 1500 en todas las imágenes), más del doble que YOLO (unas 0,5 M). El bootstrap (500 réplicas) recalcula la curva PR sobre todas ellas; con YOLO ya tardó 14,5 min.
 - **Opciones:** repetir con `--time 0:59` (máximo de `debug`), con `--n-boot 200` o con `--conf 0.01` (recorta la cola de baja confianza, con efecto mínimo en el AP, según EXP-008). La diferencia (+15,9 pp) es tan grande que el IC no cambiará la conclusión.
+- **Mitigación (2026-12-14):** los bootstraps de la entrega 2 se lanzaron con `--conf 0.01` y `--time 0:59`. EXP-007 (RetinaNet) frente a EXP-009 tardó 20 min 49 s; los demás, 10–14 min (CMP 1422026..30). El de SSD frente a RetinaNet sigue sin lanzarse (no hace falta para la entrega 2).
 
 ---
 
@@ -399,6 +648,46 @@ Probablemente Codabench usa el mismo código. Por eso `to_submission` escribe si
 - **Por qué:** el mAP@50 premia exportar muchas detecciones de baja confianza, porque solo añaden cola a la curva PR [R6]. Mean Precision y Mean Accuracy, en cambio, cuentan todas las exportadas como FP o TP, así que bajan.
 - **Coste:** segundos (filtrado de `Records`).
 - **Éxito:** un `conf` que mantenga el mAP@50 a < 0,2 pp del máximo y mejore las otras tres.
+
+### IDEA-006: mejorar las cuatro métricas a la vez (entrega 3) · prioridad alta
+- **Qué:** el análisis completo de EXP-018 (tipos de FP, supresión entre clases, umbral global y por clase con CV por escenas de EXP-014) y técnicas que mejoren la ordenación: más épocas con giros (EXP-017 seguía subiendo), ensemble (IDEA-004).
+- **Por qué:** el envío de la entrega 2 (DEC-009) da mAP 48,36 pero Accuracy 6,44 y Precision 3,63. Petición del usuario: en la entrega 3, intentar mejorar todas las métricas.
+- **Éxito:** subir mAcc y mPrec en val sin perder más de ~1 pp de mAP@50 (IC del bootstrap).
+
+### IDEA-005: TTA (volteos y giros en inferencia) con fusión de cajas sobre el modelo final · prioridad alta
+- **Qué:** predecir sobre la imagen original y sus transformaciones (volteos y giros), deshacer la transformación en las cajas y fusionarlas (WBF [R12] o NMS 0,5).
+- **Por qué:** promedia predicciones inestables y mejora la ordenación por confianza (mismo diagnóstico que EXP-015). Sin reentrenar.
+- **Coste:** minutos de `debug-gpu`; hay que escribir la TTA para torchvision (`predict.py --augment` solo existe para YOLO).
+- **Éxito:** IC de Δ mAP@50 > 0 frente al modelo sin TTA.
+- **Probada (2026-12-17), 1425862 COMPLETED en 3 min 55 s (`debug-gpu`, r2n6, exit 0):** TTA de 8 vistas D4 sobre EXP-010 con NMS 0,5 (`experiments/infer/EXP-010_frcnn_anch16_nms05_tta_val.json`):
+  - mAP@50 **53,91 %** (+2,92 pp sobre 50,99, sin TTA) · mRecall 74,73 · mPrecision 3,62 · mAcc 6,04. 728 751 detecciones (+39 %).
+  - AP: Small car 78,96 (+1,93) · Bus 52,82 (+4,58) · Truck 17,57 (+1,25) · Building 66,31 (+3,94).
+  - **IC** (CMP 1425866, COMPLETED, conf 0.01): Δ mAP@50 **+3,01 pp, IC 95 % [+2,26, +3,66]**, P(Δ ≤ 0) = 0,000: **mejora**. A conf 0.01, mRec +3,22; mAcc −2,90 y mPrec −1,94, por las detecciones extra de baja confianza.
+  - **TTA de YOLO11s** (1425868, COMPLETED en 31 s; Ultralytics `augment` = volteo + escalas 1 / 0,83 / 0,67, NMS 0,5): mAP@50 50,39 (+0,48 sobre 49,91, sin TTA) · mRec 62,82 · mPrec 7,66 · mAcc 9,65; 436 963 detecciones. Le aporta mucho menos que a Faster R-CNN; su TTA no incluye giros. A conf 0.001 baja algo mAcc y mPrec, porque aparecen más detecciones de baja confianza (las vistas por pocas vistas quedan divididas por 8); se recuperan con el umbral de exportación.
+
+### IDEA-004: ensemble YOLO11s + Faster R-CNN (EXP-010) con Weighted Boxes Fusion · prioridad media
+- **Qué:** fusionar las detecciones de val (y de test) de EXP-002 y EXP-010 con WBF, sin reentrenar.
+- **Por qué:** empatan en mAP@50 (CMP 1422030) pero con errores distintos (EXP-010 tiene más recall y YOLO11s más precisión). WBF promedia las cajas solapadas de modelos distintos en lugar de descartarlas [R12].
+- **Coste:** CPU, unos minutos con las predicciones de val guardadas; hay que escribir la fusión.
+- **Éxito:** IC del bootstrap frente a EXP-002 > 0 en mAP@50.
+- **Nota (2026-12-16):** repriorizada a alta en la propuesta de `next-ideas`. Mezcla una y dos etapas, así que sería un modelo combinado, no "el mejor de dos etapas". Las predicciones de val con NMS 0,5 de los dos modelos ya existen (`preds/*_nms05_val.npz`).
+- **Probada (2026-12-17), 1425863 COMPLETED en 31 s (`debug`, r3n1, exit 0):** ensemble 1:1 de `EXP-002_yolo11s_nms05` y `EXP-010_frcnn_anch16_nms05` (`experiments/infer/ens_yolo_frcnn_val.json`):
+  - mAP@50 **54,96 %** (+3,97 pp sobre Faster R-CNN con NMS 0,5; +5,05 sobre YOLO11s con NMS 0,5) · mRecall 73,48 · mPrecision 5,11 · mAcc 8,25. 527 024 detecciones, el mismo volumen que cada modelo por separado.
+  - AP: Small car 80,55 · Bus 54,42 · Truck 18,00 · Building 66,87; todas las clases por encima de los dos modelos.
+  - Coherente con [R12]: los dos modelos empatan pero se equivocan distinto (CMP 1422030), así que promediar cajas mejora la ordenación. **IC** (CMP 1425867, COMPLETED, conf 0.01): Δ mAP@50 **+3,90 pp, IC 95 % [+3,19, +4,82]** frente a `EXP-010_frcnn_anch16_nms05`, P(Δ ≤ 0) = 0,000: **mejora**. A diferencia de la TTA, también suben mAcc (+1,01) y mPrec (+1,16) a conf 0.01.
+- **Ensemble con TTA en los dos modelos** (`EXP-002_yolo11s_nms05_tta` + `EXP-010_frcnn_anch16_nms05_tta`, 1:1, tag `ens_yolo_frcnn_tta`; 1425869, COMPLETED en 44 s, enviado con autorización):
+  - mAP@50 **56,11 %** (+1,15 pp sobre el ensemble sin TTA; +5,12 sobre Faster R-CNN con NMS 0,5) · mRec 74,10 · mPrec 4,24 · mAcc 6,97. 630 095 detecciones.
+  - AP: Small car 80,85 · Bus 55,84 · Truck 19,14 · Building 68,60.
+  - **IC frente al ensemble sin TTA** (CMP 1425881, COMPLETED, conf 0.01): Δ mAP@50 **+1,23 pp, IC 95 % [+0,67, +1,66]**, P(Δ ≤ 0) = 0,000: **mejora**. A conf 0.01: mRec +1,60, mAcc −2,33, mPrec −1,93.
+  - **Submission** (enviado con autorización, 2026-12-17):
+    - predicciones de test con TTA: YOLO11s 1425882 y FRCNN 1425883 (`debug-gpu`, 15 min, `predict.py --iou 0.5 --augment --tag nms05_tta`);
+    - fusión 1:1 en `submissions/ens_yolo_frcnn_tta/`: 1425884 (`debug`, `afterok` de los dos anteriores);
+    - conf 0.001 (DEC-008).
+  - **Submission validada** (1425882/3/4, todos COMPLETED):
+    - test con TTA: YOLO11s 507 940 detecciones (31 s), FRCNN 843 014 (2 min 50 s); `predict.py` además escribió `submissions/EXP-002_nms05_tta/` y `submissions/EXP-010_nms05_tta/`;
+    - `submissions/ens_yolo_frcnn_tta/prediction.zip`: 17 MB, 852 imágenes, todas con detecciones; **730 730 detecciones**, como mucho 1500 por imagen; conf en [0,001, 1,0]; esquema de la celda 23 (claves, `filename` = `xview_test/…`, confianza como cadena);
+    - por clase: Building 446 766 · Small car 198 488 · Truck 62 685 · Bus 22 791;
+    - nota de Codabench: *pendiente* (la sube el usuario).
 
 ### IDEA-002: mayor resolución de entrada · prioridad alta (→ EXP-005)
 - **Qué:** reescalar los tiles a 1024.
@@ -475,7 +764,41 @@ Por ISS-004 (cola de standard-gpu estimada hasta el 5/12), el usuario elige enco
   - `delivery.yaml` (`infer_sweeps.sub`);
   - `submissions/EXP-002_c001/`.
 
+### DEC-007: alcance y calendario de la entrega 2 (2026-12-14)
+- **Enunciado:** "Evaluate two-stage object detectors, such as Faster R-CNN", con comparación frente a la entrega 1. **Cierre el 2026-12-20** (dato del usuario).
+- **Alcance (decisión del usuario):** solo Faster R-CNN de torchvision (v2 R50-FPN y MobileNetV3-FPN). R-FCN y Cascade R-CNN exigirían mmdetection o detectron2, con riesgo de incompatibilidad con torch 2.6 y Python 3.13.
+- **Diseño:**
+  - EXP-009 replica EXP-007 (RetinaNet R50-FPN v2: entrada 800, 18 épocas, SGD, misma inferencia) cambiando solo el paradigma, de una a dos etapas [R3, R9].
+  - EXP-010 (anclas), EXP-011 (resolución) y EXP-012 (backbone) cambian un factor cada uno respecto a EXP-009 y se envían a la vez.
+  - EXP-013 ajusta la inferencia del mejor.
+  - El modelo final de dos etapas se compara con YOLO11s (EXP-002) mediante bootstrap.
+- **Prioridad si la cola se atasca:** EXP-009 > EXP-010 > EXP-011 > EXP-012.
+- **Por qué anclas de 16 px:** la RPN marca como positivo un ancla con IoU ≥ 0,7 [R9, §3.1.2]. Un coche de 15 × 15 px frente a un ancla de 32 × 32 tiene IoU = 225/1024 ≈ 0,22, así que solo obtiene la asignación de "ancla de máxima IoU" de cada GT. Con 16 px el IoU sube a ≈ 0,88.
+
 ---
+
+### DEC-008: envío de la entrega 2 = EXP-010 + NMS 0,5, conf 0.001 y umbral global (2026-12-15)
+- **Decisión del usuario:** el leaderboard ordena **solo por mAP@50**, así que se envía el modelo final de dos etapas con NMS 0,5.
+- **Umbral:** conf **0.001** y global, el que maximiza el mAP@50 en val (EXP-013: 50,99 frente a 50,73 con 0.01). El umbral por clase (EXP-014) no se usa: mejora mAcc y mPrec a costa de mAP.
+  - Sustituye, para este envío, el criterio de DEC-006 (0.01, pensado para equilibrar las cuatro métricas).
+- **Matiz:** igual que en DEC-006, la regla del ranking la aporta el usuario y los valores salen de val. La nota de test no se usa para decidir.
+- **Aplicado en:** `predict.py EXP-010_frcnn_anch16 --iou 0.5 --conf 0.001 --max-det 1500 --tag nms05` → `submissions/EXP-010_nms05/` (trabajo 1423205, `debug-gpu`).
+- **Submission validada** (1423205, COMPLETED en 43 s, A100 r2n4, exit 0):
+  - 852 imágenes, todas con detecciones; **601 181 detecciones**, como mucho 1500 por imagen.
+  - Conf entre 0,001 y 0,997; esquema de la celda 23 comprobado por `predict.py`.
+  - Por clase: Building 335 493 · Small car 160 121 · Truck 73 804 · Bus 31 763.
+  - `prediction.zip`: 14 MB, del mismo orden que el primer envío de la entrega 1 (EXP-002, conf 0.001: 589 678 detecciones, 14 MB), que Codabench aceptó.
+  - Nota de Codabench: *pendiente* (la sube el usuario).
+
+### DEC-009: el envío de la entrega 2 es `EXP-010_nms05_tta` (2026-12-18)
+- **Decisión del usuario:** garantizar para la entrega 2 un solo envío a Codabench, `submissions/EXP-010_nms05_tta/` (Faster R-CNN R50-FPN v2, anclas 16–256, NMS 0,5 y TTA de 8 vistas D4, conf 0.001). No sube muchos modelos.
+- **Motivo:** la entrega pide detectores de dos etapas. Es el mejor de dos etapas en val (mAP@50 53,91; TTA frente a sin TTA: IC [+2,26, +3,66]). El ensemble con YOLO11s (56,11) mezcla una y dos etapas: en el informe va como resultado aparte, sin envío garantizado.
+- **Archivo:** 852 imágenes, 843 014 detecciones, 19 MB (el mayor hasta ahora). Si Codabench lo rechaza, se regenera con conf 0.005.
+- Sustituye a DEC-008 en cuanto a qué se envía (DEC-008 era EXP-010 + NMS 0,5 sin TTA); el criterio de umbral (decide el mAP@50) se mantiene.
+- **Nota de Codabench (aportada por el usuario el 2026-12-18; test, no se usa para decidir):** mAP@50 **48,36** · Accuracy 6,44 · Precision 3,63 · Recall 74,36.
+  - Frente a val (53,91): −5,55 pp, una caída del orden de la de la entrega 1 (EXP-002: 49,52 en val → 44,78 en test, −4,74).
+  - Frente al primer envío de la entrega 1 (EXP-002, conf 0.001): +3,58 pp de mAP@50 en test.
+  - Accuracy y Precision bajas, como se esperaba con conf 0.001 y 843 k detecciones (DEC-008).
 
 ## Referencias externas
 
@@ -487,6 +810,11 @@ Por ISS-004 (cola de standard-gpu estimada hasta el 5/12), el usuario elige enco
 - [R6] Everingham, M. et al. (2010). *The PASCAL Visual Object Classes (VOC) Challenge*. IJCV 88.
 - [R7] Lin, T.-Y. et al. (2017). *Feature Pyramid Networks for Object Detection*. CVPR.
 - [R8] Lin, T.-Y. et al. (2014). *Microsoft COCO: Common Objects in Context*. ECCV.
+- [R9] Ren, S., He, K., Girshick, R., Sun, J. (2015). *Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks*. NeurIPS.
+- [R10] Li, Y., Xie, S., Chen, X., Dollár, P., He, K., Girshick, R. (2021). *Benchmarking Detection Transfer Learning with Vision Transformers* (receta de Faster R-CNN v2 de torchvision). arXiv:2111.11429.
+- [R11] Lipton, Z. C., Elkan, C., Narayanaswamy, B. (2014). *Optimal Thresholding of Classifiers to Maximize F1 Measure*. ECML PKDD.
+- [R13] Girshick, R. (2015). *Fast R-CNN*. ICCV.
+- [R12] Solovyev, R., Wang, W., Gabruseva, T. (2021). *Weighted boxes fusion: Ensembling boxes from different object detection models*. Image and Vision Computing, 107.
 
 ---
 

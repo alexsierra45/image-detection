@@ -88,9 +88,7 @@ def fig_map_curves(spec, models, gt, split):
 
 
 def _rows(rs):
-    import csv as _csv
-    with open(os.path.join(EXP, 'experiments.csv'), newline='') as ifs:
-        rows = {r['id']: r for r in _csv.DictReader(ifs)}
+    rows = pu.run_rows()      # experiments.csv + inference variants (CHG-017)
     ok = [(r, l) for r, l in rs if r in rows]
     return [rows[r] for r, _ in ok], [l for _, l in ok], [r for r, _ in rs if r not in rows]
 

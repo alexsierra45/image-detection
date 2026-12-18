@@ -1,0 +1,28 @@
+{
+ "base": "EXP-010_frcnn_anch16_nms05",
+ "new": "ens_yolo_frcnn",
+ "conf": 0.01,
+ "max_det": null,
+ "base_metrics": {
+  "mAP50": 0.5072709474000259,
+  "mean_accuracy": 0.1663697729256607,
+  "mean_precision": 0.10814905125881524,
+  "mean_recall": 0.68351039588223
+ },
+ "new_metrics": {
+  "mAP50": 0.5462220959189206,
+  "mean_accuracy": 0.17644472929556865,
+  "mean_precision": 0.11974183142202999,
+  "mean_recall": 0.6860155490376042
+ },
+ "bootstrap": {
+  "delta": 0.038951148518894696,
+  "ci95": [
+   0.03192675480979279,
+   0.048165819828327766
+  ],
+  "p_le_0": 0.0,
+  "n_boot": 500
+ },
+ "verdict": "mejora"
+}

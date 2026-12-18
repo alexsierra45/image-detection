@@ -1,0 +1,14 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r2n4.hpc.lan job=1425883 gres=0 commit=fe5fef0 start=2026-12-17T05:06:24+01:00
+cmd: python predict.py EXP-010_frcnn_anch16 --iou 0.5 --augment --tag nms05_tta
+name, memory.total [MiB], driver_version
+NVIDIA A100-PCIE-40GB, 40960 MiB, 615.71.10
+OK EXP-010_frcnn_anch16: 852 imágenes, 843014 detecciones -> /media/beegfs/home/y404/y404034/image-detection/submissions/EXP-010_nms05_tta/prediction.zip
+end=2026-12-17T05:09:13+01:00 exit=0

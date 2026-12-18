@@ -5,7 +5,7 @@ Proyecto de la asignatura de Visión por Computador (MUIA), trabajo "xview_detec
 
 **Calendario de entregas** (DEC-004):
 1. **Detectores de una etapa** (YOLO, SSD, RetinaNet…). Cierra el **2026-11-29 a las 23:00**. Fuentes del informe en `reports/delivery_01/`.
-2. Detectores de dos etapas (Faster R-CNN, R-FCN…) comparados con los de la entrega 1 (*pendiente de enunciado*).
+2. **Detectores de dos etapas** (Faster R-CNN de torchvision, DEC-007) comparados con los de la entrega 1. Cierra el **2026-12-20**. Fuentes del informe en `reports/delivery_02/`.
 - Informe final y notebook de la mejor solución por fase: hasta el 2027-01-12.
 
 **Challenge** (Codabench, competición 17966): un miembro del grupo sube `prediction.zip`, que contiene `prediction.json` en el formato de la celda 23 de [detector_example.ipynb](detector_example.ipynb). Métricas del leaderboard: **mAP@50, Mean Accuracy, Mean Precision, Mean Recall**, las mismas que la celda 19 del notebook del profesor (portadas en [det_metrics.py](det_metrics.py), CHG-003). **Decide mAP@50**. Las otras tres cuentan todas las detecciones exportadas, así que dependen del umbral `conf` de exportación (EXP-008).

@@ -1,0 +1,2 @@
+epoch,lr,train_loss,train_loss_box_reg,train_loss_classifier,train_loss_objectness,train_loss_rpn_box_reg,train_time_s,val_loss,val_loss_box_reg,val_loss_classifier,val_loss_objectness,val_loss_rpn_box_reg,val_mAP50,val_mean_precision,val_mean_recall
+1,0.0,1.859280599369889,0.49737439978690373,0.6352261758985973,0.56451706020605,0.16216296347833814,16.2,1.408801699939527,0.49384028346914993,0.44261826653229563,0.28830169376574066,0.1840414561723408,0.13015828387950873,0.018255403961290696,0.4477598468538598

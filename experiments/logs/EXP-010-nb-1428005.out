@@ -1,0 +1,38 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r2n1.hpc.lan job=1428005 gres=3 commit=fe5fef0 start=2026-12-18T23:08:24+01:00
+cmd: python tools/run_notebook.py xview_detection_d2.ipynb --python .venv/bin/python
+name, memory.total [MiB], driver_version
+NVIDIA A100-PCIE-40GB, 40960 MiB, 615.71.10
+23:08:26 START /media/beegfs/home/y404/y404034/image-detection/xview_detection_d2.ipynb (15 cells) kernel=.venv/bin/python progress=/tmp/run_notebook_xulauqi9/xview_detection_d2.running.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+23:08:27 cell 1 start: import torch
+23:08:30 cell 1 done in 3s
+23:08:30 cell 2 start: # Experiment tracking: EXP_ID must match the LOGBOOK.md entry of the b
+23:08:30 cell 2 done in 0s
+23:08:30 cell 3 start: import os
+23:08:33 cell 3 done in 2s
+23:08:33 cell 5 start: gt = load_annotations()
+23:08:36 cell 5 done in 3s
+23:08:36 cell 6 start: run_id, exp_id, phase, change, cfg = RUNS[SWEEP_NAME]
+23:08:36 cell 6 done in 0s
+23:08:36 cell 7 start: fig, axes = plt.subplots(1, 2, figsize=(11, 3.6))
+23:08:37 cell 7 done in 1s
+23:08:37 cell 9 start: # Validation detections of the final inference (NMS_IOU, TTA), compute
+23:10:53 cell 9 done in 136s
+23:10:53 cell 10 start: print('Confusion matrix (rows = annotation, cols = prediction, [BACKGR
+23:10:54 cell 10 done in 2s
+23:10:54 cell 11 start: # Two validation tiles: annotations (white) and detections with confid
+23:10:56 cell 11 done in 2s
+23:10:56 cell 13 start: import json, zipfile
+23:13:24 cell 13 done in 147s
+23:13:24 cell 14 start: out = Path('submissions/notebook_d2')      # the delivery-1 notebook w
+23:13:32 cell 14 done in 9s
+23:13:35 DONE: outputs written to /media/beegfs/home/y404/y404034/image-detection/xview_detection_d2.ipynb
+end=2026-12-18T23:13:35+01:00 exit=0

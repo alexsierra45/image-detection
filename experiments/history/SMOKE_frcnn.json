@@ -1,0 +1,160 @@
+{
+ "row": {
+  "id": "SMOKE_frcnn",
+  "exp_id": "SMOKE",
+  "phase": "P0",
+  "change": "smoke test Faster R-CNN (5 % train, 1 \u00e9poca)",
+  "family": "tv",
+  "model": "fasterrcnn_r50_fpn_v2",
+  "pretrained": true,
+  "imgsz": 800,
+  "epochs": 1,
+  "actual_epochs": 1,
+  "best_epoch": 1,
+  "mAP50": 0.12097,
+  "mean_accuracy": 0.02899,
+  "mean_precision": 0.01729,
+  "mean_recall": 0.49599,
+  "AP_Small car": 0.13592,
+  "AP_Bus": 0.03004,
+  "AP_Truck": 0.01388,
+  "AP_Building": 0.30405,
+  "ul_mAP50": null,
+  "ul_mAP50_95": null,
+  "n_det": 1152000,
+  "infer_conf": 0.001,
+  "infer_max_det": 1500,
+  "time_train_s": 31,
+  "s_per_epoch": 31.3,
+  "time_pred_s": 30,
+  "gpu": "Tesla V100-PCIE-16GB",
+  "job": "1421502",
+  "notes": "",
+  "config": "{\"batch\": 8, \"data\": \"xview_det.yaml\", \"epochs\": 1, \"family\": \"tv\", \"fraction\": 0.05, \"imgsz\": 640, \"infer\": {\"augment\": false, \"conf\": 0.001, \"iou\": 0.7, \"max_det\": 1500}, \"model\": \"fasterrcnn_r50_fpn_v2\", \"pretrained\": true, \"seed\": 0, \"tv_args\": {\"anchor_scales\": null, \"eval_every\": 1, \"lr\": 0.01, \"max_hours\": null, \"min_size\": null, \"momentum\": 0.9, \"warmup_iters\": 1000, \"weight_decay\": 0.0001, \"workers\": 4}, \"yolo_args\": {\"cache\": \"ram\", \"close_mosaic\": 10, \"cos_lr\": false, \"flipud\": 0.5, \"optimizer\": \"auto\", \"patience\": 100, \"time\": 2.1, \"workers\": 10}}"
+ },
+ "config": {
+  "family": "tv",
+  "model": "fasterrcnn_r50_fpn_v2",
+  "pretrained": true,
+  "imgsz": 640,
+  "epochs": 1,
+  "batch": 8,
+  "seed": 0,
+  "fraction": 0.05,
+  "data": "xview_det.yaml",
+  "yolo_args": {
+   "optimizer": "auto",
+   "cos_lr": false,
+   "close_mosaic": 10,
+   "patience": 100,
+   "flipud": 0.5,
+   "workers": 10,
+   "cache": "ram",
+   "time": 2.1
+  },
+  "tv_args": {
+   "lr": 0.01,
+   "momentum": 0.9,
+   "weight_decay": 0.0001,
+   "warmup_iters": 1000,
+   "workers": 4,
+   "min_size": null,
+   "anchor_scales": null,
+   "eval_every": 1,
+   "max_hours": null
+  },
+  "infer": {
+   "conf": 0.001,
+   "iou": 0.7,
+   "max_det": 1500,
+   "augment": false
+  }
+ },
+ "metrics": {
+  "AP_Small car": 0.135916036829241,
+  "recall_Small car": 0.6354843909515878,
+  "precision_Small car": 0.04123865910723376,
+  "AP_Bus": 0.030039241426921926,
+  "recall_Bus": 0.5551839464882943,
+  "precision_Bus": 0.011252330113540078,
+  "AP_Truck": 0.013883109905079499,
+  "recall_Truck": 0.4986175115207373,
+  "precision_Truck": 0.004932890801663141,
+  "AP_Building": 0.3040517303720772,
+  "recall_Building": 0.7906584130557118,
+  "precision_Building": 0.029027766108516328,
+  "mAP50": 0.12097252963332991,
+  "mean_accuracy": 0.028987086907191543,
+  "mean_precision": 0.017290329226190664,
+  "mean_recall": 0.4959888524032663,
+  "n_det": 1152000,
+  "n_gt": 46949,
+  "confusion": [
+   [
+    0,
+    274967,
+    29173,
+    109131,
+    704954
+   ],
+   [
+    6784,
+    11827,
+    0,
+    0,
+    0
+   ],
+   [
+    266,
+    0,
+    332,
+    0,
+    0
+   ],
+   [
+    544,
+    0,
+    0,
+    541,
+    0
+   ],
+   [
+    5580,
+    0,
+    0,
+    0,
+    21075
+   ]
+  ]
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "lr": 0.0,
+   "train_time_s": 16.2,
+   "train_loss_classifier": 0.6352261758985973,
+   "train_loss_box_reg": 0.49737439978690373,
+   "train_loss_objectness": 0.56451706020605,
+   "train_loss_rpn_box_reg": 0.16216296347833814,
+   "train_loss": 1.859280599369889,
+   "val_loss_classifier": 0.44261826653229563,
+   "val_loss_box_reg": 0.49384028346914993,
+   "val_loss_objectness": 0.28830169376574066,
+   "val_loss_rpn_box_reg": 0.1840414561723408,
+   "val_loss": 1.408801699939527,
+   "val_mAP50": 0.13015828387950873,
+   "val_mean_recall": 0.4477598468538598,
+   "val_mean_precision": 0.018255403961290696
+  }
+ ],
+ "slurm": {
+  "SLURM_JOB_ID": "1421502",
+  "SLURM_JOB_NAME": "SMOKE-frcnn",
+  "SLURM_JOB_PARTITION": "debug-gpu",
+  "SLURM_JOB_GPUS": "1",
+  "SLURM_CPUS_PER_TASK": "6",
+  "host": "r2n6.hpc.lan",
+  "gpu": "Tesla V100-PCIE-16GB"
+ },
+ "weights": "/media/beegfs/home/y404/y404034/image-detection/experiments/runs/SMOKE_frcnn/best.pt"
+}

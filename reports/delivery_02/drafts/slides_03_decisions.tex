@@ -1,0 +1,89 @@
+% Decisiones de la entrega 2 (hipótesis -> evidencia -> resultado -> decisión). Cifras solo con \res{}.
+
+\begin{frame}{Decisión 1: ¿una etapa o dos?}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.38\textwidth}
+      \begin{itemize}
+        \item \textbf{Hipótesis}: con la misma receta, la segunda etapa ordena mejor las detecciones
+        \item \textbf{Evidencia}: mAP@50 RetinaNet \res{retinanet-map50} frente a Faster R-CNN \res{frcnn-map50}
+        \item \textbf{Resultado}: +\res{gain-stage} pp, IC [\res{cmp-stage-ci-lo}; \res{cmp-stage-ci-hi}], sobre todo en Small car y Bus
+      \end{itemize}
+      \vspace{0.2cm}
+      \decisionblock{Faster R-CNN como base de la entrega}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \begin{figure}
+        \centering
+        \safegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figures/map_curves.png}{mAP por época}
+        \caption{\footnotesize \figcaptionshort{map_curves}}
+      \end{figure}
+    \end{column}
+  \end{columns}
+  \speakernote{1.5}{Mismo backbone, misma FPN, misma entrada, mismas épocas y misma inferencia: solo cambia una etapa por dos. Faster R-CNN va por delante desde la primera evaluación y termina 12 puntos por encima. La segunda etapa reclasifica cada propuesta con un muestreo equilibrado, en vez de clasificar todas las anclas a la vez como RetinaNet. La figura también muestra las variantes de la siguiente decisión.}
+\end{frame}
+
+\begin{frame}{Decisión 2: anclas, resolución y backbone}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.38\textwidth}
+      \begin{itemize}
+        \item \textbf{Hipótesis}: las anclas de 32 px son grandes para coches de $\sim$\res{data-side-smallcar} px (la RPN exige IoU $\geq$ 0,7)
+        \item \textbf{Evidencia}: anclas de 16 px \res{frcnn-anch16-map50}; entrada 1024 \res{frcnn-1024-map50}; MobileNetV3 \res{frcnn-mbv3-map50} (base \res{frcnn-map50})
+        \item \textbf{Resultado}: anclas +\res{gain-anch16} pp [\res{cmp-anch16-ci-lo}; \res{cmp-anch16-ci-hi}], sobre todo en Small car; 1024, +\res{gain-1024} pp y un 40\,\% más lento
+      \end{itemize}
+      \vspace{0.2cm}
+      \decisionblock{Anclas de 16--256 px (EXP-010)}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \begin{figure}
+        \centering
+        \safegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figures/class_ap.png}{AP por clase}
+        \caption{\footnotesize \figcaptionshort{class_ap}}
+      \end{figure}
+    \end{column}
+  \end{columns}
+  \speakernote{1.5}{Para cuadrados concéntricos, el IoU es el cociente de áreas: un objeto de 16 px frente a un ancla de 32 da 0,25, muy por debajo del 0,7 que la RPN exige para un positivo. Bajar las anclas a 16--256 px es la mejora más grande del modelo y casi toda llega por Small car. Ampliar la entrada a 1024 ataca lo mismo, pero aporta menos y cuesta más. MobileNetV3 se hunde porque su FPN en torchvision empieza en stride 16 y no tiene niveles finos.}
+\end{frame}
+
+\begin{frame}{Decisión 3: inferencia (NMS de la 2.ª etapa y TTA)}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.38\textwidth}
+      \begin{itemize}
+        \item \textbf{Hipótesis}: con NMS 0,7 quedan duplicados; y en imagen cenital la orientación es arbitraria
+        \item \textbf{Evidencia}: NMS 0,4 / 0,5 / 0,6 / 0,7: \res{frcnn-nms04-map50} / \res{frcnn-nms05-map50} / \res{frcnn-nms06-map50} / \res{frcnn-anch16-map50}; TTA de 8 orientaciones: \res{final-map50}
+        \item \textbf{Resultado}: NMS 0,5 +\res{gain-nms} pp y la TTA +\res{gain-tta} pp, ambos con IC $>$ 0 y sin reentrenar
+      \end{itemize}
+      \vspace{0.2cm}
+      \decisionblock{Modelo final: EXP-010 + NMS 0,5 + TTA}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \begin{figure}
+        \centering
+        \safegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figures/metric_bars.png}{Métricas del challenge}
+        \caption{\footnotesize \figcaptionshort{metric_bars}}
+      \end{figure}
+    \end{column}
+  \end{columns}
+  \speakernote{1.5}{NMS 0,5 elimina casi la mitad de las detecciones, casi todas duplicados de la segunda etapa, y sube el AP de las cuatro clases. La TTA predice sobre las ocho combinaciones de volteo y giro de 90 grados, devuelve las cajas al marco original y las fusiona por votación ponderada, como WBF. A YOLO11s estas dos técnicas le aportan medio punto o menos. Las barras muestran el camino completo desde RetinaNet hasta el modelo final y, a la derecha, YOLO11s.}
+\end{frame}
+
+\begin{frame}{Umbral de exportación}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.38\textwidth}
+      \begin{itemize}
+        \item El mAP@50 solo depende del \textbf{orden}; Precision y Accuracy cuentan cada detección exportada
+        \item 0,001: mAP@50 \res{sw-c0001-map50}, Precision \res{sw-c0001-mean-prec}
+        \item 0,4: mAP@50 \res{sw-c04-map50}, Accuracy \res{sw-c04-mean-acc}
+      \end{itemize}
+      \vspace{0.2cm}
+      \decisionblock{Envío con 0,001: el leaderboard ordena por mAP@50}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \begin{figure}
+        \centering
+        \safegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figures/conf_sweep.png}{Métricas según el umbral}
+        \caption{\footnotesize \figcaptionshort{conf_sweep}}
+      \end{figure}
+    \end{column}
+  \end{columns}
+  \speakernote{0.5}{Ningún umbral maximiza las cuatro métricas a la vez. Como solo cuenta el mAP@50, exportamos con 0,001. Mejorar las otras tres sin perder mAP queda para la entrega 3.}
+\end{frame}

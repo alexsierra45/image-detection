@@ -34,6 +34,8 @@ import torchvision.models.detection as tvd  # noqa: E402
 
 for builder, weights in [(tvd.ssd300_vgg16, tvd.SSD300_VGG16_Weights.COCO_V1),
                          (tvd.ssdlite320_mobilenet_v3_large, tvd.SSDLite320_MobileNet_V3_Large_Weights.COCO_V1),
-                         (tvd.retinanet_resnet50_fpn_v2, tvd.RetinaNet_ResNet50_FPN_V2_Weights.COCO_V1)]:
+                         (tvd.retinanet_resnet50_fpn_v2, tvd.RetinaNet_ResNet50_FPN_V2_Weights.COCO_V1),
+                         (tvd.fasterrcnn_resnet50_fpn_v2, tvd.FasterRCNN_ResNet50_FPN_V2_Weights.COCO_V1),          # CHG-013
+                         (tvd.fasterrcnn_mobilenet_v3_large_fpn, tvd.FasterRCNN_MobileNet_V3_Large_FPN_Weights.COCO_V1)]:
     weights.get_state_dict(progress=False)   # downloads to $TORCH_HOME/hub/checkpoints
     print('ok', weights)

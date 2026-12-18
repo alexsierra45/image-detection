@@ -1,0 +1,33 @@
+\section{Faster R-CNN: configuración}
+Faster R-CNN [2] separa la detección en dos etapas:
+\begin{itemize}
+  \item \textbf{RPN.} Una red de propuestas recorre los mapas de la FPN [6] con anclas de varios tamaños y propone regiones con objeto, sin clasificarlas.
+  \item \textbf{Cabeza Fast R-CNN [8].} Recorta cada propuesta con RoIAlign, la clasifica entre las 4 clases y el fondo, y refina la caja.
+\end{itemize}
+Usamos la versión v2 de torchvision (BatchNorm y cabezas convolucionales [7]) con pesos COCO y un predictor nuevo de 5 salidas (4 clases y fondo). Para comparar una y dos etapas aislando la arquitectura, el modelo base (EXP-009) usa exactamente la receta de RetinaNet [3] de la entrega 1:
+\begin{itemize}
+  \item \textbf{Mismos componentes:} backbone R50-FPN v2 y entrada reescalada a 800 px.
+  \item \textbf{Mismo entrenamiento:} \res{frcnn-epochs} épocas, batch 8, SGD 0,01 con calentamiento y coseno, y volteos horizontales y verticales.
+  \item \textbf{Misma inferencia.} Se cambiaron dos parámetros por la densidad de las escenas:
+    \begin{itemize}
+      \item las propuestas de la RPN suben a 2000 en entrenamiento y 3000 en inferencia (por defecto, 1000 en inferencia), porque un tile llega a \res{data-obj-max} objetos;
+      \item se exportan hasta 1500 detecciones por imagen.
+    \end{itemize}
+\end{itemize}
+Se guarda la época con mejor mAP@50 de validación, como en RetinaNet.
+
+\paragraph{Recursos.} Todo se ejecutó en Magerit (Cesvima, UPM). No se usó PC local, Colab ni Kaggle.
+\begin{itemize}
+  \item \textbf{Entrenamientos:} trabajos SLURM de una GPU \res{frcnn-gpu}, 12 CPU y 48 GB (entre \res{frcnn-mbv3-train-min} y \res{frcnn-samp-train-min} min por run).
+  \item \textbf{Inferencias de validación y test} (variantes de NMS y TTA): en la partición \texttt{debug-gpu}.
+  \item \textbf{Análisis} (bootstrap, barridos y fusión): en nodos de CPU.
+\end{itemize}
+La Tabla~\ref{tab:models} resume los modelos.
+
+\begin{table}[h]
+  \centering
+  \scriptsize
+  \safetable{generated/tables/models}
+  \caption{Modelos de dos etapas frente a RetinaNet y YOLO11s (entrega 1): entrada, preentrenamiento, épocas, métricas del challenge en validación (conf 0,001; en negrita, la mejor de cada columna) y minutos de entrenamiento. Las filas ``+ NMS'' y ``+ TTA'' son variantes de inferencia del mismo modelo (EXP-010); el ensemble combina dos modelos ya entrenados.}
+  \label{tab:models}
+\end{table}

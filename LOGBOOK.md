@@ -24,7 +24,7 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 | Métrica | Port 1:1 de la del profesor (CHG-003), validado: GT → mAP 1; versión rápida == referencia |
 | Mejor experimento | Mejor de una etapa: EXP-002 (YOLO11s), 49,52 %. Mejor de dos etapas: **EXP-010 + NMS 0,5 (EXP-013), 50,99 %**; con TTA, 53,91 (IC +2,26/+3,66). Mejor global: **ensemble YOLO11s + Faster R-CNN con TTA (IDEA-004/005), 56,11 %** (IC frente al ensemble sin TTA +0,67/+1,66); sin TTA, 54,96 (IC frente a FRCNN +3,19/+4,82) |
 | Referencia | Notebook del profesor (KerasCV YOLOv8-xs, 40 épocas, split aleatorio por tile): mAP 19,73 %, mRecall 21,07 %, mPrecision 37,37 %, mAccuracy 33,92 %. No comparable con nuestro split |
-| Próximo paso | Entrega 2: envío DEC-009 hecho (Codabench mAP 48,36). Informe y slides redactados (CHG-017, bundle con 0 errores); notebook `xview_detection_d2.ipynb` ejecutado (trabajo 1428005, val 53,90 %). Entrega 3: IDEA-006 (mejorar las cuatro métricas, EXP-018). Cierre de la entrega 2: 20/12 |
+| Próximo paso | Entrega 2: envío DEC-009 hecho (Codabench mAP 48,36). Informe y slides conjuntos de las dos fases (DEC-010, CHG-017; bundle con 0 errores); notebook `xview_detection_d2.ipynb` ejecutado (trabajo 1428005, val 53,90 %). Entrega 3: IDEA-006 (mejorar las cuatro métricas, EXP-018). Cierre de la entrega 2: 20/12 |
 
 ## Índice de experimentos
 
@@ -533,6 +533,8 @@ Por ISS-004 y con autorización del usuario, se bajó con `scontrol update` el `
   - `delivery.yaml` y `figure_specs.yaml` con el modelo final `EXP-010_frcnn_anch16_nms05_tta` (DEC-009) y las 8 figuras;
   - informe (6 secciones) y slides (10 frames, unos 10 min) redactados;
   - `make bundle D=02`: 0 errores y 0 avisos, unas 6,3 páginas estimadas. Las cifras derivadas a mano se anotan en `review_notes.md`.
+- **`plot_utils.plot_class_ap`:** con más de 4 modelos, la leyenda va en 4 columnas en una franja sobre las barras (subiendo el techo del eje un 22 %), en lugar de taparlas. Solo cambia la figura.
+- **Redacción (2026-12-19, petición del usuario):** los textos y las figuras ya no presentan el mAP@50 como "la métrica del challenge", sino como la métrica principal de validación. Títulos: `detection metrics on validation` / `vs export confidence` (`build_figures.py`). Leyenda de las curvas de torchvision: `VOC mAP@50` (`plot_utils.load_curves`). El umbral de 0,001 se justifica como "priorizamos el mAP@50".
 - **Notebook `xview_detection_d2.ipynb`:**
   - copia del de la entrega 1 (que no se toca) con `EXP_ID = 'EXP-010'`, `NMS_IOU = 0.5`, `TTA = True` y `EXPORT_CONF = 0.001`;
   - val y test se predicen con `tv_detectors.predict` y la misma inferencia del envío;
@@ -799,6 +801,18 @@ Por ISS-004 (cola de standard-gpu estimada hasta el 5/12), el usuario elige enco
   - Frente a val (53,91): −5,55 pp, una caída del orden de la de la entrega 1 (EXP-002: 49,52 en val → 44,78 en test, −4,74).
   - Frente al primer envío de la entrega 1 (EXP-002, conf 0.001): +3,58 pp de mAP@50 en test.
   - Accuracy y Precision bajas, como se esperaba con conf 0.001 y 843 k detecciones (DEC-008).
+
+### DEC-010: el informe de la entrega 2 cubre las dos fases (2026-12-18)
+**Contexto:** el enunciado pide un solo informe de ambas fases, aunque en Codabench sean dos entregas distintas (lo indica el usuario).
+**Decisión:**
+- `reports/delivery_02/` pasa a ser el informe y las slides conjuntos de una etapa (EXP-001..008) y dos etapas (EXP-009..017). Título: "Detectores de una y dos etapas…".
+- Se mantienen los límites del bundle (unas 6 páginas y 10 frames), así que la fase 1 se resume en una decisión (familia y talla) y el umbral se trata en común.
+- Cada fase conserva su notebook (`xview_detection.ipynb` y `xview_detection_d2.ipynb`).
+**Cambios:**
+- `delivery.yaml` añade SSD (EXP-006), YOLO11n (EXP-001), `cmp-size` y los deltas de la fase 1.
+- Las figuras `metric_bars` y `class_ap` muestran los 8 modelos; `losses`, SSD, YOLO11s, RetinaNet y Faster R-CNN.
+- Referencias renumeradas: [2] SSD, [8] Faster R-CNN, [9] Fast R-CNN, [10] WBF.
+- `make bundle D=02`: 0 errores, ~1717 palabras (~6,0 páginas estimadas), 10 frames y 10,5 min de notas.
 
 ## Referencias externas
 

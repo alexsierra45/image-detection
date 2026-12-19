@@ -1,12 +1,20 @@
-\begin{frame}{Faster R-CNN: detector de dos etapas}
+\begin{frame}{Detectores evaluados}
   \begin{itemize}
-    \item \textbf{Etapa 1, RPN} [2]: anclas sobre la FPN (P2--P6) $\rightarrow$ propuestas de región sin clase
-    \item \textbf{Etapa 2, Fast R-CNN} [8]: RoIAlign por propuesta $\rightarrow$ clase (4 + fondo) y caja refinada
-    \item \textbf{Base (EXP-009)}: R50-FPN v2 de torchvision [7], COCO, \textbf{la misma receta que RetinaNet} de la entrega 1 (800 px, \res{frcnn-epochs} épocas, SGD, volteos)
-    \item Ajustes por densidad: 2000/3000 propuestas (train/test) y hasta 1500 detecciones por imagen
-    \item Recursos: Cesvima (Magerit), una \res{frcnn-gpu} por entrenamiento; inferencias en \texttt{debug-gpu} y análisis en CPU
+    \item \textbf{Fase 1, una etapa} (pesos COCO, volteos):
+    \begin{itemize}
+      \item SSD300-VGG16 [2]: entrada de 300 px
+      \item RetinaNet-R50-FPN v2 [3]: 800 px, \emph{focal loss}, \res{retinanet-epochs} épocas
+      \item YOLO11 n y s [4]: sin anclas, 640 px, 2,1 h con parada temprana
+    \end{itemize}
+    \item \textbf{Fase 2, dos etapas: Faster R-CNN R50-FPN v2} [8]
+    \begin{itemize}
+      \item RPN: anclas sobre la FPN $\rightarrow$ propuestas sin clase
+      \item Segunda etapa [9]: RoIAlign $\rightarrow$ clase (4 + fondo) y caja refinada
+      \item \textbf{Misma receta que RetinaNet}; 2000/3000 propuestas por la densidad
+    \end{itemize}
+    \item Magerit (Cesvima): una GPU por run (\res{yolo-s-gpu} / \res{frcnn-gpu}), inferencias en \texttt{debug-gpu}
   \end{itemize}
-  \vspace{0.2cm}
-  \keymessage{Comparar con RetinaNet aísla un solo factor: una etapa frente a dos.}
-  \speakernote{1}{Faster R-CNN separa localizar de clasificar. La RPN propone regiones con objeto y la segunda etapa recorta cada una y la clasifica con un muestreo equilibrado de positivos y negativos. Usamos exactamente la receta de RetinaNet para que la diferencia sea solo la arquitectura. Subimos las propuestas a 3000 porque un tile llega a \res{data-obj-max} objetos y con las 1000 por defecto no se podría alcanzar todo el recall.}
+  \vspace{0.1cm}
+  \keymessage{RetinaNet y Faster R-CNN solo difieren en una etapa frente a dos.}
+  \speakernote{1}{En la fase 1 cubrimos tres familias de una etapa con distinta resolución efectiva. En la fase 2, Faster R-CNN separa localizar de clasificar: la RPN propone regiones y la segunda etapa recorta y clasifica cada una. Lo entrenamos con exactamente la receta de RetinaNet para que la comparación aísle la arquitectura. Subimos las propuestas a 3000 porque un tile llega a \res{data-obj-max} objetos.}
 \end{frame}

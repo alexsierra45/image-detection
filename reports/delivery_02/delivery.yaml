@@ -1,20 +1,23 @@
-# Delivery 2: two-stage detectors (Faster R-CNN, torchvision) on xview_detection, compared with delivery 1
+# Delivery 2: combined report of deliveries 1 and 2 (one-stage: SSD, RetinaNet, YOLO11; two-stage: Faster R-CNN)
+# on xview_detection. The assignment asks for one report covering both phases.
 # (LOGBOOK DEC-007..009, CHG-013..017, EXP-009 -> EXP-017, IDEA-004/005). Same split (val_scenes.json), metric and
 # protocol as delivery 1, so delivery-1 runs can be mixed in tables and figures.
 # Every number comes from experiments/ (csv rows, inference variants in experiments/infer/*_val.json, bootstraps in
 # experiments/compare/) through the keys below (scripts/build_results.py). Only the Codabench scores are typed.
 number: 2
-title_es: "Detectores de dos etapas para objetos en imágenes de satélite"
-short_title_es: "Detección en xView (2 etapas)"
-subtitle_es: "Entrega 2: Faster R-CNN frente a los detectores de una etapa"
+title_es: "Detectores de una y dos etapas para objetos en imágenes de satélite"
+short_title_es: "Detección en xView (1 y 2 etapas)"
+subtitle_es: "Entregas 1 y 2: SSD, RetinaNet, YOLO11 y Faster R-CNN"
 date: auto
-baseline_experiment: EXP-009
+baseline_experiment: EXP-001
 final_experiment: EXP-010        # + NMS 0,5 (EXP-013) + TTA (IDEA-005): mejor de dos etapas en val; envío DEC-009
 
 format: {metric: 3, pct: 1, pp: 1}
 
 # key -> run id (experiments.csv) or inference variant (experiments/infer/<id>_val.json)
 models:
+  ssd: EXP-006_ssd300                       # entrega 1
+  yolo-n: EXP-001_yolo11n                   # entrega 1
   retinanet: EXP-007_retinanet              # entrega 1: misma receta, una etapa
   yolo-s: EXP-002_yolo11s                   # entrega 1: modelo final
   yolo-s-nms05: EXP-002_yolo11s_nms05       # YOLO11s con el mismo NMS 0,5 (comparación justa)
@@ -32,9 +35,12 @@ models:
   final: EXP-010_frcnn_anch16_nms05_tta
   ens: ens_yolo_frcnn
   ens-tta: ens_yolo_frcnn_tta
-table_models: [retinanet, frcnn, frcnn-anch16, frcnn-1024, frcnn-mbv3, frcnn-nms05, final, yolo-s, ens-tta]
+table_models: [ssd, retinanet, yolo-n, yolo-s, frcnn, frcnn-anch16, frcnn-1024, frcnn-mbv3, frcnn-nms05, final, ens-tta]
 
 deltas:
+  - {key: gain-size, a: yolo-s, b: yolo-n, metric: mAP50}
+  - {key: gain-yolo-retinanet, a: yolo-n, b: retinanet, metric: mAP50}
+  - {key: gain-retinanet-ssd, a: retinanet, b: ssd, metric: mAP50}
   - {key: gain-stage, a: frcnn, b: retinanet, metric: mAP50}
   - {key: gain-anch16, a: frcnn-anch16, b: frcnn, metric: mAP50}
   - {key: gain-1024, a: frcnn-1024, b: frcnn, metric: mAP50}
@@ -50,6 +56,7 @@ deltas:
   - {key: gain-yolo-tta, a: yolo-s-tta, b: yolo-s-nms05, metric: mAP50}
 
 comparisons:                      # tools/compare.py <base> <new> (conf 0.01) -> experiments/compare/
+  - {key: cmp-size, base: yolo-n, new: yolo-s}   # entrega 1 (SSD/RetinaNet/YOLO sin IC: ISS-007)
   - {key: cmp-stage, base: retinanet, new: frcnn}
   - {key: cmp-anch16, base: frcnn, new: frcnn-anch16}
   - {key: cmp-1024, base: frcnn, new: frcnn-1024}

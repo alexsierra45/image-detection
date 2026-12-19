@@ -99,7 +99,7 @@ def fig_metric_bars(spec, models, gt, split):
         return placeholder(spec, missing)
     fig, ax = ps.new_figure(spec.get('layout', 'full'))
     pu.plot_metric_bars(rows, labels, ax=ax)
-    ax.set_title(spec.get('options', {}).get('title', 'challenge metrics on validation'))
+    ax.set_title(spec.get('options', {}).get('title', 'detection metrics on validation'))
     return fig, {'criterion': 'runs listed in figure_specs', 'included': [r['id'] for r in rows], 'omitted': missing}
 
 
@@ -146,7 +146,7 @@ def fig_conf_sweep(spec, models, gt, split):
     rows = list(csv.DictReader(open(p)))
     fig, ax = ps.new_figure(spec.get('layout', 'full'))
     pu.plot_conf_sweep(rows, ax=ax)
-    ax.set_title(spec.get('options', {}).get('title', 'challenge metrics vs export confidence'))
+    ax.set_title(spec.get('options', {}).get('title', 'detection metrics vs export confidence'))
     return fig, {'criterion': 'tools/infer_sweep.py on the val detections', 'included': [rid], 'omitted': []}
 
 

@@ -7,17 +7,17 @@
 
 ## metric_bars (metric_bars)
 - Criterion: runs listed in figure_specs
-- Included: EXP-007_retinanet, EXP-009_frcnn, EXP-010_frcnn_anch16, EXP-010_frcnn_anch16_nms05, EXP-010_frcnn_anch16_nms05_tta, EXP-002_yolo11s
+- Included: EXP-006_ssd300, EXP-007_retinanet, EXP-001_yolo11n, EXP-002_yolo11s, EXP-009_frcnn, EXP-010_frcnn_anch16, EXP-010_frcnn_anch16_nms05, EXP-010_frcnn_anch16_nms05_tta
 - Omitted: none
 
 ## class_ap (class_ap)
 - Criterion: runs listed in figure_specs
-- Included: EXP-007_retinanet, EXP-009_frcnn, EXP-010_frcnn_anch16, EXP-010_frcnn_anch16_nms05, EXP-010_frcnn_anch16_nms05_tta, EXP-002_yolo11s
+- Included: EXP-006_ssd300, EXP-007_retinanet, EXP-001_yolo11n, EXP-002_yolo11s, EXP-009_frcnn, EXP-010_frcnn_anch16, EXP-010_frcnn_anch16_nms05, EXP-010_frcnn_anch16_nms05_tta
 - Omitted: none
 
 ## losses (losses)
 - Criterion: runs listed in figure_specs
-- Included: EXP-007_retinanet, EXP-009_frcnn, EXP-010_frcnn_anch16
+- Included: EXP-006_ssd300, EXP-002_yolo11s, EXP-007_retinanet, EXP-010_frcnn_anch16
 - Omitted: none
 
 ## map_curves (map_curves)

@@ -4,5 +4,5 @@
     \safegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figures/losses.png}{Pérdidas de train y validación}
     \caption{\footnotesize \figcaptionshort{losses}}
   \end{figure}
-  \speakernote{0.5}{Cada modelo tiene su propia pérdida, así que comparamos formas, no valores. En Faster R-CNN, la pérdida de validación se estabiliza hacia la época 7 mientras la de entrenamiento sigue bajando: un sobreajuste leve que no se ve en el mAP, que se aplana desde la época 10. Los pesos finales son los de la tercera columna.}
+  \speakernote{0.5}{Cada familia tiene su propia pérdida, así que comparamos formas, no valores. Ninguna diverge. En YOLO11s la de validación sube un poco tras la mejor época, y en Faster R-CNN se estanca hacia la época 7: son sobreajustes leves, que neutraliza quedarse con la mejor época por mAP.}
 \end{frame}

@@ -49,7 +49,7 @@ def epoch_curves(run_id):
     f = lambda r, k: float(r[k]) if r.get(k) not in (None, '') else np.nan   # noqa: E731
     return {'epoch': [int(r['epoch']) for r in rows], 'train_loss': [f(r, 'train_loss') for r in rows],
             'val_loss': [f(r, 'val_loss') for r in rows], 'val_map50': [f(r, 'val_mAP50') for r in rows],
-            'map_source': 'challenge mAP@50',
+            'map_source': 'VOC mAP@50',
             'parts': {'cls': ([f(r, 'train_classification') for r in rows], [f(r, 'val_classification') for r in rows]),
                       'box': ([f(r, 'train_bbox_regression') for r in rows], [f(r, 'val_bbox_regression') for r in rows])}}
 
@@ -210,7 +210,12 @@ def plot_class_ap(rows, labels, ax=None):
     for i, (r, lab) in enumerate(zip(rows, labels)):
         vals = [float(r['AP_' + c]) for c in CLASS_NAMES]
         ax.bar(x + (i - (n - 1) / 2) * w, vals, w, color=PALETTE[i % len(PALETTE)], label=lab)
-    ax.set_xticks(x); ax.set_xticklabels(CLASS_NAMES); ax.set_ylabel('validation AP@50'); ax.legend(fontsize=7)
+    ax.set_xticks(x); ax.set_xticklabels(CLASS_NAMES); ax.set_ylabel('validation AP@50')
+    if n > 4:   # many models: legend in a band above the bars instead of on top of them
+        ax.set_ylim(top=ax.get_ylim()[1] * 1.22)
+        ax.legend(fontsize=7, ncol=4, loc='upper center')
+    else:
+        ax.legend(fontsize=7)
     return ax
 
 

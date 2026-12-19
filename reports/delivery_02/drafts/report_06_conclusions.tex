@@ -1,39 +1,38 @@
 \section{Conclusiones}
 \begin{itemize}
-  \item \textbf{Dos etapas mejoran a una con la misma receta.} Faster R-CNN supera a RetinaNet en +\res{gain-stage} pp de mAP@50, con un IC que excluye el cero.
-  \item \textbf{Adaptar el detector al dominio pesa más que la arquitectura.} Las anclas de 16 px (+\res{gain-anch16} pp), el NMS 0,5 (+\res{gain-nms} pp) y la TTA (+\res{gain-tta} pp) llevan a Faster R-CNN de \res{frcnn-map50} a \res{final-map50}.
-    \begin{itemize}
-      \item Más resolución, más muestreo y giros en entrenamiento no dan mejoras concluyentes.
-      \item Un backbone sin niveles finos fracasa.
-    \end{itemize}
-  \item \textbf{Frente a la entrega 1.} Sin TTA, las dos familias empatan dentro del ruido. Con TTA, el modelo de dos etapas es el mejor: \res{final-map50} en validación y \res{cb-final-map50} en Codabench.
-  \item \textbf{Combinar familias ayuda.} Un ensemble de YOLO11s y Faster R-CNN, con TTA y la misma fusión, llega a \res{ens-tta-map50} (+\res{gain-ens-tta} pp sobre el modelo final). Probablemente porque los dos modelos se equivocan en objetos distintos (empatan en mAP@50, pero Faster R-CNN tiene más recall y YOLO11s más precisión). Mezcla una y dos etapas, así que no es el modelo de la entrega.
-  \item \textbf{Siguiente paso (entrega 3):} mejorar Mean Precision y Mean Accuracy sin perder mAP@50. Los falsos positivos se concentran en Building, así que el plan pasa por analizarlos y probar el umbral por clase y la supresión entre clases.
+  \item \textbf{Una etapa: manda la resolución efectiva.} SSD $<$ RetinaNet $<$ YOLO11, en el orden en que cada detector conserva el detalle de objetos de $\sim$\res{data-box-side-median} px. YOLO11s supera a YOLO11n de forma significativa.
+  \item \textbf{Dos etapas mejoran a una con la misma receta:} Faster R-CNN supera a RetinaNet en +\res{gain-stage} pp, con un IC que excluye el cero.
+  \item \textbf{Adaptar el detector al dominio pesa más que la arquitectura.} Anclas de 16 px, NMS 0,5 y TTA llevan Faster R-CNN de \res{frcnn-map50} a \res{final-map50}. Más resolución, más muestreo o giros en entrenamiento no dan mejoras concluyentes.
+  \item \textbf{Mejor de cada familia.} Sin TTA, YOLO11s y Faster R-CNN empatan dentro del ruido. Con TTA, el de dos etapas es el mejor modelo único: \res{final-map50} en validación y \res{cb-final-map50} en Codabench.
+  \item \textbf{Combinar familias ayuda.} Un ensemble de los dos, con TTA, llega a \res{ens-tta-map50} (+\res{gain-ens-tta} pp). Probablemente porque se equivocan en objetos distintos: Faster R-CNN tiene más recall y YOLO11s, más precisión.
+  \item \textbf{Siguiente paso:} mejorar Mean Precision y Mean Accuracy sin perder mAP@50, atacando los falsos positivos de Building.
 \end{itemize}
 
 \subsection{Valoración del uso de Cesvima}
+\label{sec:cesvima}
 \textbf{Lo positivo:}
 \begin{itemize}
-  \item La cola \texttt{standard-gpu} arrancó los entrenamientos en horas: los cuatro primeros terminaron la misma noche del envío.
-  \item \texttt{debug-gpu} permitió probar inferencias de validación y test (NMS, TTA) en minutos, sin reentrenar.
-  \item La partición \texttt{debug} de CPU bastó para los bootstraps y la fusión.
+  \item El entorno se montó sin privilegios de administrador (venv con Python 3.13 y PyTorch 2.6 con CUDA 12.4), y el dataset compartido en \texttt{PROJECT} no hubo que copiarlo.
+  \item \texttt{debug-gpu} permitió validar el pipeline y probar inferencias (NMS, TTA) en minutos, sin reentrenar. La partición \texttt{debug} de CPU bastó para bootstraps y fusión.
+  \item En la fase 2, \texttt{standard-gpu} arrancó los entrenamientos en horas.
 \end{itemize}
 \textbf{Lo negativo:}
 \begin{itemize}
-  \item La partición \texttt{standard-gpu-centos}, que en la entrega 1 desbloqueó la cola, estaba inactiva desde el 14/12.
-  \item La GPU de \texttt{debug-gpu} varía según el nodo (A100 o L40S).
-  \item El nodo de acceso (10 min de CPU por proceso) obliga a mandar a SLURM cualquier evaluación completa.
+  \item En la fase 1, a cinco días de la entrega, SLURM estimaba días de espera para cualquier GPU. Hubo que recortar el plan (sin YOLO11m ni entrada de 1024) y recurrir a \texttt{standard-gpu-centos}, que en la fase 2 ya estaba inactiva.
+  \item La GPU de \texttt{debug-gpu} varía según el nodo, y el límite de tiempo de los trabajos de \texttt{debug} no bastó para algunos bootstraps.
+  \item El nodo de acceso (10 min de CPU por proceso, \texttt{/tmp} casi lleno) obliga a mandar cualquier evaluación completa a SLURM.
 \end{itemize}
 
 \section*{Referencias}
 \begin{itemize}
   \item[{[1]}] D. Lam et al. \emph{xView: Objects in Context in Overhead Imagery}. arXiv:1802.07856, 2018.
-  \item[{[2]}] S. Ren, K. He, R. Girshick, J. Sun. \emph{Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks}. NeurIPS, 2015.
+  \item[{[2]}] W. Liu et al. \emph{SSD: Single Shot MultiBox Detector}. ECCV, 2016.
   \item[{[3]}] T.-Y. Lin, P. Goyal, R. Girshick, K. He, P. Dollár. \emph{Focal Loss for Dense Object Detection}. ICCV, 2017.
   \item[{[4]}] G. Jocher, J. Qiu. \emph{Ultralytics YOLO11}. \texttt{github.com/ultralytics/ultralytics}, 2024.
   \item[{[5]}] M. Everingham et al. \emph{The PASCAL Visual Object Classes (VOC) Challenge}. IJCV 88, 2010.
   \item[{[6]}] T.-Y. Lin et al. \emph{Feature Pyramid Networks for Object Detection}. CVPR, 2017.
   \item[{[7]}] Y. Li, S. Xie, X. Chen, P. Dollár, K. He, R. Girshick. \emph{Benchmarking Detection Transfer Learning with Vision Transformers}. arXiv:2111.11429, 2021.
-  \item[{[8]}] R. Girshick. \emph{Fast R-CNN}. ICCV, 2015.
-  \item[{[9]}] R. Solovyev, W. Wang, T. Gabruseva. \emph{Weighted Boxes Fusion: Ensembling Boxes from Different Object Detection Models}. Image and Vision Computing 107, 2021.
+  \item[{[8]}] S. Ren, K. He, R. Girshick, J. Sun. \emph{Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks}. NeurIPS, 2015.
+  \item[{[9]}] R. Girshick. \emph{Fast R-CNN}. ICCV, 2015.
+  \item[{[10]}] R. Solovyev, W. Wang, T. Gabruseva. \emph{Weighted Boxes Fusion: Ensembling Boxes from Different Object Detection Models}. Image and Vision Computing 107, 2021.
 \end{itemize}

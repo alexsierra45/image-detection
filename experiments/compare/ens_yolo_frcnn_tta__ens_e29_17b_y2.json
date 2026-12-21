@@ -1,0 +1,28 @@
+{
+ "base": "ens_yolo_frcnn_tta",
+ "new": "ens_e29_17b_y2",
+ "conf": 0.01,
+ "max_det": null,
+ "base_metrics": {
+  "mAP50": 0.558553563300886,
+  "mean_accuracy": 0.15313454822259892,
+  "mean_precision": 0.1004285393953976,
+  "mean_recall": 0.7020425725158772
+ },
+ "new_metrics": {
+  "mAP50": 0.5641384552154206,
+  "mean_accuracy": 0.16697129796018886,
+  "mean_precision": 0.11111851049227998,
+  "mean_recall": 0.6936447441674085
+ },
+ "bootstrap": {
+  "delta": 0.0055848919145345954,
+  "ci95": [
+   0.0011562465925147954,
+   0.0098851443716497
+  ],
+  "p_le_0": 0.004,
+  "n_boot": 500
+ },
+ "verdict": "mejora"
+}

@@ -1,0 +1,28 @@
+{
+ "base": "EXP-010_frcnn_anch16_nms05_tta_e19Ahist",
+ "new": "EXP-010_frcnn_anch16_nms05_tta_e20D",
+ "conf": 0.01,
+ "max_det": null,
+ "base_metrics": {
+  "mAP50": 0.5372007479118391,
+  "mean_accuracy": 0.13733523840163508,
+  "mean_precision": 0.08866478106286065,
+  "mean_recall": 0.7153219378303454
+ },
+ "new_metrics": {
+  "mAP50": 0.5379087547436988,
+  "mean_accuracy": 0.146818945383136,
+  "mean_precision": 0.09508126597080901,
+  "mean_recall": 0.7105270250994097
+ },
+ "bootstrap": {
+  "delta": 0.0007080068318596755,
+  "ci95": [
+   -0.000686457880314209,
+   0.002473166068013274
+  ],
+  "p_le_0": 0.21,
+  "n_boot": 500
+ },
+ "verdict": "no concluyente"
+}

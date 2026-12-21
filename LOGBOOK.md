@@ -22,9 +22,9 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 | Entorno | Magerit: `.venv` con Python 3.13.5, torch 2.6.0+cu124, Ultralytics 8.4.218 (CHG-001). GPU *pendiente de verificar* (`slurm/gpu_check.sbatch`) |
 | Datos | Split por escena fijo (DEC-002): train 6838 / val 768 tiles (55 escenas). Export a YOLO en `cache/yolo` (CHG-002): 481 105 cajas, 7 descartadas, 44 344 recortadas al borde |
 | Métrica | Port 1:1 de la del profesor (CHG-003), validado: GT → mAP 1; versión rápida == referencia |
-| Mejor experimento | Mejor de una etapa: EXP-002 (YOLO11s), 49,52 %. Mejor de dos etapas: **EXP-010 + NMS 0,5 (EXP-013), 50,99 %**; con TTA, 53,91 (IC +2,26/+3,66). Mejor global: **ensemble YOLO11s + Faster R-CNN con TTA (IDEA-004/005), 56,11 %** (IC frente al ensemble sin TTA +0,67/+1,66); sin TTA, 54,96 (IC frente a FRCNN +3,19/+4,82) |
+| Mejor experimento | Mejor global: **ensemble de 5 con TTA: EXP-017b + EXP-005 + EXP-003 + EXP-030 + EXP-033 (EXP-029d), 59,06 %** (+0,24 [+0,04; +0,41] frente al de 4, 58,78; frente al de la entrega 2, 56,11). Mejor de dos etapas: EXP-017b con TTA, 55,31. Mejor de una etapa: YOLO11m/l a 1024 con TTA, unos 55,8 (EXP-032/033; diferencias dentro del ruido entre semillas, EXP-034) |
 | Referencia | Notebook del profesor (KerasCV YOLOv8-xs, 40 épocas, split aleatorio por tile): mAP 19,73 %, mRecall 21,07 %, mPrecision 37,37 %, mAccuracy 33,92 %. No comparable con nuestro split |
-| Próximo paso | Entrega 2: envío DEC-009 hecho (Codabench mAP 48,36). Informe y slides conjuntos de las dos fases (DEC-010, CHG-017; bundle con 0 errores); notebook `xview_detection_d2.ipynb` ejecutado (trabajo 1428005, val 53,90 %). Entrega 3: IDEA-006 (mejorar las cuatro métricas, EXP-018). Cierre de la entrega 2: 20/12 |
+| Próximo paso | **Entrega 3** (DEC-011, cierra el 5/7/2027): inventario en `experiments/experimentos.csv`. Hechos el 19/12: EXP-003/004/005, 014b, 017b/c, 018–023, 024a y 029. En curso: EXP-030 (YOLO11m a 1024). Después: incorporar EXP-030 al ensemble, EXP-024 completo, EXP-025/026 y la selección final EXP-028 |
 
 ## Índice de experimentos
 
@@ -32,9 +32,9 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 |----|-------|------|---------------------------|------|--------|---------|------------|------|-----|--------|
 | EXP-001 | 2026-11-24 | P1 | YOLO11n COCO, 640, presupuesto 2,1 h (baseline, CHG-010) | — | 45,58 | 59,41 | 6,66 | 7,26 | `EXP-001_yolo11n` | validado (1394533) |
 | EXP-002 | 2026-11-24 | P1 | Talla s (178 ép. con presupuesto 2,1 h, ISS-006) | EXP-001 | 49,52 | 61,98 | 7,82 | 8,51 | `EXP-002_yolo11s` | validado (1394534) |
-| EXP-003 | — | P1 | Talla m | EXP-001 | | | | | `EXP-003_yolo11m` | pendiente |
-| EXP-004 | — | P2 | Desde cero (sin COCO) | EXP-001 | | | | | `EXP-004_yolo11n_scratch` | pendiente |
-| EXP-005 | — | P3 | imgsz 1024 | mejor talla | | | | | `EXP-005_*_1024` | pendiente |
+| EXP-003 | 2026-12-19 | P1 | Talla m | EXP-002 | 52,91 | 63,03 | 8,95 | 9,48 | `EXP-003_yolo11m` | validado (1428148): +3,36 [+2,16; +4,53] |
+| EXP-004 | 2026-12-19 | P2 | Desde cero (sin COCO) | EXP-001 | 44,23 | 59,61 | 6,40 | 7,06 | `EXP-004_yolo11n_scratch` | validado (1428149): −1,39 [−2,81; −0,27] |
+| EXP-005 | 2026-12-19 | P3 | imgsz 1024 (talla s) | EXP-002 | 53,26 | 63,70 | 8,17 | 8,09 | `EXP-005_yolo11s_1024` | validado (1428150): +3,75 [+2,40; +5,04]; con NMS 0,5 + TTA 54,41 |
 | EXP-006 | 2026-11-24 | P4 | SSD300-VGG16 COCO (torchvision) | — | 15,96 | 28,63 | 7,97 | 2,82 | `EXP-006_ssd300` | validado (1394535) |
 | EXP-007 | 2026-11-24 | P4 | RetinaNet-R50-FPN v2 COCO (torchvision), 18 ép. | — | 31,90 | 54,79 | 2,61 | 3,12 | `EXP-007_retinanet` | validado (1394536) |
 | EXP-008 | 2026-11-25 | P5 | Umbral de exportación 0.01 (DEC-006), sin reentrenar | EXP-002 | 49,30 | 60,13 | 13,73 | 15,60 | — | validado; 1.er envío (conf 0.001) Codabench 44,78 (2.º); envío final (conf 0.01) pendiente de subir |
@@ -45,22 +45,379 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 | EXP-012 | 2026-12-14 | P7 | Backbone MobileNetV3-Large-FPN (con su FPN y anclas) | EXP-009 | 18,57 | 48,90 | 1,66 | 3,09 | `EXP-012_frcnn_mbv3` | validado (1421506); IC [−27,69, −23,44] |
 | EXP-013 | 2026-12-14 | P8 | Inferencia: NMS 0,5 en vez de 0,7 (y barrido de umbral) | EXP-010 | 50,99 | 72,99 | 4,88 | 8,11 | `EXP-010_frcnn_anch16` + `nms05` | validado; IC frente a NMS 0,7 [+1,60, +2,03]; frente a YOLO11s [−0,23, +2,89], no concluyente |
 | EXP-014 | 2026-12-14 | P8 | Umbral de exportación por clase (rejilla 17⁴, CV por escenas) | EXP-002, EXP-010 | ver entrada | | | | — | validado (1422158): gana al global en CV |
-| EXP-018 | 2026-12-18 | P9 | Post-proceso: diagnóstico de FP y supresión entre clases | EXP-010 + NMS 0,5 + TTA | | | | | — | código escrito; aplazado a la entrega 3 |
-| EXP-015 | 2026-12-17 | P9 | Muestreo por imagen: RPN 256→512 anclas, cabeza 512→2048 RoIs | EXP-010 + NMS 0,5 | | | | | `EXP-015_frcnn_samp` | validado (1425855): 51,47 (+0,48), no concluyente |
-| EXP-016 | 2026-12-17 | P9 | Entrada 1024 | EXP-010 + NMS 0,5 | | | | | `EXP-016_frcnn_anch16_1024` | validado (1425856): 50,57 (−0,42) |
-| EXP-017 | 2026-12-17 | P9 | Giros aleatorios de 90° | EXP-010 + NMS 0,5 | | | | | `EXP-017_frcnn_rot90` | validado (1425857): 51,51 (+0,52), no concluyente |
+| EXP-018 | 2026-12-19 | P10 | Diagnóstico de errores del modelo final (768 tiles) | EXP-010 + NMS 0,5 + TTA | 53,90 | | | | — | validado (1428098–100): el AP se pierde en el orden; fondo (+11,7 pp si se quitara), localización de Building (+4,2), clasificación Bus/Truck (+3,0) |
+| EXP-019 | 2026-12-19 | P10 | Fusión de vistas: un voto por vista (A1) y sin k=1 (B) | EXP-010 + NMS 0,5 + TTA | 54,02 | | 3,63 | 6,05 | — | validado (1428123): A1 +0,12 [+0,04, +0,22], adoptado |
+| EXP-020 | 2026-12-19 | P10 | Puntuación media × (k/8)^α × IoU^β | EXP-019 A1 | 54,02 | | | | — | validado: ningún α, β mejora a A1; C(2) −0,03 pp con −27 % cajas |
+| EXP-021 | 2026-12-19 | P10 | Rescoring LightGBM (3 conjuntos de características, 5 particiones por escena) | EXP-019 A1 | 54,21 (agregado) | | | | — | validado (1428139): S3 +0,68 pp por partición, 5/5 mejoran; S1/S2 ≈ 0 |
+| EXP-022 | 2026-12-19 | P10 | Cobertura YOLO11s frente a Faster R-CNN | — | | | | | — | validado: complementarios en coche/edificio (unión +6–8 pp de recall a top 100); YOLO no aporta Bus/Truck nuevos |
+| EXP-023 | 2026-12-19 | P10 | Ensemble: pesos FRCNN/YOLO 1–3 × IoU 0,5/0,6 | ens_yolo_frcnn_tta | 56,16 | 74,29 | 3,92 | 6,39 | — | validado: 1:1 es lo mejor; IoU 0,6 +0,05, IC [−0,06; +0,18] no concluyente |
+| EXP-024a | 2026-12-19 | P10 | Ensemble 1:1 con FRCNN reescalado por S3 (y A1) | ens_yolo_frcnn_tta | 56,33 | 74,04 | 4,26 | 7,06 | — | validado: +0,22 pp, IC (conf 0,001) [−0,12; +0,54] no concluyente |
+| EXP-029 | 2026-12-19 | P10 | Ensemble EXP-017b + EXP-005 + EXP-003 (TTA, 1:1:1) | ens_yolo_frcnn_tta | **58,41** | 73,76 | 5,13 | 8,07 | `ens_e29_17b_y5_y3` | validado (1428360): +2,18 [+1,53; +2,84] |
+| EXP-029b | 2026-12-19 | P10 | Ensemble EXP-017b + EXP-005 + EXP-003 + EXP-030 (TTA, pesos iguales) | EXP-029 | **58,78** | 73,48 | 5,33 | 8,17 | `ens_e29_17b_y5_y3_y30` | validado (1428482): +0,37 [+0,16; +0,65] |
+| EXP-029c | 2026-12-19 | P10 | Ensemble de 5: EXP-029b + EXP-032 | EXP-029b | 59,01 | 73,35 | 5,53 | 8,33 | `ens_e29_17b_y5_y3_y30_y32` | validado (1428519): +0,19 [−0,02; +0,43], no concluyente |
+| EXP-029d | 2026-12-21 | P10 | Ensemble de 5: EXP-029b + EXP-033 (YOLO11l) | EXP-029b | **59,06** | 73,37 | 5,51 | 8,29 | `ens_e29_17b_y5_y3_y30_y33` | validado (1431574): +0,24 [+0,04; +0,41] |
+| EXP-030 | 2026-12-19 | P10 | YOLO11m a 1024 | EXP-005 | 54,37 | 64,18 | 8,35 | 8,18 | `EXP-030_yolo11m_1024` | validado (1428367): 54,37, +1,09 [+0,17; +2,11] frente a EXP-005; con TTA 55,15 |
+| EXP-032 | 2026-12-19 | P10 | Giros de 90° (transposición 0,5) | EXP-030 | 54,96 | 64,60 | 9,13 | 8,61 | `EXP-032_yolo11m_1024_rot90` | validado (1428402): 54,96, +0,55 [−0,49; +1,69] no concluyente; con TTA **55,78** |
+| EXP-033 | 2026-12-21 | P10 | Talla l (batch 8) | EXP-032 | 55,02 | 64,57 | 8,60 | | `EXP-033_yolo11l_1024_rot90` | validado (1431416): 55,02, +0,06 frente a EXP-032; la talla se satura |
+| EXP-034 | 2026-12-21 | P10 | Semilla 1 de EXP-030 y EXP-032 | EXP-030 / EXP-032 | | | | | `*_s1` | validado: s1 54,12 / 54,09; efecto de los giros +0,59 (s0) y −0,03 (s1), **sin efecto** |
+| EXP-025 | 2026-12-21 | P10 | Negativos difíciles: ×2 el 15 % de tiles con más FP de fondo de Truck/Building | EXP-030 | | | | | `EXP-025_yolo11m_1024_hn` | enviado (selección 1431993 → entrenamiento 1431994; ISS-009) |
+| EXP-035 | 2026-12-21 | P10 | Detector RT-DETR-L (AdamW 1e-4, 300 queries) | EXP-030 | | | | | `EXP-035_rtdetr_l_1024` | smoke validado (1431948); run enviado (1431949) |
+| EXP-014b | 2026-12-19 | P10 | Umbral por clase sobre el modelo final | EXP-010 + NMS 0,5 + TTA | | | | | — | validado: la CV no favorece el umbral por clase; umbral global |
+| EXP-017b | 2026-12-19 | P10 | 36 épocas con giros | EXP-017 / EXP-017c | 52,54 | 72,17 | 5,20 | 8,72 | `EXP-017b_frcnn_rot90_36ep` | validado (1428151): +2,39 frente a 017c, +0,97 frente a 017; con TTA **55,31** |
+| EXP-017c | 2026-12-19 | P10 | 36 épocas sin giros (control) | EXP-010 nms05 | 50,25 | 71,29 | 5,59 | 9,47 | `EXP-017c_frcnn_36ep` | validado (1428152): sobreajusta tras la época 17; −0,86 [−1,88; +0,08] |
+| EXP-015 | 2026-12-17 | P9 | Muestreo por imagen: RPN 256→512 anclas, cabeza 512→2048 RoIs | EXP-010 + NMS 0,5 | | | | | `EXP-015_frcnn_samp` | validado (1425855): 51,47 (+0,48); IC [−0,43, +1,40] (1428039), no concluyente |
+| EXP-016 | 2026-12-17 | P9 | Entrada 1024 | EXP-010 + NMS 0,5 | | | | | `EXP-016_frcnn_anch16_1024` | validado (1425856): 50,57 (−0,42); IC [−1,34, +0,72] (1428040), no concluyente |
+| EXP-017 | 2026-12-17 | P9 | Giros aleatorios de 90° | EXP-010 + NMS 0,5 | | | | | `EXP-017_frcnn_rot90` | validado (1425857): 51,51 (+0,52); IC [−0,20, +1,35] (1428041), no concluyente |
 ---
 
 ## Experimentos
 
+### EXP-029: ensembles con los modelos nuevos (Faster R-CNN EXP-017b + YOLO11s a 1024 + YOLO11m, todos con NMS 0,5 y TTA)
+- **Fecha:** 2026-12-19 · **Base:** `ens_yolo_frcnn_tta` (EXP-010 + EXP-002, 1:1; 56,11) · **Estado:** ejecutado y validado (1428356/358/360/362, CMP 1428357/359/361/363, todos COMPLETED)
+- **Cambio:** los modelos que entran en la fusión, con `tools/ensemble.py`, pesos iguales e IoU 0,5 (EXP-023). Cada fila cambia un componente respecto a la anterior.
+- **Fundamento:** promediar modelos que se equivocan distinto mejora la ordenación [R12]. EXP-022 muestra que FRCNN y YOLO son complementarios en las clases densas.
+
+  | Ensemble | mAP@50 | Cajas | Small car | Bus | Truck | Building | IC Δ frente a la base (conf 0,01) |
+  |---|---|---|---|---|---|---|---|
+  | base: EXP-010 + EXP-002 | 56,11 | 630 095 | 80,85 | 55,84 | 19,14 | 68,60 | — |
+  | EXP-017b + EXP-002 | 56,73 | 575 243 | 81,37 | 57,11 | 19,41 | 69,02 | +0,56 [+0,12; +0,99] |
+  | EXP-017b + EXP-005 | 57,72 | 565 404 | 82,90 | 57,62 | 20,68 | 69,70 | +1,54 [+0,87; +2,23] |
+  | **EXP-017b + EXP-005 + EXP-003** | **58,41** | 547 109 | 83,26 | 59,09 | 21,47 | 69,80 | **+2,18 [+1,53; +2,84]** |
+  | EXP-010 + EXP-017b + EXP-005 + EXP-003 | 58,26 | 622 460 | 83,06 | 58,73 | 21,23 | 70,02 | +2,14 [+1,61; +2,67] |
+
+  - mAcc / mPrec a conf 0,001 del mejor: 8,07 / 5,13, frente a 6,97 / 4,24 de la base; mRec 73,76.
+- **Conclusión:**
+  - Cada mejora individual (EXP-017b, EXP-005, EXP-003) se traslada al ensemble.
+  - El de 3 modelos es el **mejor resultado del proyecto: 58,41 en val**.
+  - Añadir un segundo Faster R-CNN (EXP-010, correlacionado con EXP-017b) no aporta.
+  - Es una combinación de una y dos etapas. Como "mejor modelo de dos etapas" sigue figurando EXP-017b con TTA (55,31).
+
+### EXP-025: negativos difíciles para Truck y Building (IDEA-008)
+- **Fecha:** 2026-12-21 · **Base:** EXP-030 (YOLO11m a 1024, sin giros; 54,37, con TTA 55,15) · **Estado:** predicción en train 1431990 (`debug-gpu`): npz válido, pero el trabajo falló después (ISS-009). Cadena relanzada: selección 1431993 (`debug`, CPU) → entrenamiento 1431994 (`standard-gpu`, L40S, `--time` 2:55). Lanzado a petición del usuario ("lanza los negativos difíciles").
+- **Cambio (un factor):** la lista de entrenamiento. El 15 % de los tiles de train con más FP de fondo de Truck y Building aparece dos veces.
+  - **FP de fondo:** detección de EXP-030 sobre train con score ≥ 0,25 e IoU < 0,1 con todas las cajas reales, de cualquier clase. Es el error de fondo de TIDE, t_b = 0,1 [R14].
+  - **Puntuación del tile:** suma de los scores de esos FP.
+  - Mismo presupuesto (`time` 2,6 h). Las épocas son un 15 % más largas, así que el número de iteraciones es parecido y hay menos épocas.
+  - Base EXP-030 y no EXP-032 (IDEA-008): los giros no tienen efecto (EXP-034), y así comparte base con EXP-035.
+- **Hipótesis:** EXP-018 mide que el error dominante de la clase más débil son los FP de fondo (quitarlos subiría Truck +23,7 pp y Building +6,0). Ver más a menudo los tiles donde el modelo los comete debería bajar su puntuación y mejorar la precisión en la parte alta del ranking.
+- **Fundamento:** minería de ejemplos difíciles: entrenar más con los ejemplos que el modelo actual falla. OHEM lo hace con las RoI de mayor pérdida en cada iteración [R17]. Nuestra versión es offline y por imagen (sobremuestreo de tiles), una adaptación heurística de esa idea, no el método del artículo.
+- **Riesgos:**
+  - Las predicciones sobre train están sesgadas por la memorización: el modelo ya vio esos tiles, así que encuentra menos FP que en datos nuevos. `hard_negatives.py` compara la tasa de FP de fondo por tile en train y en val para medirlo.
+  - EXP-018 vio tejados sin anotar entre los FP de fondo. Sobremuestrear esos tiles enseña a suprimir objetos reales no etiquetados.
+- **Criterio:** IC del bootstrap frente a EXP-030 > 0 (con la referencia del ruido entre semillas de EXP-034, 0,25–0,87 pp), con subida de AP en Truck y Building; después, que aporte al ensemble.
+
+### EXP-035: RT-DETR-L a 1024 (IDEA-007)
+- **Fecha:** 2026-12-21 · **Base:** EXP-030 (YOLO11m a 1024, sin giros; 54,37, con TTA 55,15) · **Estado:** smoke validado (1431948); run enviado (1431949, `standard-gpu`, L40S, `--time` 3:50). Lanzado a petición del usuario ("lanza RT-DETR").
+- **Cambio (un factor):** el detector, YOLO11m → RT-DETR-L (pesos COCO `rtdetr-l.pt`), con la misma entrada (1024), los mismos aumentos y el mismo batch (16).
+  - La receta de optimización va con el detector: AdamW, lr 1e-4, weight decay 1e-4 [R16]. El `optimizer='auto'` de Ultralytics elegiría SGD 0,01 con tantas iteraciones, demasiado alto para un decoder de transformer. Sin el warm-up del bias a 0,1 (`warmup_bias_lr` 0).
+  - Presupuesto `time` 3,4 h (como EXP-033) en vez de 2,6: RT-DETR va a unos 240 s/época según el smoke (YOLO11m, unos 100), y con 2,6 h haría solo unas 36 épocas. Así que el presupuesto en épocas es menor que el de la base, no mayor.
+  - **Smoke** (1431948, COMPLETED en 1 min 47 s, r2n2): entrena, valida y predice con la clase `RTDETR` sin errores; 14,7 GB con batch 8 a 1024; 3,6 it/s. Ultralytics reasigna 2 de las 4 filas de la cabeza de clases desde COCO por nombre (Bus, Truck). Con 86 iteraciones y el lr aún en warm-up, mAP ≈ 0 (esperable).
+  - **Sin giros:** IDEA-007 los proponía, pero EXP-034 muestra que no tienen efecto en YOLO, así que la base es EXP-030.
+  - **300 queries** (valor por defecto, compatible con los pesos COCO): limita a 300 detecciones por tile. En val, 8 de 768 tiles tienen más objetos; el límite deja fuera como mucho 1552 de 46 949 objetos (3,3 %).
+  - Sin TTA: Ultralytics no admite `augment` en RT-DETR (vuelve a escala única).
+- **Hipótesis:** como modelo individual, probablemente peor que YOLO11m en objetos pequeños y tiles densos. Pero predice por conjuntos, sin NMS ni anclas [R16], así que sus errores deberían estar menos correlacionados con YOLO y Faster R-CNN y aportar al ensemble (EXP-022, EXP-029).
+- **Criterio:** IC > 0 del ensemble EXP-029d + EXP-035 frente a EXP-029d (59,06). Como modelo solo, se compara con EXP-030 por bootstrap.
+
+### EXP-033: YOLO11l a 1024 con giros
+- **Fecha:** 2026-12-21 · **Base:** EXP-032 (YOLO11m a 1024 con giros; 54,96, con TTA 55,78) · **Estado:** enviado (1431416, `standard-gpu`, L40S, `--time` 3:50, `time` 3,4 h). Propuesta 1 de `next-ideas`, lanzada a petición del usuario.
+- **Cambio (un factor):** talla m → l.
+  - Con **batch 8** en vez de 16: m a 1024 con batch 16 ya llega a 39 GB de los 48 de la L40S. Ultralytics acumula gradientes hasta `nbs` = 64, así que el batch efectivo de optimización es el mismo; solo cambia la estadística de BatchNorm por paso.
+  - Pesos `yolo11l.pt` (COCO) descargados en el nodo de acceso con `tools/fetch_weights.py yolo11l.pt` (solo descarga).
+- **Hipótesis:** la talla aún no satura. Cada salto n → s → m dio unos +3,4 pp, y m a 1024 aún sumó +1,1 sobre s a 1024 [R5]. Las curvas de m alcanzan su máximo hacia la época 50–60, así que el límite es la capacidad, no el presupuesto.
+- **Coste y riesgo:** se esperan unos 150 s/época, unas 80 épocas en 3,4 h. Riesgo de memoria a pesar de batch 8.
+- **Criterio:** IC del bootstrap frente a EXP-032 > 0; después, que mejore el ensemble.
+- **Resultado** (1431416, COMPLETED en 3 h 25 min, L40S, sin errores de memoria con batch 8): **55,02** · mRec 64,57 · mPrec 8,60 · Small car 81,33 · Bus 53,25 · Truck 19,82 · Building 65,67.
+  - 92 épocas a 134 s/época (1,18 veces m), la mejor en la 60.
+  - Frente a EXP-032: +0,06 pp. Frente a la media de las dos semillas de EXP-032 (54,53): +0,5.
+  - **La talla se satura**: de m a l se gana menos de 1 pp, frente a +3,4 por salto en tallas menores. Solo Truck sube algo (+1 pp).
+  - **IC** (conf 0,01): frente a EXP-032, +0,11 [−1,01; +0,90], no concluyente; frente a EXP-032 semilla 1, +0,96 [−0,04; +1,79], no concluyente.
+  - **TTA** (1431573): 55,77, igual que EXP-032 con TTA (55,78). Truck con TTA: 20,70, el mejor individual.
+  - **Ensemble** EXP-029b + EXP-033 (5 modelos, 1431574/575): **59,06**, +0,24 [+0,04; +0,41] frente a EXP-029b, **mejora**. Bus 59,71 · Truck 22,56 · Small car 83,74 · Building 70,21.
+- **Conclusión:** como modelo individual, l no se distingue de m. Sí aporta diversidad al ensemble, que pasa a ser el mejor confirmado (59,06).
+
+### EXP-034: segunda semilla de EXP-030 y EXP-032 (efecto de los giros en YOLO)
+- **Fecha:** 2026-12-21 · **Base:** EXP-030 / EXP-032 (semilla 0) · **Estado:** enviados (1431417 `EXP-030_yolo11m_1024_s1`, 1431418 `EXP-032_yolo11m_1024_rot90_s1`; `standard-gpu`, L40S, `--time` 2:55). Propuesta 3, lanzada a petición del usuario.
+- **Cambio:** solo `seed` = 1, que afecta al orden de los datos, a los aumentos y a la inicialización de la cabeza.
+- **Motivo:** el efecto de los giros (+0,55 pp [−0,49; +1,69]) es menor que el ruido esperable entre runs. La regla de la bitácora pide no concluir con ≲ 1 pp y una sola semilla. Con 2 semillas por brazo se estima ese ruido directamente: la diferencia entre semillas de un mismo brazo.
+- **Criterio:** que el efecto medio de los giros (dos pares) sea mayor que la diferencia entre semillas, y que el IC pareado del par de semilla 1 tenga el mismo signo.
+- **Resultado** (1431417/418, COMPLETED en 2 h 37 min cada uno, sin errores):
+
+  | | Semilla 0 | Semilla 1 | Media | Diferencia entre semillas |
+  |---|---|---|---|---|
+  | sin giros (EXP-030) | 54,37 | 54,12 | 54,25 | 0,25 |
+  | con giros (EXP-032) | 54,96 | 54,09 | 54,53 | 0,87 |
+  | efecto de los giros | +0,59 | **−0,03** | +0,28 | |
+
+  - Con la semilla 1, los giros no aportan nada. El efecto medio (+0,28) es menor que la diferencia entre semillas del brazo con giros (0,87).
+  - El +0,59 de la semilla 0 era, en buena parte, ruido entre runs. Esa diferencia entre semillas es del orden de 0,3–0,9 pp en mAP@50 de val, y conviene tenerla en cuenta en adelante.
+  - La señal de "mejor época más tardía" tampoco se repite: 54 frente a 49.
+  - IC pareado de la semilla 1 (1431571): −0,03 [−0,93; +0,74].
+- **Conclusión:** en YOLO, los giros de 90° no tienen un efecto apreciable. Ya había volteos en los dos ejes y mosaic, a diferencia de Faster R-CNN, que solo volteaba en horizontal.
+  - Se dejan opcionales (`yolo_transpose`), sin adoptarlos como norma.
+  - Las conclusiones de EXP-032 se corrigen en consecuencia: su "mejor modelo individual" (55,78 con TTA) se debe en parte a la semilla.
+
+
+### EXP-032: YOLO11m a 1024 con giros de 90°
+- **Fecha:** 2026-12-19 · **Base:** EXP-030 (YOLO11m a 1024, en curso) · **Estado:** enviado (1428402, `standard-gpu`, L40S, `--time` 2:55, `time` 2,6 h); depende (`afterok`) del smoke 1428401. Petición del usuario.
+- **Cambio (un factor):** `yolo_transpose` 0,5 (CHG-022). Junto con los volteos ya activos, da giros aleatorios de 90°.
+- **Hipótesis:** como en Faster R-CNN, los giros regularizan y amplían en la práctica el conjunto de entrenamiento.
+  - Riesgo: YOLO ya usa mosaic y volteos, así que el margen puede ser menor que en EXP-017b, que no tenía volteos verticales.
+  - El presupuesto es el mismo (2,6 h, unas 70 épocas). EXP-017b mostró que los giros rinden más con entrenamientos largos, así que el efecto puede quedar infraestimado.
+- **Criterio:** IC del bootstrap frente a EXP-030 > 0.
+- **Resultado** (1428402, COMPLETED en 2 h 37 min, L40S, sin errores):
+
+  | Run | mAP@50 | mRec | mPrec | mAcc | Small car | Bus | Truck | Building | Épocas (mejor) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | EXP-030 | 54,37 | 64,18 | 8,35 | 8,18 | 81,34 | 52,70 | 17,89 | 65,54 | 83 (49) |
+  | EXP-032 | **54,96** | 64,60 | 9,13 | 8,61 | 82,09 | 53,48 | 18,80 | 65,46 | 83 (61) |
+
+  - +0,59 pp, con mejora en coche, Bus y Truck, y Building igual. El coste por época es el mismo (113 s).
+  - Curvas (`results.csv`): EXP-030 alcanza su máximo de mAP en val hacia la época 50 y luego baja (0,571 → 0,564). Con giros, el máximo llega más tarde (época 61) y la pérdida de val al final es menor (box 1,695 frente a 1,712). Es la misma señal de regularización que en EXP-017b.
+  - **IC frente a EXP-030** (1428515, conf 0,01): +0,55 pp [−0,49; +1,69], P = 0,16, **no concluyente**. Con una sola semilla, la diferencia es del orden del ruido entre runs.
+  - **NMS 0,5 + TTA** (1428516): **55,78**, frente a 55,15 de EXP-030 con TTA. Es el mejor modelo individual del proyecto, por delante de EXP-017b con TTA (55,31).
+  - **Ensembles** (1428517–520), con IC frente al de 4 modelos (EXP-029b, 58,78):
+    - EXP-030 sustituido por EXP-032: 58,85, +0,08 [−0,20; +0,37], no concluyente;
+    - EXP-032 añadido (5 modelos): 59,01, +0,19 [−0,02; +0,43], P = 0,04, no concluyente.
+- **Corrección (2026-12-21, EXP-034):** con una segunda semilla, el efecto de los giros desaparece (−0,03 pp). Lo que sigue se escribió con una sola semilla.
+- **Conclusión:**
+  - Los giros de 90° apuntan en la misma dirección en YOLO que en Faster R-CNN: más mAP, mejor época más tardía y menos sobreajuste al final. Pero con este presupuesto (83 épocas) la mejora no es significativa.
+  - Se mantienen en las configuraciones nuevas porque no tienen coste y todas las señales son favorables.
+  - Para confirmarlo harían falta más semillas o un entrenamiento más largo (en EXP-017b el efecto creció con la duración).
+
+### EXP-030: YOLO11m a 1024
+- **Fecha:** 2026-12-19 · **Base:** EXP-005 (YOLO11s a 1024, 53,26); factor: talla s → m. También se puede leer como EXP-003 con imgsz 1024. · **Estado:** enviado (1428367, `standard-gpu`, L40S, `--time` 2:55, presupuesto de Ultralytics `time` 2,6 h porque una época de m a 1024 cuesta unas 2,3 veces más)
+- **Hipótesis:** los dos efectos (talla +3,4 pp, resolución +3,7 pp) son en parte aditivos. Atacan cosas distintas: capacidad frente a píxeles por objeto.
+- **Resultado** (1428367, COMPLETED en 2 h 37 min, L40S, sin errores): **54,37** · mRec 64,18 · mPrec 8,35 · mAcc 8,18 · Small car 81,34 · Bus 52,70 · Truck 17,89 · Building 65,54.
+  - 83 épocas a 113 s/época, la mejor en la 49.
+  - +1,11 pp sobre EXP-005 y +1,46 sobre EXP-003: los efectos se suman solo en parte. Es el **mejor YOLO individual**.
+  - **IC** (conf 0,01): frente a EXP-005, +1,09 [+0,17; +2,11], **mejora**; frente a EXP-003, +1,48 [+0,22; +2,65], **mejora**.
+  - **NMS 0,5 + TTA** (1428479): **55,15**, el mejor YOLO.
+  - **Ensembles** (1428480–483), con IC frente a `ens_e29_17b_y5_y3` (58,41):
+    - EXP-017b + EXP-005 + EXP-030 (EXP-030 en lugar de EXP-003): 58,73, +0,33 [−0,04; +0,70], no concluyente;
+    - **EXP-017b + EXP-005 + EXP-003 + EXP-030: 58,78**, +0,37 [+0,16; +0,65], **mejora**. Por clase: Small car 83,66, Bus 59,46, Truck 21,88, Building 70,12; mRec 73,48, mPrec 5,33, mAcc 8,17; 542 274 cajas.
+
+### EXP-003 / EXP-004 / EXP-005: pruebas recuperadas de la entrega 1 (YOLO11m, YOLO11n desde cero, YOLO11s a 1024)
+- **Fecha:** 2026-12-19 · **Fase:** P1/P2/P3, recuperadas en la entrega 3 (DEC-011) · **Estado:** ejecutado y validado (1428148/149/150, `standard-gpu`, L40S, COMPLETED en unas 2 h 07 min cada uno, sin errores); IC enviados (1428342/343/344)
+- **Protocolo:** el de EXP-001/002, con presupuesto de 2,1 h y parada por paciencia, inferencia a conf 0,001, NMS 0,7 y 1500 detecciones.
+
+  | Run | Factor | Base | mAP@50 | mRec | mPrec | mAcc | Small car | Bus | Truck | Building | Épocas (mejor) | s/época |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | EXP-003 | talla m | EXP-002 (49,52) | **52,91** | 63,03 | 8,95 | 9,48 | 79,36 | 52,33 | 16,50 | 63,45 | 166 (76) | 45,9 |
+  | EXP-004 | sin preentrenar en COCO | EXP-001 (45,58) | 44,23 | 59,61 | 6,40 | 7,06 | 67,57 | 40,61 | 10,16 | 58,59 | 294 (254) | 25,9 |
+  | EXP-005 | imgsz 1024 | EXP-002 (49,52) | **53,26** | 63,70 | 8,17 | 8,09 | 81,60 | 51,13 | 16,13 | 64,18 | 119 (61) | 63,9 |
+
+- **Lectura:**
+  - **Talla:** la tendencia n → s → m continúa (+3,4 pp de s a m) sin saturarse. ISS-006 ya apuntaba que el presupuesto no limitaba a las tallas pequeñas; con m tampoco: 166 épocas y la mejor en la 76.
+  - **Resolución:** 1024 es el factor de una etapa con más efecto (+3,7 pp), sobre todo en Small car (+6,2). Es coherente con objetos de unos 23 px: a 640 ocupan unas 3 celdas del nivel de stride 8 (P3), el más fino de la pirámide [R7], y a 1024 pasan a unas 5. El coste es 2,3 veces más tiempo por época.
+  - **Preentrenamiento:** desde cero, con el mismo presupuesto, pierde 1,4 pp. Aún mejoraba en la época 254, así que la diferencia es en parte de convergencia. El preentrenamiento en COCO acelera, pero con 2 h no es imprescindible.
+  - Con estos resultados, **dos modelos de una etapa superan al mejor Faster R-CNN individual** (EXP-010 + NMS 0,5: 50,99). Habrá que matizar la comparación una frente a dos etapas de la entrega 2 en el informe final.
+- **IC pareados** (conf 0,01):
+  - EXP-003 frente a EXP-002: +3,36 pp [+2,16; +4,53], **mejora**;
+  - EXP-005 frente a EXP-002: +3,75 pp [+2,40; +5,04], **mejora**;
+  - EXP-004 frente a EXP-001: −1,39 pp [−2,81; −0,27], **empeora**.
+- **Variantes de inferencia en val** (1428348–351, `debug-gpu`):
+
+  | Run | Original (NMS 0,7) | NMS 0,5 | NMS 0,5 + TTA de Ultralytics |
+  |---|---|---|---|
+  | EXP-003 | 52,91 | 53,15 | 53,75 |
+  | EXP-005 | 53,26 | 53,57 | **54,41** |
+
+- **Siguiente paso:** ensembles con Faster R-CNN (EXP-029); candidato natural, YOLO11m a 1024.
+
+### EXP-017b / EXP-017c: 36 épocas con y sin giros de 90° (Faster R-CNN)
+- **Fecha:** 2026-12-19 · **Fase:** P10 · **Estado:** ejecutado y validado (1428151/152, `standard-gpu`, L40S, unas 2 h 02 min, sin errores); IC enviados (1428345, 1428347, 1428352; 1428346 compara contra la base con NMS 0,7 y no sirve)
+- **Diseño:** las dos variantes usan las 36 épocas (`max_hours` 2,6, no se alcanzó) e inferencia con NMS 0,5. Con el control EXP-017c se separan los efectos de "más épocas" y "giros":
+  - EXP-017b frente a EXP-017: duración, con giros;
+  - EXP-017c frente a EXP-010 nms05: duración, sin giros;
+  - EXP-017b frente a EXP-017c: giros, a 36 épocas.
+
+  | Run | Épocas (mejor) | mAP@50 | mRec | mPrec | mAcc | Small car | Bus | Truck | Building |
+  |---|---|---|---|---|---|---|---|---|---|
+  | EXP-010 nms05 (18 ép.) | 18 | 50,99 | | | | | | | |
+  | EXP-017 (18 ép., giros) | 18 (18) | 51,51 | 73,14 | | | 76,16 | 50,03 | 16,23 | 63,64 |
+  | EXP-017c (36 ép.) | 36 (20) | 50,25 | 71,29 | 5,59 | 9,47 | 76,50 | 47,87 | 14,87 | 61,78 |
+  | **EXP-017b (36 ép., giros)** | 36 (24) | **52,54** | 72,17 | 5,20 | 8,72 | 76,60 | **53,25** | 16,54 | 63,77 |
+
+- **Curvas** (`runs/*/history.csv`):
+  - sin giros, la pérdida de val sube a partir de la época 17 (0,932 → 0,996): **sobreajuste**, y duplicar épocas no ayuda (−0,7 pp);
+  - con giros, se mantiene en torno a 0,923 hasta el final.
+  - Los giros actúan como regularizador, y su efecto crece con la duración: +0,5 pp a 18 épocas, +2,3 pp a 36. La vista cenital no tiene una orientación privilegiada, así que los giros no generan imágenes fuera de distribución. Esto es heurística, sin cita verificada, igual que en EXP-017.
+- **IC pareados** (conf 0,01):
+  - EXP-017b frente a EXP-017c (giros a 36 épocas): +2,39 pp [+1,39; +3,49], **mejora**;
+  - EXP-017b frente a EXP-017 (duración con giros): +0,97 pp [+0,18; +1,88], **mejora**;
+  - EXP-017c frente a EXP-010 nms05 (duración sin giros): −0,86 pp [−1,88; +0,08], no concluyente; tiende a empeorar.
+  - (1428346 comparó contra EXP-010 con NMS 0,7, que no es la base correcta; se descarta.)
+- **Interacción:** giros y duración no son factores independientes. Los giros solo rinden de verdad con más épocas, y las épocas solo sirven con giros.
+- **TTA de EXP-017b** (1428355, `--augment`, 8 vistas D4): **55,31** (NMS 0,5 sin TTA: 52,53), frente a 53,91 del modelo final de la entrega 2. Es el **mejor modelo individual** del proyecto.
+- **Siguiente paso:** ensembles con YOLO (EXP-029).
+
+### EXP-021: rescoring con LightGBM sobre la fusión A1
+- **Fecha:** 2026-12-19 · **Base:** EXP-019 A1 (54,02) · **Estado:** ejecutado y validado (1428139, `debug`, 8 CPU, 1 min 34 s); bootstrap S3 frente al control enviado (1428154)
+- **Hipótesis:** las características de consenso (EXP-018/019) y de contexto separan TP de FP mejor que la confianza sola.
+- **Cambio:** un solo factor, la puntuación de cada detección exportada (mismas cajas). Se reordena con un clasificador TP/FP con gradient boosting [R15], sin descartar candidatos. Hay 727 248 candidatos, un 6,07 % positivos.
+- **Resultados** (Δ mAP@50 medio por partición de escena; entre paréntesis, el agregado fuera de muestra):
+
+  | Conjunto | Características | Δ por partición | Particiones que mejoran | Agregado |
+  |---|---|---|---|---|
+  | S1 | clase y confianza (control de la técnica) | +0,00 | 2/5 | 53,14 |
+  | S2 | + consenso de vistas (k, estadísticos por vista, IoU media) | +0,01 | 3/5 | 53,21 |
+  | **S3** | + geometría y contexto (área, aspecto, borde, rango, vecinos, IoU y confianza de otras clases) | **+0,68** | **5/5** | 54,21 (+0,19) |
+
+  - S3 por clase (agregado): Small car 80,25 (+1,9), Bus 52,25, Truck 17,09, Building 67,26.
+- **Lectura:**
+  - El consenso de vistas ya está incluido en la confianza A1 y no aporta más (S2 ≈ S1).
+  - Lo útil es el **contexto**: los solapes con otras clases y con vecinos atacan los errores de clasificación y de granularidad de EXP-018.
+  - El agregado pierde parte de la ganancia porque mezcla 5 modelos con calibraciones distintas (CHG-020). Para test se entrenaría un único modelo con todo val.
+  - Riesgo: val se usa a la vez para elegir el detector y para entrenar el rescoring. La CV por escenas lo controla.
+
+- **Bootstrap pareado** (CMP 1428154, conf 0,01): Δ mAP@50 +0,03 pp, IC 95 % [−0,42; +0,52], **no concluyente**. A esa confianza: mAcc +4,89 y mPrec +3,17 pp, pero mRec −1,69 pp.
+  - **Precaución:** el corte en 0,01 deja fuera cajas que el rescoring puntúa por debajo, así que no mide solo la ordenación.
+  - **Repetido a conf 0,001 con 200 réplicas** (1428162, COMPLETED): mismas cajas y mismo recall. Solo cambia el orden: +0,19 pp, IC 95 % [−0,24; +0,68], P = 0,21, **no concluyente**.
+  - Además, el agregado mezcla 5 modelos (CHG-020). Por ahora, la ganancia por partición (+0,68) no está confirmada en el conjunto de val agregado.
+
+### EXP-024 (primer paso): ensemble FRCNN + YOLO con las variantes de puntuación de FRCNN
+- **Fecha:** 2026-12-19 · **Base:** `ens_yolo_frcnn_tta` (56,11) · **Estado:** ejecutado y validado (1428156/157, CMP 1428158/159; repetición a conf 0,001 en 1428163)
+- **Cambio:** un solo factor, la puntuación de las detecciones de FRCNN que entran en la fusión 1:1 (IoU 0,5): A1 (EXP-019) o S3 (EXP-021, fuera de muestra).
+
+  | Variante | mAP@50 | Cajas | IC Δ (conf 0,01) | Δ mAcc / mPrec (conf 0,01) |
+  |---|---|---|---|---|
+  | base (A_hist) | 56,11 | 630 095 | — | — |
+  | `ens_e23_A1` | 56,15 | 628 760 | +0,04 [−0,01; +0,11], P = 0,09 | +0,05 / +0,02 |
+  | `ens_e24_S3` | **56,33** | 621 585 | +0,04 [−0,35; +0,37] | +2,95 / +2,23 (mRec −1,82) |
+
+- **Lectura:**
+  - A1 conserva su pequeña ventaja dentro del ensemble, pero ya no es significativa.
+  - S3 suma +0,22 pp a conf 0,001 (Small car +0,5 y Building +0,5; Truck −0,4), aunque el IC a conf 0,01 no lo confirma.
+  - Lo que sí mejora de forma clara son mAcc y mPrec a igual confianza.
+  - **IC a conf 0,001** (1428163, 200 réplicas): S3 +0,22 pp [−0,12; +0,54], P = 0,15, **no concluyente**.
+  - **Decisión provisional:** el ensemble base sigue siendo la referencia. S3 se queda como candidato para EXP-028, que necesita más señal o una mejora consistente.
+  - Pendiente: el plan original de EXP-024, añadir a las características del rescoring las de YOLO.
+
+### EXP-022: cobertura de YOLO11s frente a Faster R-CNN (ambos con TTA)
+- **Fecha:** 2026-12-19 · **Estado:** ejecutado y validado (1428140, 28 s)
+- **Pregunta:** ¿qué objetos encuentra solo un modelo? Se responde a igual presupuesto de cajas por tile (a = FRCNN, b = YOLO; recall con IoU > 0,5 y la misma clase).
+
+  | Presupuesto | Clase | Recall FRCNN | Recall YOLO | Recall unión | Solo FRCNN | Solo YOLO |
+  |---|---|---|---|---|---|---|
+  | top 100 | Small car | 64,0 | 60,6 | 69,8 | 1 710 | 1 085 |
+  | top 100 | Building | 61,9 | 61,3 | 69,0 | 2 047 | 1 887 |
+  | top 100 | Truck | 47,3 | 33,8 | 50,3 | 179 | 33 |
+  | top 1500 | Bus | 95,0 | 70,2 | 95,8 | 153 | 5 |
+  | top 1500 | Truck | 90,2 | 60,4 | 91,0 | 332 | 8 |
+  | conf ≥ 0,25 | Small car | 83,6 | 83,2 | 89,3 | 1 137 | 1 055 |
+
+- **Conclusión:**
+  - En las clases densas (coche, edificio), con presupuesto ajustado, los modelos son **complementarios**: cada uno encuentra miles de objetos que el otro no tiene en su top. La unión gana entre 6 y 8 pp de recall. Esto explica la ganancia del ensemble (+3,9 pp, IDEA del ensemble).
+  - En Bus y Truck, YOLO apenas aporta objetos nuevos (≤ 8 con todo el presupuesto). Su contribución ahí sería de **ordenación**, no de cobertura.
+
+### EXP-023: pesos e IoU del ensemble FRCNN + YOLO (con TTA)
+- **Fecha:** 2026-12-19 · **Base:** `ens_yolo_frcnn_tta` (1:1, IoU 0,5; 56,11) · **Estado:** ejecutado y validado (1428142–147); IC del mejor (1428155) y variante con A1 (1428156) enviados
+- **Cambio:** los pesos FRCNN:YOLO (1, 2 o 3 frente a 1) y la IoU de fusión (0,5 o 0,6).
+
+  | Pesos | IoU 0,5 | IoU 0,6 |
+  |---|---|---|
+  | 1:1 | 56,11 (reproduce la base) | **56,16** |
+  | 2:1 | 55,88 | 55,95 |
+  | 3:1 | 55,57 | 55,68 |
+
+- **IC IoU 0,6 frente a 0,5** (1428155, conf 0,01): +0,05 [−0,06; +0,18], no concluyente; −0,8 pp de mAcc.
+- **Conclusión:**
+  - Dar más peso a FRCNN empeora el mAP de forma monótona (hasta −0,5 pp), aunque sea el mejor modelo individual. Es coherente con EXP-022: YOLO aporta sobre todo ordenación en las clases densas.
+  - La IoU de 0,6 añade +0,05 pp y 62 000 cajas más, una diferencia previsiblemente no significativa (IC pendiente).
+
+### EXP-014b: umbral por clase sobre el modelo final (EXP-010 + NMS 0,5 + TTA)
+- **Fecha:** 2026-12-19 · **Base:** EXP-014 (sobre EXP-010 nms05 sin TTA) · **Estado:** ejecutado y validado (1428141, 18 s); salida en `experiments/infer/EXP-010_frcnn_anch16_nms05_tta_classthr.json`
+- **Resultado:** igual que en EXP-014, la CV de 2 particiones por escena no favorece el umbral por clase.
+  - **Criterio de la media de las 4 métricas:** el umbral por clase da 42,73 de mAP y 57,42 de mPrec, frente a 47,25 y 40,18 con un umbral global.
+  - **Con salvaguarda de mAP:** 53,43 frente a 53,48, con +2,8 pp de mAcc.
+- **Conclusión:** se mantiene el umbral global; la conclusión de EXP-014 se generaliza al modelo con TTA.
+
+### EXP-019 / EXP-020: puntuación de la fusión de 8 vistas con los grupos fijos (sobre EXP-010 + NMS 0,5 + TTA)
+- **Fecha:** 2026-12-19 · **Fase:** P10 (entrega 3) · **Base:** fusión histórica (A_hist, 53,90) · **Estado:** ejecutado y validado (1428123 `debug`, 2 min 55 s; bootstraps 1428124–127, todos COMPLETED; el primer envío, 1428113, falló por una tolerancia de 1e-9 demasiado estricta frente a la fusión guardada en GPU: diferencia de 1,8e-6 en mAP, mismo n_det)
+- **Hipótesis** (EXP-018: la precisión sube con k a igual confianza): una puntuación que pese el consenso de vistas de otra forma ordena mejor que Σ/8.
+- **Cambio (un factor: la puntuación del grupo; mismas cajas agrupadas, mismo corte de exportación ≤ 1500/tile y conf ≥ 0,001):**
+  - A_hist = min(Σ de todos los miembros / 8, 1); A1 = una contribución por vista (Σ_v máx_v / 8); B = A_hist sin grupos de k = 1;
+  - C(α) = media por vista × (k/8)^α; D(α, β) = C(α) × IoU_media^β.
+  - α ∈ {0; 0,5; 1; 1,5; 2}, β ∈ {0; 0,5; 1}; con la regla de ampliar α a {3, 4} si el mejor quedaba en 2 (no hizo falta).
+  - Comprobado: C(1) = A1 y A_hist reproduce la fusión guardada.
+- **Fundamento:** WBF reescala la confianza por la fracción de modelos que coinciden [R12, §3]; aquí se generaliza con un exponente. La consistencia espacial (β) es heurística.
+- **Resultados** (`experiments/exp019/`; mAP@50 val, cajas exportadas, mAcc / mPrec a conf 0,001):
+
+  | Variante | mAP@50 | Cajas | mAcc | mPrec | IC Δ frente a A_hist (conf 0,01) |
+  |---|---|---|---|---|---|
+  | A_hist | 53,90 | 728 712 | 6,04 | 3,62 | — |
+  | **A1** = C(1) | **54,02** | 727 248 | 6,05 | 3,63 | **+0,12 [+0,04; +0,22]**, mejora |
+  | B (sin k = 1) | 53,87 | 664 416 | 6,59 | 3,96 | −0,02 [−0,04; −0,01] |
+  | C(0) | 53,17 | 1 059 198 | 4,16 | 2,43 | |
+  | C(0,5) | 53,95 | 884 716 | 4,98 | 2,95 | |
+  | C(1,5) | 53,97 | 614 060 | 7,15 | 4,34 | |
+  | C(2) | 53,87 | 533 490 | 8,20 | 5,02 | |
+  | D(1; 0,5), mejor D | 54,01 | 700 302 | 6,28 | 3,78 | +0,07 [−0,07; +0,25], no concluyente |
+
+  - **CV de 2 particiones por escena** (α, β elegidos en una mitad y evaluados en la otra): −0,41 y +0,21 pp frente a A_hist. Ajustar α y β no da una mejora robusta.
+  - **Truck y Bus:** un α menor (0,5) no los mejora (Truck 17,42 frente a 17,58). La penalización k/8 no es demasiado fuerte (pregunta C del plan). β mejora algo Bus (hasta +0,6) pero empeora Truck.
+- **Conclusión:** la fusión histórica ya está cerca del óptimo de esta familia.
+  - Se adopta **A1** (un voto por vista y grupo): es la definición correcta del plan y aporta +0,12 pp significativos, aunque pequeños. Pasa a ser el control de EXP-021.
+  - Para una configuración de **precisión** (separada del ranking, EXP-028 §4) son candidatas **C(2)** o **B**: −0,03 pp de mAP con un 27 % (o un 9 %) menos de cajas y +2,2 (o +0,6) pp de mAcc.
+
 ### EXP-018: post-proceso para exportar menos detecciones y ordenar mejor (sobre `EXP-010_frcnn_anch16_nms05_tta`)
-- **Fecha:** 2026-12-18 · **Fase:** P9 · **Base:** EXP-010 + NMS 0,5 + TTA (envío de DEC-009) · **Estado:** código escrito (`tools/postproc.py`), comprobado en 8 imágenes de val en el nodo de acceso (los TP del diagnóstico coinciden con `det_metrics.match`: 110 de 4408). Ejecución completa *pendiente de autorización*
+- **Fecha:** 2026-12-18 · **Fase:** P9 · **Base:** EXP-010 + NMS 0,5 + TTA (envío de DEC-009) · **Estado:** **diagnóstico completo ejecutado y validado** (entrega 3, 2026-12-19; `tools/exp018.py`, trabajos 1428098/1428099/1428100 en `debug`, COMPLETED, 2–4 min cada uno). La supresión entre clases de `tools/postproc.py` sigue sin ejecutar en val completo
 - **Motivación (usuario):** reducir el número de detecciones exportadas y puntuar mejor las correctas.
 - **Hipótesis:** parte de los FP son la misma caja con otra clase (coche también como Truck). Una supresión entre clases (NMS agnóstica a la clase) los elimina, o los baja en el orden, sin perder TP.
 - **Cambio:** (1) diagnóstico de los FP (duplicado, localización, otra clase, fondo); (2) supresión entre clases, dura (IoU 0,6/0,7/0,8) o suave (score × 0,1/0,3); (3) cada variante cruzada con conf 0.001–0.05.
 - **Fundamento:** Faster R-CNN aplica NMS por clase de forma independiente [R9, §3.3], así que una misma región puede salir con varias clases. La NMS agnóstica y la supresión suave son heurísticas empíricas; la versión suave sigue la idea de Soft-NMS (bajar la confianza en lugar de eliminar), sin cita verificada aquí.
 - **Indicio** (8 imágenes, no concluyente): la mayoría de los FP son fondo; los de otra clase son pocos y la supresión baja algo el mAP.
-- **Resultados:** *pendiente*. **Aplazado a la entrega 3** (decisión del usuario, 2026-12-18): hacer el análisis completo para intentar mejorar las cuatro métricas a la vez; la entrega 2 se cierra con DEC-009.
+- **Resultados (entrega 3, plan §3; 768 tiles de val; `experiments/exp018/`):**
+  - **Método:** `tools/exp018.py` reproduce el emparejamiento del evaluador (mismo mAP que `det_metrics`, comprobado con `assert`) y clasifica cada FP con las definiciones de TIDE [R14] (t_f = 0,5, t_b = 0,1; la prioridad es nuestra): duplicado > clasificación > localización > combinado > fondo.
+    - Impacto: quita los FP de cada tipo por separado y reevalúa desde cero; oráculo con los TP primero.
+    - TTA: recalcula la fusión desde las predicciones por vista (CHG-018) con `fusion.fuse_groups`. Es idéntica a la guardada: mAP 0,5390 y 728 712 detecciones en las dos.
+  - **Variantes:** NMS 0,7 / NMS 0,5 / NMS 0,5 + TTA (final). mAP@50 49,05 / 50,99 / 53,90.
+  - **Impacto de quitar cada tipo de FP sobre el modelo final** (Δ mAP@50 en pp; Δ AP por clase Small car / Bus / Truck / Building):
+
+    | Sin… | Δ mAP | Small car | Bus | Truck | Building |
+    |---|---|---|---|---|---|
+    | duplicados | +0,1 | +0,2 | +0,0 | +0,0 | +0,4 |
+    | clasificación | +3,0 | +0,8 | **+9,0** | +2,1 | +0,0 |
+    | localización | +4,2 | +3,9 | +0,6 | +0,4 | **+11,9** |
+    | combinados | +0,4 | +0,2 | +0,7 | +0,6 | +0,0 |
+    | **fondo** | **+11,7** | +7,7 | +9,5 | **+23,7** | +6,0 |
+    | todos los FP (= TP primero, oráculo) | +39,5 (93,4) | | | | |
+
+    El orden fondo > localización > clasificación > combinados > duplicados se repite en las tres variantes. **El diagnóstico de 2026-12-16 (NMS 0,7) sigue valiendo**, y además cuadra: 532 797 FP de Building y 230 055 de Small car, como entonces. La única diferencia: NMS 0,5 eliminó los duplicados (quitarlos valía +1,35 pp con NMS 0,7 y +0,10 ahora).
+  - **Ranking por clase** (FP por delante del primer acierto que alcanza el 50 % de recall; tipos dominantes):
+    - Small car: conf 0,72, 1 280 FP (fondo 55 %, localización 36 %);
+    - Bus: conf 0,43, 192 FP (**clasificación 55 %**, fondo 40 %);
+    - Truck: conf 0,16, 2 661 FP (**fondo 69 %**, clasificación 22 %); el 75 % de recall llega a conf 0,02, con 14 040 FP;
+    - Building: conf 0,64, 4 541 FP (**localización 65 %**, fondo 34 %).
+    - Puntos de operación (recall / precisión): Truck 0,40 / 0,22 a conf 0,25; Bus 0,63 / 0,42; Small car 0,84 / 0,71; Building 0,76 / 0,50.
+  - **Localización de Building** (FP con conf ≥ 0,25, `loc_fp_conf025.json`):
+    - solo el 27 % tiene IoU ≥ 0,4;
+    - el 59 % de las cajas tiene menos de la mitad del área de su GT y el 36 % toca ≥ 2 GT.
+    - Son partes o agrupaciones de edificios (granularidad de la anotación), no cajas casi bien colocadas. En Small car sí son casi aciertos: el 46 % tiene IoU ≥ 0,4.
+  - **Objetos omitidos:**
+    - Con conf 0,001, solo 87 de 46 949 GT no tienen ninguna caja con IoU ≥ 0,1; el resto de omisiones son de mala localización (2 498, sobre todo Building y Small car). El recall máximo es del 90–95 %; **el AP se pierde en el orden, no en la cobertura**.
+    - Con conf 0,25 faltan el 60 % de los Truck (651; el 47 % de ellos detectados con otra clase) y el 37 % de los Bus (224; el 53 % con otra clase).
+  - **Auditoría de la TTA:**
+    - Cajas por número de vistas k = 1…8: 68 470 / 100 187 / 107 543 / 99 363 / 80 004 / 68 190 / 63 536 / 141 419. Precisión: 0,26 % con k = 1 y 25,6 % con k = 8.
+    - **Con la misma confianza media por vista, la precisión sube con k:** p. ej., en [0,5; 1], 3 % (k = 1) → 36 % (k = 4) → 73 % (k = 8); en [0,25; 0,5), 1,5 % → 29 %. El consenso aporta señal más allá de la confianza.
+    - Las cajas de una sola vista recuperan solo **156 objetos exclusivos** (Small car 72, Building 83, Truck 1, Bus 0; el 0,3 % de los GT).
+    - Quitarlas (avance de EXP-019 B): mAP@50 53,87 (−0,03 pp), 660 242 detecciones (−9,4 %), mAcc 6,04 → 6,63, mPrec 3,62 → 3,99.
+    - Para Truck y Bus, la precisión con k ≤ 7 es < 1,4 %. No hay indicios de que la penalización k/8 sea demasiado fuerte para estas clases (pregunta C del plan): más bien lo contrario.
+  - **Peculiaridad del evaluador** (FP cuyo GT de máximo IoU ya está cogido, con otro GT libre > 0,5): 5 casos. Despreciable.
+  - **Revisión visual** (`figures/examples.png`, 6 escenas por fila, conf ≥ 0,25; muestra aleatoria, solo cualitativa):
+    - los FP de clasificación son a menudo Bus sobre camiones o Small car sobre Truck, que son ambiguos a esta resolución;
+    - entre los FP de fondo aparecen tejados sin anotar y bordes negros sin datos. Habría que revisar si faltan anotaciones (EXP-025).
+- **Conclusión, según la tabla de decisión del plan:**
+  - "El fondo aparece pronto en Building": **no**; en Building dominan los FP de localización por granularidad. **Sí** en Truck y Small car.
+  - "Truck y Bus correctos aparecen tarde": **sí** en Truck (50 % de recall a conf 0,16); en Bus, la causa principal es la confusión de clase.
+  - "Las vistas únicas recuperan objetos exclusivos": **no** (0,3 %).
+  - "Duplicados entre las primeras": **no**.
+  - "Cajas cerca de IoU 0,5": solo en Small car.
+  - **Siguientes intervenciones:**
+    - (1) **consenso** de vistas (EXP-019/020, con α ≥ 1, no menor) y **rescoring** con k, confianza por vista, área relativa y solapamientos con otras clases (EXP-021), en CPU;
+    - (2) **negativos difíciles** de fondo para Truck/Small car (EXP-025), revisando anotaciones ausentes;
+    - (3) **clases raras y confusión Bus/Truck** (EXP-026, y EXP-027 si persiste);
+    - el NMS y la fusión de coordenadas no son prioritarios.
 
 ### EXP-015: muestreo de la RPN y de la cabeza por imagen (sobre EXP-010 + NMS 0,5)
 - **Fecha:** 2026-12-17 · **Fase:** P9 · **Base:** EXP-010 evaluado con NMS 0,5 (`EXP-010_frcnn_anch16_nms05`, 50,99) · **Estado:** ejecutado y validado (1425855, L40S r2n10, 1 h 37 min, COMPLETED, exit 0, sin errores; smoke 1425854 OK). IC no calculado
@@ -525,6 +882,71 @@ Por ISS-004 y con autorización del usuario, se bajó con `scontrol update` el `
   - **Estimación lineal** (cota alta, porque incluye el arranque de los workers): unos 320 s/época a 800 y unos 390 s a 1024. A 1024 las 18 épocas podrían no caber en `max_hours` 1,9; si el tope actúa, EXP-011 tendrá menos épocas que EXP-009 y quedará anotado en `actual_epochs`.
 - **Cola (14/12, 00:14):** `standard-gpu-centos` está INACTIVE (solo r2n1). Con `--test-only`, EXP-009 en `standard-gpu` arrancaría el 15/12 a las 18:17 (peor caso) y el smoke en `debug-gpu` hoy a las 03:27.
 
+### CHG-025: minería de negativos difíciles (`tools/hard_negatives.py`, `predict.py --split train`, `exp025`) (2026-12-21)
+- `predict.py --split train`: predice los 6838 tiles de train y guarda `preds/<run>_train.npz`, sin métricas ni submission (ISS-009).
+- `tools/hard_negatives.py` (CPU):
+  - cuenta los FP de fondo de las clases pedidas (por defecto Truck y Building, conf ≥ 0,25, IoU < 0,1 con toda caja real, `det_metrics._iou_matrix`);
+  - selecciona el `--top-frac` de tiles por suma de scores y les da `--copies` copias extra;
+  - crea `cache/yolo/images/train_hn/` y `labels/train_hn/` (symlinks; las copias se llaman `<stem>__hnK`) y `cache/yolo/xview_det_hn.yaml`. Así no se toca `train/` ni su caché de etiquetas de Ultralytics;
+  - escribe `experiments/hard_negatives/<base>.json`: selección, FP por clase y la misma tasa en val, para medir el sesgo de predecir sobre train.
+- `sweep.py`: `exp025` (base EXP-030 con `data='xview_det_hn.yaml'`).
+
+### CHG-024: soporte de RT-DETR en `train_det.py`, `sweep.py` y pesos (2026-12-21)
+- `train_det._ul_class(name)`: elige `ultralytics.RTDETR` si el modelo o la ruta de los pesos contiene `rtdetr`, y `YOLO` en otro caso. Lo usan `train_yolo` y `predict_yolo` (y, por tanto, `predict.py`).
+  - Motivo: RT-DETR no usa NMS y tiene su propio predictor y validador. Cargado con `YOLO()`, se aplicaría el posprocesado de YOLO a las salidas del decoder.
+  - Los runs YOLO no cambian.
+- `sweep.py`: `smoke_rtdetr` (5 % de train, 2 épocas, 1024) y `exp035`.
+- `cache/weights/rtdetr-l.pt` (63 MB), descargado con `tools/fetch_weights.py rtdetr-l.pt` en el nodo de acceso (solo descarga).
+
+### CHG-023: `sweep.py` y pesos para EXP-033/034 (2026-12-21)
+- `exp033` (YOLO11l a 1024 con giros, batch 8, `time` 3,4), `exp030s1` y `exp032s1` (semilla 1).
+- `cache/weights/yolo11l.pt` (49 MB), descargado con `tools/fetch_weights.py yolo11l.pt` en el nodo de acceso.
+
+### CHG-022: giros de 90° para YOLO (`train_det.RandomTranspose`) (2026-12-19)
+- **Qué:**
+  - nueva clave `yolo_transpose` (p, por defecto 0, así que los runs anteriores no cambian);
+  - `train_yolo` añade, al final de las transformaciones de entrenamiento de Ultralytics, una transposición aleatoria (intercambia x e y en la imagen, las cajas, los segmentos y los puntos clave).
+  - Se engancha sustituyendo `ultralytics.data.dataset.v8_transforms`, que también se reconstruye en `close_mosaic`. Val y predicción no la usan.
+- **Por qué:**
+  - los volteos `fliplr` y `flipud` (0,5, ya por defecto) solo dan los 4 elementos de D4 que conservan los ejes;
+  - con la transposición se obtiene el grupo completo, es decir, giros aleatorios de 90°, el análogo de `rot90` en Faster R-CNN (EXP-017b: +2,39 pp a 36 épocas);
+  - `degrees` de Ultralytics rota en continuo y agranda las cajas alineadas a los ejes.
+  - Fundamento: heurística de aumento para vista cenital, sin cita verificada (como en EXP-017).
+- **Comprobado** en el nodo de acceso con datos sintéticos: con un rectángulo en x 10–40, y 60–70, tras transponer el contenido queda en x 60–70, y 10–40, y la caja coincide, tanto en xyxy absoluto como en xywh normalizado. El parche se aplica y se deshace.
+- **Smoke `smoke_rot90`** (1428401, `debug-gpu`, COMPLETED en 1 min 17 s, exit 0): sin errores en el entrenamiento ni en `close_mosaic`. En `runs/SMOKE_yolo11n_rot90/train_batch0.jpg` las cajas siguen a los objetos, y en algunos tiles el relleno negro aparece transpuesto (a la derecha en vez de abajo), así que la transformación actúa.
+
+### CHG-021: `sweep.py`, EXP-030 (2026-12-19)
+- **`exp030`:** YOLO11m a 1024, sin caché en RAM y con `time` 2,6.
+- **Error evitado:** se definió también `exp031` (`flipud` 0,5, como análogo en YOLO de los giros de EXP-017b) y se envió (1428368). Al revisar la configuración resuelta se vio que `flipud` 0,5 **ya es el valor por defecto** del proyecto (`train_det.DEFAULT_CFG`, desde la entrega 1), así que el run habría repetido EXP-002.
+  - Se canceló a los 6 s, antes de entrenar, y se quitó la definición.
+  - YOLO ya entrena con volteos horizontales y verticales, que incluyen el giro de 180°. Los giros de 90° no tienen equivalente directo en Ultralytics: `degrees` es una rotación continua.
+
+### CHG-020: herramientas de la entrega 3 (2026-12-19)
+- **`fusion.group_features` y `fusion.cut`:** todos los grupos de `fuse()` antes del corte, con la suma de miembros, el máximo por vista y la IoU media entre las mejores cajas de cada vista. Puntuando con Σ/8 y aplicando `cut` se reproduce `fuse()` (comprobado en 4 imágenes y en val completo).
+- **`tools/exp019.py`** (EXP-019/020): variantes de puntuación con los grupos fijos, CV de 2 particiones por escena (las de EXP-014) y npz para `compare.py`.
+- **`tools/exp021.py`** (EXP-021), rescoring con LightGBM:
+  - 3 conjuntos acumulativos de características;
+  - 5 particiones por escena con parada temprana dentro del entrenamiento;
+  - monotonía en la confianza del detector y desempate por la del control;
+  - métrica principal: Δ medio por partición.
+  - Motivo de esto último: al mezclar en un ranking las predicciones fuera de muestra de 5 modelos con calibraciones distintas, se reordenan detecciones entre escenas. En la prueba con 100 tiles, el conjunto 1 daba −1,95 pp agregado y 0,00 por partición.
+- **`tools/exp022.py`** (EXP-022): cobertura por objeto de dos modelos a igual presupuesto de cajas.
+- **`sweep.py`:** `exp005` (YOLO11s a 1024, sin caché en RAM) y `exp017b`/`exp017c` (36 épocas con y sin giros; `max_hours` 2,6).
+- **`requirements.txt`:** `lightgbm==4.7.0`, instalado en el venv desde el nodo de acceso (`TMPDIR` en SCRATCH, `pip cache purge`).
+- **Autorización:** desde el 2026-12-19, el usuario permite lanzar los experimentos del plan de la entrega 3 sin pedir permiso por cada trabajo.
+
+### CHG-019: `tools/exp018.py` y `fusion.fuse_groups` (2026-12-19)
+- **`fusion.fuse_groups`:** la misma fusión que `fuse()` con pesos iguales (TTA), pero devuelve además, por caja fusionada, k (vistas distintas), n (miembros) y la confianza media por vista, y para cada miembro, la caja fusionada a la que va.
+  - Comprobada idéntica a `fuse()` en 5 imágenes reales (etiquetas iguales, scores y cajas `allclose`) y en val completo (mismo mAP y mismo número de detecciones).
+  - Los miembros sin asignar son los de grupos con Σ/8 < 0,001, que se descartan.
+- **`tools/exp018.py`:** diagnóstico de EXP-018 (ranking, taxonomía TIDE [R14], impacto reevaluando desde cero, auditoría de la TTA y figuras). Admite `--stems` y `--limit` para ejecutarse por partes en `debug`. El mAP de su emparejamiento se compara con `det_metrics` mediante un `assert`.
+
+### CHG-018: predicciones por vista de la TTA y tiempo de inferencia (2026-12-19)
+- **`tv_detectors.predict(..., views_out=None)`:** con TTA, rellena `{tile: (cajas, scores, etiquetas, vista)}` con las detecciones de cada una de las 8 vistas **antes** de fusionar, ya devueltas al marco del tile. Cada vista ya trae su propio NMS, conf 0,001 y máximo de 1500.
+- **`predict.py --save-views`:** guarda `preds/<run>_<tag>_views_<split>.npz` (formato de `save_dets` más un array `view`, índice de `fusion.VIEWS`). Mide además los ms/tile, con la carga del modelo y de los datos incluida, y la GPU, y los escribe en `experiments/infer/<run>_<tag>_val.json`.
+- **Comprobado en el nodo de acceso:** ida y vuelta de `save_view_dets` con datos sintéticos (tiles vacíos incluidos). Sin efecto en las detecciones fusionadas.
+- Para EXP-018 (auditoría de TTA) y EXP-019/020 (fusión), que así se pueden hacer en CPU sin repetir la inferencia.
+
 ### CHG-017: informe y slides de la entrega 2 y notebook `xview_detection_d2.ipynb` (2026-12-18)
 - **Pipeline del informe:**
   - `plot_utils.run_rows()` junta las filas de `experiments.csv` y pseudo-filas de `experiments/infer/*_val.json`. Así, las variantes de inferencia (NMS, TTA) y los ensembles entran en tablas y figuras sin reentrenar. Cada variante copia la fila de su run base y sobrescribe `variant` y las métricas.
@@ -630,12 +1052,22 @@ Probablemente Codabench usa el mismo código. Por eso `to_submission` escribe si
   3. Dejarlo así y declarar la comparación confundida en el informe.
 - **Decisión del usuario (2026-11-24):** opción 1, aplicada en CHG-010.
 
+### ISS-009: `predict.py --split train` caía en el código de la submission · resuelta (CHG-025)
+- **Qué pasó** (2026-12-21, trabajo 1431990, FAILED tras 2 min 40 s):
+  - `--split train` guardó bien `preds/EXP-030_yolo11m_1024_train.npz` (6838 tiles, 20,6 ms/tile en A100);
+  - después siguió por la rama de test y escribió `submissions/EXP-030/prediction.zip` con predicciones de **train**;
+  - la comprobación de formato (`filename` empieza por `xview_test/`) lo paró con `AssertionError`, y la cadena de EXP-025 quedó en *DependencyNeverSatisfied*.
+- **Arreglo:**
+  - `predict.py` termina justo después de guardar el npz cuando el split es train;
+  - se borró `submissions/EXP-030/` (no válido; nunca se subió);
+  - se cancelaron 1431991/1431992 y se relanzó la cadena desde la selección: 1431993 → 1431994. El npz de train ya era válido.
+
 ### ISS-008: `load_dets` descomprimía el npz entero una vez por imagen · resuelta (CHG-016)
 - **Qué pasó:** `xview_det.load_dets` leía `z['image']`, `z['boxes']`… dentro del bucle de imágenes; en un `NpzFile` cada acceso descomprime el array completo. Con 768 imágenes y unas 0,5 M detecciones tardaba minutos (en el nodo de acceso agotó un `timeout` de 120 s, 2026-12-17).
 - **Efecto:** solo tiempo de CPU (también en `compare.py`, `infer_sweep.py` y `class_thresholds.py`; probablemente contribuyó a ISS-007). Los resultados no cambian.
 - **Solución:** leer cada array una vez y repartir por imagen con un `argsort` estable. Comprobado: mismas detecciones y en el mismo orden que antes; la carga pasa a 0,2 s.
 
-### ISS-007: `compare.py` SSD300 vs RetinaNet no cabe en 30 min · mitigada (2026-12-14)
+### ISS-007: `compare.py` SSD300 vs RetinaNet no cabe en 30 min · resuelta (2026-12-19: con 59 min, 33 min; ver DEC-011)
 - **Qué pasó:** el trabajo 1399468 agotó su `--time` de 30 min sin escribir resultado.
 - **Por qué:** cada uno de esos runs exporta unas 1,15 M detecciones (SSD llega al tope de 1500 en todas las imágenes), más del doble que YOLO (unas 0,5 M). El bootstrap (500 réplicas) recalcula la curva PR sobre todas ellas; con YOLO ya tardó 14,5 min.
 - **Opciones:** repetir con `--time 0:59` (máximo de `debug`), con `--n-boot 200` o con `--conf 0.01` (recorta la cola de baja confianza, con efecto mínimo en el AP, según EXP-008). La diferencia (+15,9 pp) es tan grande que el IC no cambiará la conclusión.
@@ -650,6 +1082,20 @@ Probablemente Codabench usa el mismo código. Por eso `to_submission` escribe si
 - **Por qué:** el mAP@50 premia exportar muchas detecciones de baja confianza, porque solo añaden cola a la curva PR [R6]. Mean Precision y Mean Accuracy, en cambio, cuentan todas las exportadas como FP o TP, así que bajan.
 - **Coste:** segundos (filtrado de `Records`).
 - **Éxito:** un `conf` que mantenga el mAP@50 a < 0,2 pp del máximo y mejore las otras tres.
+
+### IDEA-007: RT-DETR-L a 1024 con giros, para la diversidad del ensemble · prioridad media (2026-12-21)
+- **Estado:** en prueba → EXP-035 (sin giros, por EXP-034).
+- **Qué:** detector con transformer, sin anclas ni NMS (Ultralytics `rtdetr-l.pt`).
+- **Por qué:** el ensemble gana sobre todo con modelos que se equivocan distinto (EXP-022, EXP-029). Un detector con predicción por conjuntos aporta errores menos correlacionados con YOLO y Faster R-CNN [R16].
+- **Coste y riesgo:** parecido a EXP-033, más la descarga de pesos y un smoke test. Los DETR suelen ser más débiles en objetos pequeños y aquí hay tiles con más de 1000 objetos (límite de consultas: 300 por defecto).
+- **Éxito:** IC > 0 del ensemble de 4 + RT-DETR frente al de 4, aunque solo no gane a YOLO.
+
+### IDEA-008: negativos difíciles para Truck y Building (EXP-025 del plan) · prioridad media (2026-12-21)
+- **Estado:** en prueba → EXP-025 (base EXP-030, sin giros, por EXP-034).
+- **Qué:** sobremuestrear en el entrenamiento los tiles con más falsos positivos de fondo del modelo base (EXP-032), calculados en train con validación cruzada o con predicciones de train.
+- **Por qué:** EXP-018 mide que quitar los FP de fondo subiría Truck +23,7 pp, el error dominante de la clase más débil. Es heurística de *hard example mining*, sin cita verificada todavía.
+- **Coste:** 2,6 h de GPU más el código del muestreador (Ultralytics no tiene pesos por imagen; habría que duplicar entradas en la lista de train).
+- **Éxito:** AP de Truck +2 pp, con un IC del mAP que no baje de −0,3.
 
 ### IDEA-006: mejorar las cuatro métricas a la vez (entrega 3) · prioridad alta
 - **Qué:** el análisis completo de EXP-018 (tipos de FP, supresión entre clases, umbral global y por clase con CV por escenas de EXP-014) y técnicas que mejoren la ordenación: más épocas con giros (EXP-017 seguía subiendo), ensemble (IDEA-004).
@@ -814,6 +1260,31 @@ Por ISS-004 (cola de standard-gpu estimada hasta el 5/12), el usuario elige enco
 - Referencias renumeradas: [2] SSD, [8] Faster R-CNN, [9] Fast R-CNN, [10] WBF.
 - `make bundle D=02`: 0 errores, ~1717 palabras (~6,0 páginas estimadas), 10 frames y 10,5 min de notas.
 
+### DEC-011: alcance y protocolo de la entrega 3 (2026-12-19)
+**Enunciado:** "Conduct all previously planned experiments and tests that could not be completed in earlier phases, refining the final model". Abre el 22/12/2026 y cierra el **5/7/2027**. El usuario aporta un plan detallado (§1–§5): inventario de pendientes, protocolo, diagnóstico EXP-018, refinamiento EXP-019..027 y selección EXP-028.
+**Decisiones:**
+- **Inventario:** `experiments/experimentos.csv`, una fila por prueba con las columnas del plan (`id, fase, fuente_original, hipotesis, control, variante, estado, configuracion, particion, semilla, resultados, decision`). Es distinto de `experiments/experiments.csv`, el registro de runs que escribe `train_det.py`.
+- **Identificadores:** se conservan los originales (EXP-003/004/005, EXP-008, EXP-014, EXP-017, EXP-018, ISS-007, IDEA-003/004). Las comprobaciones de protocolo van como CHK-0N y las propuestas nuevas, como EXP-019..028.
+- **Prioridad:** primero las pruebas recuperadas; si faltan recursos, se recortan las extensiones nuevas.
+- **Protocolo:** el mismo split por escena (DEC-002, ya agrupado por escena), las mismas métricas y el mismo evaluador. El mAP@50 de val decide; se añaden AP, precisión y recall por clase, cajas por tile y ms/tile. Codabench solo comprueba la configuración elegida.
+- **Discrepancias detectadas en el plan:**
+  - Variante A de EXP-019 ("suma de confianzas / 8"): `fusion.fuse` suma **todas** las cajas del grupo, aunque una vista aporte varias, y recorta a 1. "Una contribución por vista" es un cambio respecto al histórico, así que A se mide en sus dos versiones.
+  - EXP-021 necesita LightGBM, que no está en `requirements.txt`.
+
+**Primer lote (2026-12-19), autorizado por el usuario. Todos COMPLETED, exit 0:**
+- **CHK-01** (1428038, `debug-gpu`, A100, 25 s): YOLO11s repredicho en val con sus pesos da mAP@50 **49,53** (histórico 49,52) y 498 812 detecciones (histórico 498 850). Reproducido; la diferencia es compatible con fp16. 21,7 ms/tile.
+- **Predicciones por vista del modelo final** (1428037, `debug-gpu`, A100, 2 min 33 s; CHG-018): val mAP@50 **53,90**, 728 712 detecciones, 181 ms/tile con TTA.
+  - `preds/EXP-010_frcnn_anch16_nms05_tta_e3_views_val.npz`: 4 297 057 detecciones en las 8 vistas, de 521 k a 553 k por vista.
+  - La vista 0 (identidad) da exactamente las 522 438 detecciones del modelo sin TTA: comprobación de coherencia.
+- **IC que faltaban** (`tools/compare.py`, conf 0,01, 500 réplicas; frente a `EXP-010_frcnn_anch16_nms05`):
+  - EXP-015 (muestreo): +0,51 pp, IC [−0,43; +1,40] → no concluyente;
+  - EXP-016 (anclas 16 + 1024): −0,45 pp, IC [−1,34; +0,72] → no concluyente;
+  - EXP-017 (giros): +0,57 pp, IC [−0,20; +1,35], P(Δ ≤ 0) = 0,06 → no concluyente, pero es el más cercano a mejorar (→ EXP-017b, más épocas).
+- **ISS-007** (`debug`, 59 min de límite):
+  - SSD → RetinaNet: +15,95 pp, IC [+13,72; +18,30] (33 min);
+  - RetinaNet → YOLO11n: +13,46 pp, IC [+9,96; +16,54] (21 min).
+  - El orden de la fase 1 es significativo.
+
 ## Referencias externas
 
 - [R1] Lam, D. et al. (2018). *xView: Objects in Context in Overhead Imagery*. arXiv:1802.07856.
@@ -829,6 +1300,10 @@ Por ISS-004 (cola de standard-gpu estimada hasta el 5/12), el usuario elige enco
 - [R11] Lipton, Z. C., Elkan, C., Narayanaswamy, B. (2014). *Optimal Thresholding of Classifiers to Maximize F1 Measure*. ECML PKDD.
 - [R13] Girshick, R. (2015). *Fast R-CNN*. ICCV.
 - [R12] Solovyev, R., Wang, W., Gabruseva, T. (2021). *Weighted boxes fusion: Ensembling boxes from different object detection models*. Image and Vision Computing, 107.
+- [R14] Bolya, D., Foley, S., Hays, J., Hoffman, J. (2020). *TIDE: A General Toolbox for Identifying Object Detection Errors*. ECCV. Tipos de error (clasificación, localización, ambos, duplicado, fondo, omitido) con umbrales t_f y t_b.
+- [R15] Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., Liu, T.-Y. (2017). *LightGBM: A Highly Efficient Gradient Boosting Decision Tree*. NeurIPS. Gradient boosting con histogramas; se usa como clasificador TP/FP en el rescoring (EXP-021).
+- [R16] Zhao, Y., Lv, W., Xu, S., Wei, J., Wang, G., Dang, Q., Liu, Y., Chen, J. (2024). *DETRs Beat YOLOs on Real-time Object Detection* (RT-DETR). CVPR.
+- [R17] Shrivastava, A., Gupta, A., Girshick, R. (2016). *Training Region-based Object Detectors with Online Hard Example Mining* (OHEM). CVPR.
 
 ---
 

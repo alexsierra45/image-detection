@@ -1,0 +1,177 @@
+{
+ "row": {
+  "id": "SMOKE_yolo11n_rot90",
+  "exp_id": "SMOKE",
+  "phase": "P0",
+  "change": "smoke test de la transposici\u00f3n (5 % train, 2 \u00e9pocas)",
+  "family": "yolo",
+  "model": "yolo11n",
+  "pretrained": true,
+  "imgsz": 640,
+  "epochs": 2,
+  "actual_epochs": 2,
+  "best_epoch": 1,
+  "mAP50": 0.05948,
+  "mean_accuracy": 0.02435,
+  "mean_precision": 0.01734,
+  "mean_recall": 0.25053,
+  "AP_Small car": 0.08244,
+  "AP_Bus": 0.0,
+  "AP_Truck": 0.00036,
+  "AP_Building": 0.15511,
+  "ul_mAP50": 0.06062,
+  "ul_mAP50_95": 0.01888,
+  "n_det": 1152000,
+  "infer_conf": 0.001,
+  "infer_max_det": 1500,
+  "time_train_s": 58,
+  "s_per_epoch": 28.8,
+  "time_pred_s": 7,
+  "gpu": "NVIDIA L40S",
+  "job": "1428401",
+  "notes": "",
+  "config": "{\"batch\": 16, \"data\": \"xview_det.yaml\", \"epochs\": 2, \"family\": \"yolo\", \"fraction\": 0.05, \"imgsz\": 640, \"infer\": {\"augment\": false, \"conf\": 0.001, \"iou\": 0.7, \"max_det\": 1500}, \"model\": \"yolo11n\", \"pretrained\": true, \"seed\": 0, \"tv_args\": {\"anchor_scales\": null, \"eval_every\": 2, \"lr\": 0.01, \"max_hours\": null, \"min_size\": null, \"momentum\": 0.9, \"warmup_iters\": 1000, \"weight_decay\": 0.0001, \"workers\": 10}, \"yolo_args\": {\"cache\": false, \"close_mosaic\": 10, \"cos_lr\": false, \"flipud\": 0.5, \"optimizer\": \"auto\", \"patience\": 100, \"time\": null, \"workers\": 4}, \"yolo_transpose\": 0.5}"
+ },
+ "config": {
+  "family": "yolo",
+  "model": "yolo11n",
+  "pretrained": true,
+  "imgsz": 640,
+  "epochs": 2,
+  "batch": 16,
+  "seed": 0,
+  "fraction": 0.05,
+  "data": "xview_det.yaml",
+  "yolo_args": {
+   "optimizer": "auto",
+   "cos_lr": false,
+   "close_mosaic": 10,
+   "patience": 100,
+   "flipud": 0.5,
+   "workers": 4,
+   "cache": false,
+   "time": null
+  },
+  "yolo_transpose": 0.5,
+  "tv_args": {
+   "lr": 0.01,
+   "momentum": 0.9,
+   "weight_decay": 0.0001,
+   "warmup_iters": 1000,
+   "workers": 10,
+   "min_size": null,
+   "anchor_scales": null,
+   "eval_every": 2,
+   "max_hours": null
+  },
+  "infer": {
+   "conf": 0.001,
+   "iou": 0.7,
+   "max_det": 1500,
+   "augment": false
+  }
+ },
+ "metrics": {
+  "AP_Small car": 0.08243695138547269,
+  "recall_Small car": 0.5964752028370318,
+  "precision_Small car": 0.024295068764170848,
+  "AP_Bus": 0.0,
+  "recall_Bus": 0.0,
+  "precision_Bus": 0.0,
+  "AP_Truck": 0.0003607519513477055,
+  "recall_Truck": 0.003686635944700461,
+  "precision_Truck": 0.037383177570093455,
+  "AP_Building": 0.15511452512950794,
+  "recall_Building": 0.6524854623897955,
+  "precision_Building": 0.02502615284774654,
+  "mAP50": 0.05947805711658208,
+  "mean_accuracy": 0.024347004405135795,
+  "mean_precision": 0.017340879836402166,
+  "mean_recall": 0.25052946023430556,
+  "n_det": 1152000,
+  "n_gt": 46949,
+  "confusion": [
+   [
+    0,
+    445823,
+    16,
+    103,
+    677561
+   ],
+   [
+    7510,
+    11101,
+    0,
+    0,
+    0
+   ],
+   [
+    598,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1081,
+    0,
+    0,
+    4,
+    0
+   ],
+   [
+    9263,
+    0,
+    0,
+    0,
+    17392
+   ]
+  ]
+ },
+ "history": [
+  {
+   "epoch": 1.0,
+   "time": 13.5103,
+   "train/box_loss": 2.52326,
+   "train/cls_loss": 3.6067,
+   "train/dfl_loss": 1.78117,
+   "metrics/precision(B)": 0.40993,
+   "metrics/recall(B)": 0.1191,
+   "metrics/mAP50(B)": 0.06062,
+   "metrics/mAP50-95(B)": 0.01888,
+   "val/box_loss": 2.47906,
+   "val/cls_loss": 6.41545,
+   "val/dfl_loss": 1.58984,
+   "lr/pg0": 0.00119318,
+   "lr/pg1": 0.00119318,
+   "lr/pg2": 0.00119318
+  },
+  {
+   "epoch": 2.0,
+   "time": 23.8106,
+   "train/box_loss": 2.35213,
+   "train/cls_loss": 2.19186,
+   "train/dfl_loss": 1.56548,
+   "metrics/precision(B)": 0.07414,
+   "metrics/recall(B)": 0.28067,
+   "metrics/mAP50(B)": 0.05602,
+   "metrics/mAP50-95(B)": 0.01758,
+   "val/box_loss": 2.41546,
+   "val/cls_loss": 10.0452,
+   "val/dfl_loss": 1.5332,
+   "lr/pg0": 0.00063125,
+   "lr/pg1": 0.00063125,
+   "lr/pg2": 0.00063125
+  }
+ ],
+ "slurm": {
+  "SLURM_JOB_ID": "1428401",
+  "SLURM_JOB_NAME": "SMOKE-rot90",
+  "SLURM_JOB_PARTITION": "debug-gpu",
+  "SLURM_JOB_GPUS": "2",
+  "SLURM_CPUS_PER_TASK": "12",
+  "host": "r2n8.hpc.lan",
+  "gpu": "NVIDIA L40S"
+ },
+ "weights": "/media/beegfs/home/y404/y404034/image-detection/experiments/runs/SMOKE_yolo11n_rot90/weights/best.pt"
+}

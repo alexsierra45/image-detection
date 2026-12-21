@@ -1,0 +1,20 @@
+{
+ "run_id": "EXP-017b_frcnn_rot90_36ep",
+ "infer": {
+  "conf": 0.001,
+  "iou": 0.5,
+  "max_det": 1500,
+  "augment": false
+ },
+ "ms_per_tile": 30.693406239151955,
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "mAP50": 0.5253040621575908,
+ "mean_accuracy": 0.08724128843517681,
+ "mean_precision": 0.051992805947934206,
+ "mean_recall": 0.7214427168664738,
+ "n_det": 485248,
+ "AP_Small car": 0.7660416059382301,
+ "AP_Bus": 0.5323751841850107,
+ "AP_Truck": 0.1653425738712231,
+ "AP_Building": 0.6374568846358993
+}

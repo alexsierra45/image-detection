@@ -1,0 +1,437 @@
+{
+ "mAP50": 0.5389671077531035,
+ "n_det": 728712,
+ "ranking": {
+  "Small car": {
+   "n_gt": 18611,
+   "n_det": 192074,
+   "AP": 0.7891273245435395,
+   "max_recall": 0.946375799258503,
+   "ops": {
+    "0.001": {
+     "n_det": 192074,
+     "recall": 0.946375799258503,
+     "precision": 0.09169903266449389
+    },
+    "0.25": {
+     "n_det": 21765,
+     "recall": 0.8356885712750524,
+     "precision": 0.714587640707558
+    },
+    "0.4": {
+     "n_det": 18122,
+     "recall": 0.7656762129923164,
+     "precision": 0.7863370488908509
+    }
+   },
+   "to_recall": {
+    "0.5": {
+     "rank": 10586,
+     "conf": 0.7203346490859985,
+     "n_fp": 1280,
+     "fp_by_type": {
+      "duplicate": 0,
+      "classification": 101,
+      "localisation": 460,
+      "combined": 17,
+      "background": 702
+     }
+    },
+    "0.75": {
+     "rank": 17499,
+     "conf": 0.4281715452671051,
+     "n_fp": 3540,
+     "fp_by_type": {
+      "duplicate": 15,
+      "classification": 255,
+      "localisation": 1073,
+      "combined": 55,
+      "background": 2142
+     }
+    },
+    "0.9": {
+     "rank": 31665,
+     "conf": 0.08666020631790161,
+     "n_fp": 14915,
+     "fp_by_type": {
+      "duplicate": 1151,
+      "classification": 643,
+      "localisation": 3902,
+      "combined": 352,
+      "background": 8867
+     }
+    }
+   }
+  },
+  "Bus": {
+   "n_gt": 598,
+   "n_det": 30436,
+   "AP": 0.5277169585105882,
+   "max_recall": 0.9481605351170569,
+   "ops": {
+    "0.001": {
+     "n_det": 30436,
+     "recall": 0.9481605351170569,
+     "precision": 0.018629254829806808
+    },
+    "0.25": {
+     "n_det": 890,
+     "recall": 0.6254180602006689,
+     "precision": 0.4202247191011236
+    },
+    "0.4": {
+     "n_det": 542,
+     "recall": 0.5167224080267558,
+     "precision": 0.5701107011070111
+    }
+   },
+   "to_recall": {
+    "0.5": {
+     "rank": 491,
+     "conf": 0.42704758048057556,
+     "n_fp": 192,
+     "fp_by_type": {
+      "duplicate": 0,
+      "classification": 105,
+      "localisation": 5,
+      "combined": 6,
+      "background": 76
+     }
+    },
+    "0.75": {
+     "rank": 1800,
+     "conf": 0.10682294517755508,
+     "n_fp": 1351,
+     "fp_by_type": {
+      "duplicate": 2,
+      "classification": 542,
+      "localisation": 30,
+      "combined": 65,
+      "background": 712
+     }
+    },
+    "0.9": {
+     "rank": 9486,
+     "conf": 0.008392412215471268,
+     "n_fp": 8947,
+     "fp_by_type": {
+      "duplicate": 37,
+      "classification": 3527,
+      "localisation": 171,
+      "combined": 578,
+      "background": 4634
+     }
+    }
+   }
+  },
+  "Truck": {
+   "n_gt": 1085,
+   "n_det": 82973,
+   "AP": 0.17577964698051315,
+   "max_recall": 0.9023041474654377,
+   "ops": {
+    "0.001": {
+     "n_det": 82973,
+     "recall": 0.9023041474654377,
+     "precision": 0.011799018957974281
+    },
+    "0.25": {
+     "n_det": 1950,
+     "recall": 0.4,
+     "precision": 0.22256410256410256
+    },
+    "0.4": {
+     "n_det": 1012,
+     "recall": 0.25069124423963135,
+     "precision": 0.26877470355731226
+    }
+   },
+   "to_recall": {
+    "0.5": {
+     "rank": 3204,
+     "conf": 0.16093093156814575,
+     "n_fp": 2661,
+     "fp_by_type": {
+      "duplicate": 6,
+      "classification": 573,
+      "localisation": 104,
+      "combined": 141,
+      "background": 1837
+     }
+    },
+    "0.75": {
+     "rank": 14854,
+     "conf": 0.021970640867948532,
+     "n_fp": 14040,
+     "fp_by_type": {
+      "duplicate": 115,
+      "classification": 3689,
+      "localisation": 677,
+      "combined": 1018,
+      "background": 8541
+     }
+    },
+    "0.9": {
+     "rank": 75596,
+     "conf": 0.0012625623494386673,
+     "n_fp": 74619,
+     "fp_by_type": {
+      "duplicate": 418,
+      "classification": 16552,
+      "localisation": 2962,
+      "combined": 10130,
+      "background": 44557
+     }
+    }
+   }
+  },
+  "Building": {
+   "n_gt": 26655,
+   "n_det": 423229,
+   "AP": 0.6632445009777734,
+   "max_recall": 0.937947852185331,
+   "ops": {
+    "0.001": {
+     "n_det": 423229,
+     "recall": 0.937947852185331,
+     "precision": 0.05907203901433975
+    },
+    "0.25": {
+     "n_det": 40662,
+     "recall": 0.7639092102794973,
+     "precision": 0.5007623825684915
+    },
+    "0.4": {
+     "n_det": 29192,
+     "recall": 0.6730444569499155,
+     "precision": 0.6145519320361743
+    }
+   },
+   "to_recall": {
+    "0.5": {
+     "rank": 17869,
+     "conf": 0.6394511461257935,
+     "n_fp": 4541,
+     "fp_by_type": {
+      "duplicate": 23,
+      "classification": 6,
+      "localisation": 2965,
+      "combined": 5,
+      "background": 1542
+     }
+    },
+    "0.75": {
+     "rank": 38261,
+     "conf": 0.2747747004032135,
+     "n_fp": 18269,
+     "fp_by_type": {
+      "duplicate": 768,
+      "classification": 28,
+      "localisation": 11188,
+      "combined": 32,
+      "background": 6253
+     }
+    },
+    "0.9": {
+     "rank": 115209,
+     "conf": 0.037900447845458984,
+     "n_fp": 91219,
+     "fp_by_type": {
+      "duplicate": 5714,
+      "classification": 257,
+      "localisation": 51750,
+      "combined": 288,
+      "background": 33210
+     }
+    }
+   }
+  }
+ },
+ "errors": {
+  "fp": {
+   "0.001": {
+    "Small car": {
+     "tp": 17613,
+     "duplicate": 9945,
+     "classification": 4154,
+     "localisation": 40631,
+     "combined": 5032,
+     "background": 114699
+    },
+    "Bus": {
+     "tp": 567,
+     "duplicate": 113,
+     "classification": 11155,
+     "localisation": 600,
+     "combined": 3139,
+     "background": 14862
+    },
+    "Truck": {
+     "tp": 979,
+     "duplicate": 441,
+     "classification": 17375,
+     "localisation": 3171,
+     "combined": 11439,
+     "background": 49568
+    },
+    "Building": {
+     "tp": 25001,
+     "duplicate": 12078,
+     "classification": 10569,
+     "localisation": 168348,
+     "combined": 4943,
+     "background": 202290
+    }
+   },
+   "0.25": {
+    "Small car": {
+     "tp": 15553,
+     "duplicate": 171,
+     "classification": 398,
+     "localisation": 1651,
+     "combined": 112,
+     "background": 3880
+    },
+    "Bus": {
+     "tp": 374,
+     "duplicate": 0,
+     "classification": 235,
+     "localisation": 11,
+     "combined": 20,
+     "background": 250
+    },
+    "Truck": {
+     "tp": 434,
+     "duplicate": 1,
+     "classification": 273,
+     "localisation": 62,
+     "combined": 65,
+     "background": 1115
+    },
+    "Building": {
+     "tp": 20362,
+     "duplicate": 943,
+     "classification": 37,
+     "localisation": 12368,
+     "combined": 37,
+     "background": 6915
+    }
+   },
+   "0.4": {
+    "Small car": {
+     "tp": 14250,
+     "duplicate": 26,
+     "classification": 272,
+     "localisation": 1157,
+     "combined": 63,
+     "background": 2354
+    },
+    "Bus": {
+     "tp": 309,
+     "duplicate": 0,
+     "classification": 124,
+     "localisation": 6,
+     "combined": 8,
+     "background": 95
+    },
+    "Truck": {
+     "tp": 272,
+     "duplicate": 1,
+     "classification": 84,
+     "localisation": 29,
+     "combined": 31,
+     "background": 595
+    },
+    "Building": {
+     "tp": 17940,
+     "duplicate": 240,
+     "classification": 19,
+     "localisation": 7148,
+     "combined": 16,
+     "background": 3829
+    }
+   }
+  },
+  "missed": {
+   "0.001": {
+    "Small car": {
+     "n_gt": 18611,
+     "other class": 110,
+     "poor localisation": 838,
+     "no detection": 50
+    },
+    "Bus": {
+     "n_gt": 598,
+     "other class": 20,
+     "poor localisation": 10,
+     "no detection": 1
+    },
+    "Truck": {
+     "n_gt": 1085,
+     "other class": 53,
+     "poor localisation": 28,
+     "no detection": 25
+    },
+    "Building": {
+     "n_gt": 26655,
+     "other class": 21,
+     "poor localisation": 1622,
+     "no detection": 11
+    }
+   },
+   "0.25": {
+    "Small car": {
+     "n_gt": 18611,
+     "other class": 143,
+     "poor localisation": 1371,
+     "no detection": 1544
+    },
+    "Bus": {
+     "n_gt": 598,
+     "other class": 119,
+     "poor localisation": 16,
+     "no detection": 89
+    },
+    "Truck": {
+     "n_gt": 1085,
+     "other class": 306,
+     "poor localisation": 53,
+     "no detection": 292
+    },
+    "Building": {
+     "n_gt": 26655,
+     "other class": 38,
+     "poor localisation": 4846,
+     "no detection": 1409
+    }
+   },
+   "0.4": {
+    "Small car": {
+     "n_gt": 18611,
+     "other class": 116,
+     "poor localisation": 1381,
+     "no detection": 2864
+    },
+    "Bus": {
+     "n_gt": 598,
+     "other class": 85,
+     "poor localisation": 18,
+     "no detection": 186
+    },
+    "Truck": {
+     "n_gt": 1085,
+     "other class": 248,
+     "poor localisation": 36,
+     "no detection": 529
+    },
+    "Building": {
+     "n_gt": 26655,
+     "other class": 27,
+     "poor localisation": 5689,
+     "no detection": 2999
+    }
+   }
+  },
+  "quirk": 5
+ }
+}

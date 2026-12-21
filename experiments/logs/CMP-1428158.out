@@ -1,0 +1,16 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r3n39.hpc.lan job=1428158 commit=a889124 start=2026-12-19T04:14:56+01:00
+cmd: python tools/compare.py ens_yolo_frcnn_tta ens_e23_A1 --conf 0.01
+mAP50           ens_yolo_frcnn_tta 0.5586 | ens_e23_A1 0.5590 | delta +0.0004
+mean_accuracy   ens_yolo_frcnn_tta 0.1531 | ens_e23_A1 0.1536 | delta +0.0005
+mean_precision  ens_yolo_frcnn_tta 0.1004 | ens_e23_A1 0.1007 | delta +0.0002
+mean_recall     ens_yolo_frcnn_tta 0.7020 | ens_e23_A1 0.7015 | delta -0.0006
+delta mAP50 +0.0004, IC95 [-0.0001, +0.0011], P(delta<=0) = 0.086 -> no concluyente
+end=2026-12-19T04:23:50+01:00 exit=0

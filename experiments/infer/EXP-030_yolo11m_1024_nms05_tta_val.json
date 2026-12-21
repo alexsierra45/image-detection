@@ -1,0 +1,20 @@
+{
+ "run_id": "EXP-030_yolo11m_1024",
+ "infer": {
+  "conf": 0.001,
+  "iou": 0.5,
+  "max_det": 1500,
+  "augment": true
+ },
+ "ms_per_tile": 42.70825845499834,
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "mAP50": 0.5514771945113308,
+ "mean_accuracy": 0.1008187409952344,
+ "mean_precision": 0.088871710718996,
+ "mean_recall": 0.6526778227212813,
+ "n_det": 429820,
+ "AP_Small car": 0.8152094542357153,
+ "AP_Bus": 0.5386160701848142,
+ "AP_Truck": 0.18295354637758676,
+ "AP_Building": 0.6691297072472067
+}

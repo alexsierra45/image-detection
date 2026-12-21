@@ -1,0 +1,28 @@
+{
+ "base": "EXP-010_frcnn_anch16_nms05",
+ "new": "EXP-015_frcnn_samp",
+ "conf": 0.01,
+ "max_det": null,
+ "base_metrics": {
+  "mAP50": 0.5072709474000259,
+  "mean_accuracy": 0.1663697729256607,
+  "mean_precision": 0.10814905125881524,
+  "mean_recall": 0.68351039588223
+ },
+ "new_metrics": {
+  "mAP50": 0.5123468805272701,
+  "mean_accuracy": 0.15599392793337138,
+  "mean_precision": 0.11235436562016872,
+  "mean_recall": 0.6879467775467105
+ },
+ "bootstrap": {
+  "delta": 0.005075933127244192,
+  "ci95": [
+   -0.004302233126218955,
+   0.013957365636763589
+  ],
+  "p_le_0": 0.144,
+  "n_boot": 500
+ },
+ "verdict": "no concluyente"
+}

@@ -1,0 +1,20 @@
+{
+ "run_id": "EXP-017b_frcnn_rot90_36ep",
+ "infer": {
+  "conf": 0.001,
+  "iou": 0.5,
+  "max_det": 1500,
+  "augment": true
+ },
+ "ms_per_tile": 175.03733094781637,
+ "gpu": "NVIDIA L40S",
+ "mAP50": 0.5531032056956804,
+ "mean_accuracy": 0.06966723360668695,
+ "mean_precision": 0.04148937680627458,
+ "mean_recall": 0.7455136655894523,
+ "n_det": 629761,
+ "AP_Small car": 0.7978932868587166,
+ "AP_Bus": 0.553797898917695,
+ "AP_Truck": 0.1836152757106302,
+ "AP_Building": 0.6771063612956794
+}

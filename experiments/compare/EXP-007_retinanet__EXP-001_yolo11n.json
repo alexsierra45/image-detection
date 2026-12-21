@@ -1,0 +1,28 @@
+{
+ "base": "EXP-007_retinanet",
+ "new": "EXP-001_yolo11n",
+ "conf": 0.01,
+ "max_det": null,
+ "base_metrics": {
+  "mAP50": 0.31900579055375444,
+  "mean_accuracy": 0.03245298348404507,
+  "mean_precision": 0.02766815274545643,
+  "mean_recall": 0.5478848789409982
+ },
+ "new_metrics": {
+  "mAP50": 0.45359776242035227,
+  "mean_accuracy": 0.13233026405132534,
+  "mean_precision": 0.1155046185127484,
+  "mean_recall": 0.5726241564692516
+ },
+ "bootstrap": {
+  "delta": 0.13459197186659783,
+  "ci95": [
+   0.09959345966581602,
+   0.16539227290190903
+  ],
+  "p_le_0": 0.0,
+  "n_boot": 500
+ },
+ "verdict": "mejora"
+}

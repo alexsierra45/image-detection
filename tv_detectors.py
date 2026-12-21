@@ -231,19 +231,21 @@ def train(run_id, cfg, run_dir):
     return best_path, history
 
 
-def predict(weights, cfg, files):
+def predict(weights, cfg, files, views_out=None):
+    """views_out (dict, TTA only): filled with {file: (boxes, scores, labels, view)} of every view BEFORE fusion,
+    boxes already mapped back to the original tile (entrega 3, EXP-019/020)."""
     dev = torch.device('cuda')
     model = build(cfg)
     model.load_state_dict(torch.load(weights, map_location='cpu'))
     model.to(dev)
     loader = _loader(files, None, False, cfg['batch'], cfg['tv_args']['workers'])
     if cfg['infer'].get('augment'):
-        return _detect_tta(model, loader, dev, cfg['infer'])
+        return _detect_tta(model, loader, dev, cfg['infer'], views_out)
     return _detect(model, loader, dev)
 
 
 @torch.no_grad()
-def _detect_tta(model, loader, dev, infer):
+def _detect_tta(model, loader, dev, infer, views_out=None):
     """IDEA-005 / CHG-016: the 8 D4 views (flips x 90 deg rotations), boxes mapped back and fused (fusion.fuse)."""
     from fusion import VIEWS, fuse, unview_boxes, view_image
     model.eval()
@@ -257,6 +259,10 @@ def _detect_tta(model, loader, dev, infer):
                 per[i][0].append(unview_boxes(o['boxes'].float(), view, x.shape[1], x.shape[2]))
                 per[i][1].append(o['scores'].float()); per[i][2].append(o['labels'])
         for f, (bl, sl, ll) in zip(fs, per):
+            if views_out is not None:
+                vi = torch.cat([torch.full((len(t),), k, dtype=torch.int8) for k, t in enumerate(sl)])
+                views_out[f] = (torch.cat(bl).cpu().numpy().astype(np.float64), torch.cat(sl).cpu().numpy().astype(np.float64),
+                                torch.cat(ll).cpu().numpy().astype(np.int64) - 1, vi.numpy())
             b, s, l = fuse(bl, sl, ll, [1.0] * len(VIEWS), infer.get('iou', 0.5), infer['max_det'], infer['conf'])
             dets[f] = (b.cpu().numpy().astype(np.float64), s.cpu().numpy().astype(np.float64), l.cpu().numpy().astype(np.int64) - 1)
     return dets

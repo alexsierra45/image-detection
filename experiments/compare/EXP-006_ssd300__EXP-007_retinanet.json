@@ -1,0 +1,28 @@
+{
+ "base": "EXP-006_ssd300",
+ "new": "EXP-007_retinanet",
+ "conf": 0.01,
+ "max_det": null,
+ "base_metrics": {
+  "mAP50": 0.1595464626490021,
+  "mean_accuracy": 0.02823169215200295,
+  "mean_precision": 0.07972560962346495,
+  "mean_recall": 0.28625768146235386
+ },
+ "new_metrics": {
+  "mAP50": 0.31900579055375444,
+  "mean_accuracy": 0.03245298348404507,
+  "mean_precision": 0.02766815274545643,
+  "mean_recall": 0.5478848789409982
+ },
+ "bootstrap": {
+  "delta": 0.15945932790475234,
+  "ci95": [
+   0.13719472620430637,
+   0.18302622593048992
+  ],
+  "p_le_0": 0.0,
+  "n_boot": 500
+ },
+ "verdict": "mejora"
+}

@@ -1,0 +1,20 @@
+{
+ "run_id": "EXP-005_yolo11s_1024",
+ "infer": {
+  "conf": 0.001,
+  "iou": 0.5,
+  "max_det": 1500,
+  "augment": true
+ },
+ "ms_per_tile": 26.897442837556202,
+ "gpu": "NVIDIA L40S",
+ "mAP50": 0.544071816913173,
+ "mean_accuracy": 0.098257968615014,
+ "mean_precision": 0.08421094451230045,
+ "mean_recall": 0.6499397358177882,
+ "n_det": 439945,
+ "AP_Small car": 0.8193501636666718,
+ "AP_Bus": 0.523885007966026,
+ "AP_Truck": 0.17731718754286513,
+ "AP_Building": 0.6557349084771289
+}

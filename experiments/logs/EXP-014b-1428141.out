@@ -1,0 +1,14 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r3n5.hpc.lan job=1428141 commit=a889124 start=2026-12-19T04:12:13+01:00
+cmd: python tools/class_thresholds.py EXP-010_frcnn_anch16_nms05_tta
+EXP-010_frcnn_anch16_nms05_tta mean4     per-class {'Small car': 0.25, 'Bus': 0.3, 'Truck': 1.01, 'Building': 0.4} -> {'mAP50': 0.4338, 'mean_accuracy': 0.5224, 'mean_precision': 0.5615, 'mean_recall': 0.4199} | global 0.300 -> {'mAP50': 0.467, 'mean_accuracy': 0.5053, 'mean_precision': 0.401, 'mean_recall': 0.4977} | CV per-class {'mAP50': 0.4273, 'mean_accuracy': 0.522, 'mean_precision': 0.5742, 'mean_recall': 0.4092} vs global {'mAP50': 0.4725, 'mean_accuracy': 0.5036, 'mean_precision': 0.4018, 'mean_recall': 0.5059}
+EXP-010_frcnn_anch16_nms05_tta map_guard per-class {'Small car': 0.1, 'Bus': 0.005, 'Truck': 0.01, 'Building': 0.1} -> {'mAP50': 0.5293, 'mean_accuracy': 0.2842, 'mean_precision': 0.1918, 'mean_recall': 0.6977} | global 0.050 -> {'mAP50': 0.5296, 'mean_accuracy': 0.2677, 'mean_precision': 0.1825, 'mean_recall': 0.6576} | CV per-class {'mAP50': 0.5343, 'mean_accuracy': 0.2942, 'mean_precision': 0.1871, 'mean_recall': 0.6894} vs global {'mAP50': 0.5348, 'mean_accuracy': 0.2661, 'mean_precision': 0.1817, 'mean_recall': 0.6659}
+-> /media/beegfs/home/y404/y404034/image-detection/experiments/infer/EXP-010_frcnn_anch16_nms05_tta_classthr.json
+end=2026-12-19T04:12:30+01:00 exit=0

@@ -1,0 +1,23 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r2n2.hpc.lan job=1431990 gres=2 commit=a889124 start=2026-12-21T12:51:22+01:00
+cmd: python predict.py EXP-030_yolo11m_1024 --split train --conf 0.1
+name, memory.total [MiB], driver_version
+NVIDIA A100-PCIE-40GB, 40960 MiB, 615.71.10
+TIME 20.6 ms/tile on NVIDIA A100-PCIE-40GB (6838 tiles, incl. model load)
+Traceback (most recent call last):
+  File "/media/beegfs/home/y404/y404034/image-detection/predict.py", line 111, in <module>
+    main()
+    ~~~~^^
+  File "/media/beegfs/home/y404/y404034/image-detection/predict.py", line 103, in main
+    assert set(img0) == {'image_id', 'filename', 'num_objects', 'width', 'height'} and img0['filename'].startswith('xview_test/')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+srun: error: r2n2: task 0: Exited with exit code 1
+end=2026-12-21T12:54:00+01:00 exit=1

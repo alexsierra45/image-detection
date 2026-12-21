@@ -1,0 +1,16 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r3n8.hpc.lan job=1431572 commit=a889124 start=2026-12-21T04:13:33+01:00
+cmd: python tools/compare.py EXP-032_yolo11m_1024_rot90_s1 EXP-033_yolo11l_1024_rot90 --conf 0.01
+mAP50           EXP-032_yolo11m_1024_rot90_s1 0.5384 | EXP-033_yolo11l_1024_rot90 0.5480 | delta +0.0096
+mean_accuracy   EXP-032_yolo11m_1024_rot90_s1 0.1659 | EXP-033_yolo11l_1024_rot90 0.1630 | delta -0.0029
+mean_precision  EXP-032_yolo11m_1024_rot90_s1 0.1634 | EXP-033_yolo11l_1024_rot90 0.1585 | delta -0.0050
+mean_recall     EXP-032_yolo11m_1024_rot90_s1 0.6232 | EXP-033_yolo11l_1024_rot90 0.6307 | delta +0.0075
+delta mAP50 +0.0096, IC95 [-0.0004, +0.0179], P(delta<=0) = 0.030 -> no concluyente
+end=2026-12-21T04:20:36+01:00 exit=0

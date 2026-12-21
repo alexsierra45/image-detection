@@ -1,0 +1,23 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r3n5.hpc.lan job=1428100 commit=a889124 start=2026-12-19T03:10:27+01:00
+cmd: python tools/exp018.py --stems EXP-010_frcnn_anch16_nms05_tta_e3
+EXP-010_frcnn_anch16_nms05_tta_e3 mAP50 0.5390 {"Small car": {"tp": 17613, "duplicate": 9945, "classification": 4154, "localisation": 40631, "combined": 5032, "background": 114699}, "Bus": {"tp": 567, "duplicate": 113, "classification": 11155, "localisation": 600, "combined": 3139, "background": 14862}, "Truck": {"tp": 979, "duplicate": 441, "classification": 17375, "localisation": 3171, "combined": 11439, "background": 49568}, "Building": {"tp": 25001, "duplicate": 12078, "classification": 10569, "localisation": 168348, "combined": 4943, "background": 202290}}
+  original                     mAP50 0.5390  Small car 0.7891 Bus 0.5277 Truck 0.1758 Building 0.6632
+  without duplicate            mAP50 0.5404  Small car 0.7910 Bus 0.5278 Truck 0.1760 Building 0.6667
+  without classification       mAP50 0.5687  Small car 0.7966 Bus 0.6177 Truck 0.1971 Building 0.6635
+  without localisation         mAP50 0.5810  Small car 0.8280 Bus 0.5341 Truck 0.1798 Building 0.7821
+  without combined             mAP50 0.5427  Small car 0.7908 Bus 0.5346 Truck 0.1820 Building 0.6634
+  without background           mAP50 0.6562  Small car 0.8660 Bus 0.6225 Truck 0.4127 Building 0.7236
+  without all FP               mAP50 0.9337  Small car 0.9464 Bus 0.9482 Truck 0.9023 Building 0.9379
+  TP first (oracle)            mAP50 0.9337  Small car 0.9464 Bus 0.9482 Truck 0.9023 Building 0.9379
+regrouped fusion: mAP50 0.5390, 728712 det (saved: 0.5390, 728712)
+TTA {"regrouped_mAP50": 0.5389653369097271, "regrouped_n_det": 728712, "k_hist": [68470, 100187, 107543, 99363, 80004, 68190, 63536, 141419], "tp_by_k": [179, 323, 560, 897, 1040, 1610, 3412, 36139], "exclusive_objects_k1": {"Small car": 72, "Bus": 0, "Truck": 1, "Building": 83}, "without_k1": {"mAP50": 0.5386640617490159, "mean_accuracy": 0.06633463912737976, "mean_precision": 0.03989082621486565, "mean_recall": 0.7451142189082509, "n_det": 660242, "AP_Small car": 0.7881879625556356, "AP_Bus": 0.527772376741234, "AP_Truck": 0.17574916652678213, "AP_Building": 0.6629467411724121}}
+-> /media/beegfs/home/y404/y404034/image-detection/experiments/exp018
+end=2026-12-19T03:14:52+01:00 exit=0

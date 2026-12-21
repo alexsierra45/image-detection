@@ -2,7 +2,7 @@
 
     source slurm/env.sh && .venv/bin/python tools/fetch_weights.py
 
-- Ultralytics: yolo11{n,s,m}.pt -> cache/weights/ ; Arial.ttf (plot labels) -> $YOLO_CONFIG_DIR
+- Ultralytics: yolo11{n,s,m}.pt (others by argument: yolo11l.pt, rtdetr-l.pt) -> cache/weights/ ; Arial.ttf (plot labels) -> $YOLO_CONFIG_DIR
 - torchvision COCO detectors -> $TORCH_HOME/hub/checkpoints/
 """
 import os

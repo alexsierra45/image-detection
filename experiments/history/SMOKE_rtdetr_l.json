@@ -1,0 +1,180 @@
+{
+ "row": {
+  "id": "SMOKE_rtdetr_l",
+  "exp_id": "SMOKE",
+  "phase": "P0",
+  "change": "smoke test de RT-DETR-L (5 % train, 2 \u00e9pocas, 1024)",
+  "family": "yolo",
+  "model": "rtdetr-l",
+  "pretrained": true,
+  "imgsz": 1024,
+  "epochs": 2,
+  "actual_epochs": 2,
+  "best_epoch": 2,
+  "mAP50": 0.00013,
+  "mean_accuracy": 0.00452,
+  "mean_precision": 0.00285,
+  "mean_recall": 0.01011,
+  "AP_Small car": 2e-05,
+  "AP_Bus": 0.0,
+  "AP_Truck": 0.0,
+  "AP_Building": 0.00049,
+  "ul_mAP50": 0.00028,
+  "ul_mAP50_95": 4e-05,
+  "n_det": 230400,
+  "infer_conf": 0.001,
+  "infer_max_det": 1500,
+  "time_train_s": 81,
+  "s_per_epoch": 40.7,
+  "time_pred_s": 17,
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "job": "1431948",
+  "notes": "",
+  "config": "{\"batch\": 8, \"data\": \"xview_det.yaml\", \"epochs\": 2, \"family\": \"yolo\", \"fraction\": 0.05, \"imgsz\": 1024, \"infer\": {\"augment\": false, \"conf\": 0.001, \"iou\": 0.7, \"max_det\": 1500}, \"model\": \"rtdetr-l\", \"pretrained\": true, \"seed\": 0, \"tv_args\": {\"anchor_scales\": null, \"eval_every\": 2, \"lr\": 0.01, \"max_hours\": null, \"min_size\": null, \"momentum\": 0.9, \"warmup_iters\": 1000, \"weight_decay\": 0.0001, \"workers\": 10}, \"yolo_args\": {\"cache\": false, \"close_mosaic\": 10, \"cos_lr\": false, \"flipud\": 0.5, \"lr0\": 0.0001, \"optimizer\": \"AdamW\", \"patience\": 100, \"time\": null, \"warmup_bias_lr\": 0.0, \"weight_decay\": 0.0001, \"workers\": 4}, \"yolo_transpose\": 0.0}"
+ },
+ "config": {
+  "family": "yolo",
+  "model": "rtdetr-l",
+  "pretrained": true,
+  "imgsz": 1024,
+  "epochs": 2,
+  "batch": 8,
+  "seed": 0,
+  "fraction": 0.05,
+  "data": "xview_det.yaml",
+  "yolo_args": {
+   "optimizer": "AdamW",
+   "cos_lr": false,
+   "close_mosaic": 10,
+   "patience": 100,
+   "flipud": 0.5,
+   "workers": 4,
+   "cache": false,
+   "time": null,
+   "lr0": 0.0001,
+   "weight_decay": 0.0001,
+   "warmup_bias_lr": 0.0
+  },
+  "yolo_transpose": 0.0,
+  "tv_args": {
+   "lr": 0.01,
+   "momentum": 0.9,
+   "weight_decay": 0.0001,
+   "warmup_iters": 1000,
+   "workers": 10,
+   "min_size": null,
+   "anchor_scales": null,
+   "eval_every": 2,
+   "max_hours": null
+  },
+  "infer": {
+   "conf": 0.001,
+   "iou": 0.7,
+   "max_det": 1500,
+   "augment": false
+  }
+ },
+ "metrics": {
+  "AP_Small car": 2.0460515796484002e-05,
+  "recall_Small car": 0.012304551071946699,
+  "precision_Small car": 0.0015242279020234292,
+  "AP_Bus": 0.0,
+  "recall_Bus": 0.0,
+  "precision_Bus": 0.0,
+  "AP_Truck": 0.0,
+  "recall_Truck": 0.0,
+  "precision_Truck": 0.0,
+  "AP_Building": 0.0004916317683828884,
+  "recall_Building": 0.03822922528606265,
+  "precision_Building": 0.012727000224814529,
+  "mAP50": 0.0001280230710448431,
+  "mean_accuracy": 0.004520085041343567,
+  "mean_precision": 0.0028502456253675914,
+  "mean_recall": 0.01010675527160187,
+  "n_det": 230400,
+  "n_gt": 46949,
+  "confusion": [
+   [
+    0,
+    150011,
+    1,
+    93,
+    79047
+   ],
+   [
+    18382,
+    229,
+    0,
+    0,
+    0
+   ],
+   [
+    598,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1085,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    25636,
+    0,
+    0,
+    0,
+    1019
+   ]
+  ]
+ },
+ "history": [
+  {
+   "epoch": 1.0,
+   "time": 22.5071,
+   "train/giou_loss": 2.18909,
+   "train/cls_loss": 1.79845,
+   "train/l1_loss": 2.02824,
+   "metrics/precision(B)": 0.0022,
+   "metrics/recall(B)": 0.01122,
+   "metrics/mAP50(B)": 0.0001,
+   "metrics/mAP50-95(B)": 2e-05,
+   "val/giou_loss": 2.1834,
+   "val/cls_loss": 0.86637,
+   "val/l1_loss": 1.98005,
+   "lr/pg0": 9.76744e-05,
+   "lr/pg1": 9.76744e-05,
+   "lr/pg2": 9.76744e-05
+  },
+  {
+   "epoch": 2.0,
+   "time": 43.0668,
+   "train/giou_loss": 1.97612,
+   "train/cls_loss": 1.11373,
+   "train/l1_loss": 1.13436,
+   "metrics/precision(B)": 0.0037,
+   "metrics/recall(B)": 0.01292,
+   "metrics/mAP50(B)": 0.00028,
+   "metrics/mAP50-95(B)": 4e-05,
+   "val/giou_loss": 1.96944,
+   "val/cls_loss": 0.58982,
+   "val/l1_loss": 1.0648,
+   "lr/pg0": 5.05e-05,
+   "lr/pg1": 5.05e-05,
+   "lr/pg2": 5.05e-05
+  }
+ ],
+ "slurm": {
+  "SLURM_JOB_ID": "1431948",
+  "SLURM_JOB_NAME": "SMOKE-rtdetr",
+  "SLURM_JOB_PARTITION": "debug-gpu",
+  "SLURM_JOB_GPUS": "2",
+  "SLURM_CPUS_PER_TASK": "12",
+  "host": "r2n2.hpc.lan",
+  "gpu": "NVIDIA A100-PCIE-40GB"
+ },
+ "weights": "/media/beegfs/home/y404/y404034/image-detection/experiments/runs/SMOKE_rtdetr_l/weights/best.pt"
+}

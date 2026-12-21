@@ -1,0 +1,24 @@
+{
+ "ensemble": {
+  "stems": [
+   "EXP-010_frcnn_anch16_nms05_tta",
+   "EXP-002_yolo11s_nms05_tta"
+  ],
+  "weights": [
+   1.0,
+   1.0
+  ],
+  "iou": 0.6,
+  "conf": 0.001,
+  "max_det": 1500
+ },
+ "mAP50": 0.5616136740158526,
+ "mean_accuracy": 0.06386040654794027,
+ "mean_precision": 0.03917269906671984,
+ "mean_recall": 0.742904429295937,
+ "n_det": 692301,
+ "AP_Small car": 0.8094898936755868,
+ "AP_Bus": 0.560070255351832,
+ "AP_Truck": 0.19133748907343096,
+ "AP_Building": 0.6855570579625608
+}

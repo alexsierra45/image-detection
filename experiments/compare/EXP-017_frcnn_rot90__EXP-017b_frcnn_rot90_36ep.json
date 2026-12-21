@@ -1,0 +1,28 @@
+{
+ "base": "EXP-017_frcnn_rot90",
+ "new": "EXP-017b_frcnn_rot90_36ep",
+ "conf": 0.01,
+ "max_det": null,
+ "base_metrics": {
+  "mAP50": 0.5129358248456413,
+  "mean_accuracy": 0.15690611419235087,
+  "mean_precision": 0.10004055009952677,
+  "mean_recall": 0.6886067336755299
+ },
+ "new_metrics": {
+  "mAP50": 0.5226279581865985,
+  "mean_accuracy": 0.179762560822963,
+  "mean_precision": 0.11557857344908566,
+  "mean_recall": 0.6761432795358734
+ },
+ "bootstrap": {
+  "delta": 0.009692133340957199,
+  "ci95": [
+   0.0017566116105501297,
+   0.018848930615096553
+  ],
+  "p_le_0": 0.004,
+  "n_boot": 500
+ },
+ "verdict": "mejora"
+}

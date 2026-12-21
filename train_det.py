@@ -31,7 +31,7 @@ WEIGHTS = ROOT / 'cache' / 'weights'
 
 DEFAULT_CFG = {
     'family': 'yolo',            # yolo | tv (torchvision)
-    'model': 'yolo11n',          # yolo: yolo11{n,s,m}; tv: ssd300_vgg16 | ssdlite320 | retinanet_r50_fpn_v2
+    'model': 'yolo11n',          # yolo: yolo11{n,s,m,l} | rtdetr-l (CHG-024); tv: ssd300_vgg16 | ssdlite320 | retinanet_r50_fpn_v2
     'pretrained': True,          # COCO weights
     'imgsz': 640,
     'epochs': 50,                # DEC-005: presupuesto reducido por la cola (ISS-004)
@@ -43,6 +43,7 @@ DEFAULT_CFG = {
     'yolo_args': {'optimizer': 'auto', 'cos_lr': False, 'close_mosaic': 10, 'patience': 100,
                   'flipud': 0.5,     # aerial view has no canonical "up"; professor's notebook flips both axes too
                   'workers': 10, 'cache': 'ram'},
+    'yolo_transpose': 0.0,       # p of a random x/y transpose after the flips (90° rotations with them, CHG-022)
     # torchvision training hyper-parameters
     'tv_args': {'lr': 0.01, 'momentum': 0.9, 'weight_decay': 1e-4, 'warmup_iters': 1000, 'workers': 10,
                 'min_size': None, 'anchor_scales': None, 'eval_every': 2,
@@ -72,12 +73,66 @@ def done_ids():
 # -----------------------------------------------------------------------------------------------------------------
 # Ultralytics YOLO
 # -----------------------------------------------------------------------------------------------------------------
+class RandomTranspose:
+    """Swap x and y (transpose) with probability p, after Ultralytics' flips (CHG-022). fliplr/flipud only give the
+    4 elements of D4 that keep the axes; adding the transpose gives the full group, i.e. random 90° rotations, the
+    YOLO analogue of EXP-017b's rot90. Needs a square image, which is what the train pipeline gives after
+    affine/LetterBox (imgsz x imgsz); non-square images are left untouched."""
+
+    def __init__(self, p=0.5):
+        self.p = p
+
+    def __call__(self, labels):
+        import random
+        img = labels['img']
+        if random.random() >= self.p or img.shape[0] != img.shape[1]:
+            return labels
+        labels['img'] = np.ascontiguousarray(img.transpose(1, 0, *range(2, img.ndim)))
+        inst = labels['instances']
+        fmt = inst._bboxes.format
+        inst.convert_bbox(format='xyxy')
+        b = inst.bboxes
+        b[:] = b[:, [1, 0, 3, 2]]
+        inst.convert_bbox(format=fmt)
+        if inst.segments is not None and inst.segments.size:
+            inst.segments = np.ascontiguousarray(inst.segments[..., ::-1])
+        if inst.keypoints is not None:
+            inst.keypoints[..., [0, 1]] = inst.keypoints[..., [1, 0]]
+        return labels
+
+
+def _patch_yolo_transpose(p):
+    """Append RandomTranspose to the train transforms built by ultralytics.data.dataset.v8_transforms (also used
+    again by close_mosaic). The val/predict path does not use v8_transforms, so it is not affected."""
+    import ultralytics.data.dataset as ds
+    if not hasattr(ds, '_orig_v8_transforms'):
+        ds._orig_v8_transforms = ds.v8_transforms
+    orig = ds._orig_v8_transforms
+    if not p:
+        ds.v8_transforms = orig
+        return
+
+    def v8_transforms(dataset, imgsz, hyp):
+        t = orig(dataset, imgsz, hyp)
+        t.append(RandomTranspose(p))
+        return t
+    ds.v8_transforms = v8_transforms
+
+
+def _ul_class(name):
+    """Ultralytics model class for a model name or weights path: RT-DETR is NMS-free and needs its own
+    predictor/validator (CHG-024); loading it with YOLO() would run the YOLO post-processing on DETR outputs."""
+    from ultralytics import RTDETR, YOLO
+    return RTDETR if 'rtdetr' in str(name).lower() else YOLO
+
+
 def train_yolo(run_id, cfg):
-    from ultralytics import YOLO
+    _patch_yolo_transpose(cfg.get('yolo_transpose', 0.0))
+    UL = _ul_class(cfg['model'])
     if cfg['pretrained']:
-        model = YOLO(str(WEIGHTS / (cfg['model'] + '.pt')))
+        model = UL(str(WEIGHTS / (cfg['model'] + '.pt')))
     else:
-        model = YOLO(cfg['model'] + '.yaml')
+        model = UL(cfg['model'] + '.yaml')
     a = cfg['yolo_args']
     model.train(data=str(YOLO_DIR / cfg['data']), epochs=cfg['epochs'], imgsz=cfg['imgsz'], batch=cfg['batch'],
                 seed=cfg['seed'], deterministic=True, fraction=cfg['fraction'], pretrained=cfg['pretrained'],
@@ -94,8 +149,7 @@ def train_yolo(run_id, cfg):
 
 def predict_yolo(weights, files, infer, imgsz, batch=16):
     """{filename: (boxes xyxy, scores, labels)} for files relative to DATA."""
-    from ultralytics import YOLO
-    model = YOLO(str(weights))
+    model = _ul_class(weights)(str(weights))   # run_id carries the model name (e.g. EXP-035_rtdetr_l_1024)
     dets = {}
     for i in range(0, len(files), batch):
         chunk = files[i:i + batch]

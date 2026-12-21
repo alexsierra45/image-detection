@@ -1,0 +1,21 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r3n5.hpc.lan job=1428099 commit=a889124 start=2026-12-19T03:06:50+01:00
+cmd: python tools/exp018.py --stems EXP-010_frcnn_anch16_nms05 --no-figures
+EXP-010_frcnn_anch16_nms05 mAP50 0.5099 {"Small car": {"tp": 17142, "duplicate": 4780, "classification": 5585, "localisation": 23972, "combined": 4276, "background": 78446}, "Bus": {"tp": 561, "duplicate": 53, "classification": 11347, "localisation": 345, "combined": 2919, "background": 13048}, "Truck": {"tp": 963, "duplicate": 215, "classification": 16761, "localisation": 1839, "combined": 8833, "background": 37950}, "Building": {"tp": 24057, "duplicate": 6377, "classification": 11255, "localisation": 103503, "combined": 4576, "background": 143635}}
+  original                     mAP50 0.5099  Small car 0.7703 Bus 0.4824 Truck 0.1632 Building 0.6237
+  without duplicate            mAP50 0.5109  Small car 0.7716 Bus 0.4824 Truck 0.1634 Building 0.6263
+  without classification       mAP50 0.5387  Small car 0.7797 Bus 0.5701 Truck 0.1812 Building 0.6239
+  without localisation         mAP50 0.5533  Small car 0.8097 Bus 0.4909 Truck 0.1667 Building 0.7460
+  without combined             mAP50 0.5140  Small car 0.7722 Bus 0.4907 Truck 0.1691 Building 0.6239
+  without background           mAP50 0.6281  Small car 0.8427 Bus 0.5844 Truck 0.3971 Building 0.6882
+  without all FP               mAP50 0.9123  Small car 0.9211 Bus 0.9381 Truck 0.8876 Building 0.9025
+  TP first (oracle)            mAP50 0.9123  Small car 0.9211 Bus 0.9381 Truck 0.8876 Building 0.9025
+-> /media/beegfs/home/y404/y404034/image-detection/experiments/exp018
+end=2026-12-19T03:09:04+01:00 exit=0

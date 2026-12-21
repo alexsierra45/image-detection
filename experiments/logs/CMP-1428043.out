@@ -1,0 +1,16 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r3n5.hpc.lan job=1428043 commit=a889124 start=2026-12-19T01:34:58+01:00
+cmd: python tools/compare.py EXP-007_retinanet EXP-001_yolo11n --conf 0.01
+mAP50           EXP-007_retinanet 0.3190 | EXP-001_yolo11n 0.4536 | delta +0.1346
+mean_accuracy   EXP-007_retinanet 0.0325 | EXP-001_yolo11n 0.1323 | delta +0.0999
+mean_precision  EXP-007_retinanet 0.0277 | EXP-001_yolo11n 0.1155 | delta +0.0878
+mean_recall     EXP-007_retinanet 0.5479 | EXP-001_yolo11n 0.5726 | delta +0.0247
+delta mAP50 +0.1346, IC95 [+0.0996, +0.1654], P(delta<=0) = 0.000 -> mejora
+end=2026-12-19T01:56:20+01:00 exit=0

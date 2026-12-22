@@ -1,0 +1,20 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r1n6.hpc.lan job=1433360 commit=eed0391 start=2026-12-22T11:37:46+01:00
+cmd: python tools/exp024.py --target ens --threads 8
+ens control: mAP50 0.5906, 534797 candidates, 8.32 % positive
+E1 (2 feats) mean fold Δ vs control +0.00 pp (4/5) | pooled 0.5873 (Δ -0.33)  mAcc 0.0829 mPrec 0.0551 mRec 0.7337  Small car 0.8332 Bus 0.5936 Truck 0.2215 Building 0.7010
+E2 (13 feats) mean fold Δ vs control +0.70 pp (5/5) | pooled 0.5904 (Δ -0.01)  mAcc 0.0829 mPrec 0.0551 mRec 0.7337  Small car 0.8344 Bus 0.5926 Truck 0.2221 Building 0.7127
+E3 (35 feats) mean fold Δ vs control +0.79 pp (4/5) | pooled 0.5916 (Δ +0.11)  mAcc 0.0829 mPrec 0.0551 mRec 0.7337  Small car 0.8391 Bus 0.5881 Truck 0.2234 Building 0.7159
+E4 (41 feats) mean fold Δ vs control +0.96 pp (4/5) | pooled 0.5929 (Δ +0.24)  mAcc 0.0829 mPrec 0.0551 mRec 0.7337  Small car 0.8362 Bus 0.5908 Truck 0.2264 Building 0.7184
+PAIR E3 vs E2: mean fold Δ +0.09 pp, folds improved 3/5, per fold +0.55 -0.07 +0.36 +0.19 -0.59
+PAIR E4 vs E3: mean fold Δ +0.18 pp, folds improved 3/5, per fold +0.20 -0.01 -0.09 +0.55 +0.23
+PAIR E2 vs E1: mean fold Δ +0.69 pp, folds improved 5/5, per fold +1.47 +0.20 +0.87 +0.87 +0.06
+-> /media/beegfs/home/y404/y404034/image-detection/experiments/exp024/ens
+end=2026-12-22T11:40:04+01:00 exit=0

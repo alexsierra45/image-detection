@@ -1,0 +1,259 @@
+{
+ "target": "ens",
+ "stem": "ens_e29_17b_y5_y3_y30_y33",
+ "control_mAP50": 0.5905612606403796,
+ "n_candidates": 534797,
+ "positive_rate": 0.08324467040765,
+ "sets": {
+  "E1": {
+   "features": [
+    "cls",
+    "score"
+   ],
+   "fold_mAP50": [
+    0.48050986962337616,
+    0.562544317415807,
+    0.5912657876758864,
+    0.5641211704430414,
+    0.6697950412246497
+   ],
+   "n_features": 2,
+   "mAP50": 0.5873033184069427,
+   "mean_accuracy": 0.08286813581595862,
+   "mean_precision": 0.05512819970058571,
+   "mean_recall": 0.7336697962858024,
+   "n_det": 534797,
+   "AP_Small car": 0.8331539535794068,
+   "AP_Bus": 0.593594355782461,
+   "AP_Truck": 0.22149003472792778,
+   "AP_Building": 0.7009749295379752,
+   "delta_vs_control": -0.0032579422334368946,
+   "mean_fold_delta_vs_control": 4.5045908800178666e-05,
+   "folds_improved_vs_control": 4,
+   "best_iters": [
+    234,
+    131,
+    126,
+    107,
+    319
+   ]
+  },
+  "E2": {
+   "features": [
+    "cls",
+    "score",
+    "log_area",
+    "area_rel",
+    "aspect",
+    "border",
+    "rank",
+    "n_img",
+    "n_neigh",
+    "iou_same",
+    "iou_other",
+    "score_other",
+    "score_ratio_other"
+   ],
+   "fold_mAP50": [
+    0.49521027696609604,
+    0.5645433568826856,
+    0.5999238256408974,
+    0.5727865087661463,
+    0.670396044399198
+   ],
+   "n_features": 13,
+   "mAP50": 0.5904397682807712,
+   "mean_accuracy": 0.08286813581595862,
+   "mean_precision": 0.05512819970058571,
+   "mean_recall": 0.7336697962858024,
+   "n_det": 534797,
+   "AP_Small car": 0.8344036737680673,
+   "AP_Bus": 0.5925772674823353,
+   "AP_Truck": 0.22210104804498082,
+   "AP_Building": 0.7126770838277015,
+   "delta_vs_control": -0.00012149235960845495,
+   "mean_fold_delta_vs_control": 0.006969811163252704,
+   "folds_improved_vs_control": 5,
+   "best_iters": [
+    125,
+    149,
+    118,
+    100,
+    198
+   ]
+  },
+  "E3": {
+   "features": [
+    "cls",
+    "score",
+    "log_area",
+    "area_rel",
+    "aspect",
+    "border",
+    "rank",
+    "n_img",
+    "n_neigh",
+    "iou_same",
+    "iou_other",
+    "score_other",
+    "score_ratio_other",
+    "iou_f17b",
+    "sb_f17b",
+    "s50_f17b",
+    "so50_f17b",
+    "iou_y5",
+    "sb_y5",
+    "s50_y5",
+    "so50_y5",
+    "iou_y3",
+    "sb_y3",
+    "s50_y3",
+    "so50_y3",
+    "iou_y30",
+    "sb_y30",
+    "s50_y30",
+    "so50_y30",
+    "iou_y33",
+    "sb_y33",
+    "s50_y33",
+    "so50_y33",
+    "n_agree",
+    "s50_mean"
+   ],
+   "fold_mAP50": [
+    0.5007180928694581,
+    0.5638470308460408,
+    0.6035165315009616,
+    0.5746679212407378,
+    0.6645289368132529
+   ],
+   "n_features": 35,
+   "mAP50": 0.5916370110682743,
+   "mean_accuracy": 0.08286813581595862,
+   "mean_precision": 0.05512819970058571,
+   "mean_recall": 0.7336697962858024,
+   "n_det": 534797,
+   "AP_Small car": 0.839134299511286,
+   "AP_Bus": 0.58814181863564,
+   "AP_Truck": 0.22336029881496014,
+   "AP_Building": 0.7159116273112112,
+   "delta_vs_control": 0.0010757504278946506,
+   "mean_fold_delta_vs_control": 0.007853511286338277,
+   "folds_improved_vs_control": 4,
+   "best_iters": [
+    129,
+    131,
+    128,
+    83,
+    149
+   ]
+  },
+  "E4": {
+   "features": [
+    "cls",
+    "score",
+    "log_area",
+    "area_rel",
+    "aspect",
+    "border",
+    "rank",
+    "n_img",
+    "n_neigh",
+    "iou_same",
+    "iou_other",
+    "score_other",
+    "score_ratio_other",
+    "iou_f17b",
+    "sb_f17b",
+    "s50_f17b",
+    "so50_f17b",
+    "iou_y5",
+    "sb_y5",
+    "s50_y5",
+    "so50_y5",
+    "iou_y3",
+    "sb_y3",
+    "s50_y3",
+    "so50_y3",
+    "iou_y30",
+    "sb_y30",
+    "s50_y30",
+    "so50_y30",
+    "iou_y33",
+    "sb_y33",
+    "s50_y33",
+    "so50_y33",
+    "n_agree",
+    "s50_mean",
+    "iou_rtd",
+    "sb_rtd",
+    "s50_rtd",
+    "so50_rtd",
+    "n_agree",
+    "s50_mean"
+   ],
+   "fold_mAP50": [
+    0.5027536113405302,
+    0.5637905413640795,
+    0.6026206117669475,
+    0.5801994886691781,
+    0.6668391199351178
+   ],
+   "n_features": 41,
+   "mAP50": 0.5929249232309101,
+   "mean_accuracy": 0.08286813581595862,
+   "mean_precision": 0.05512819970058571,
+   "mean_recall": 0.7336697962858024,
+   "n_det": 534797,
+   "AP_Small car": 0.8361964008298248,
+   "AP_Bus": 0.5907677123934005,
+   "AP_Truck": 0.22638047142670165,
+   "AP_Building": 0.7183551082737132,
+   "delta_vs_control": 0.0023636625905304465,
+   "mean_fold_delta_vs_control": 0.00963848324741864,
+   "folds_improved_vs_control": 4,
+   "best_iters": [
+    145,
+    142,
+    143,
+    98,
+    179
+   ]
+  }
+ },
+ "pairs": {
+  "E3-E2": {
+   "fold_deltas": [
+    0.005507815903362079,
+    -0.0006963260366448232,
+    0.003592705860064216,
+    0.001881412474591504,
+    -0.005867107585945108
+   ],
+   "mean": 0.0008837001230855735,
+   "improved": 3
+  },
+  "E4-E3": {
+   "fold_deltas": [
+    0.002035518471072084,
+    -5.648948196135262e-05,
+    -0.00089591973401415,
+    0.005531567428440298,
+    0.0023101831218649282
+   ],
+   "mean": 0.0017849719610803616,
+   "improved": 3
+  },
+  "E2-E1": {
+   "fold_deltas": [
+    0.014700407342719879,
+    0.001999039466878627,
+    0.008658037965010967,
+    0.008665338323104899,
+    0.0006010031745482536
+   ],
+   "mean": 0.006924765254452525,
+   "improved": 5
+  }
+ }
+}

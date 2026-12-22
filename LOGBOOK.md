@@ -51,6 +51,7 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 | EXP-021 | 2026-12-19 | P10 | Rescoring LightGBM (3 conjuntos de características, 5 particiones por escena) | EXP-019 A1 | 54,21 (agregado) | | | | — | validado (1428139): S3 +0,68 pp por partición, 5/5 mejoran; S1/S2 ≈ 0 |
 | EXP-022 | 2026-12-19 | P10 | Cobertura YOLO11s frente a Faster R-CNN | — | | | | | — | validado: complementarios en coche/edificio (unión +6–8 pp de recall a top 100); YOLO no aporta Bus/Truck nuevos |
 | EXP-023 | 2026-12-19 | P10 | Ensemble: pesos FRCNN/YOLO 1–3 × IoU 0,5/0,6 | ens_yolo_frcnn_tta | 56,16 | 74,29 | 3,92 | 6,39 | — | validado: 1:1 es lo mejor; IoU 0,6 +0,05, IC [−0,06; +0,18] no concluyente |
+| EXP-024 | 2026-12-22 | P10 | Rescoring + características de otros detectores (`frcnn`: S4 vs S3; `ens`: E3 vs E2) | EXP-021 S3 / EXP-029d | | | | | `*_e24*` | validado: `frcnn` S4 frente a S3 +3,85 pp (5/5), agregado 57,89; `ens` E3 frente a E2 +0,09 (3/5), E4 59,29, IC [−0,15; +0,86] no concluyente |
 | EXP-024a | 2026-12-19 | P10 | Ensemble 1:1 con FRCNN reescalado por S3 (y A1) | ens_yolo_frcnn_tta | 56,33 | 74,04 | 4,26 | 7,06 | — | validado: +0,22 pp, IC (conf 0,001) [−0,12; +0,54] no concluyente |
 | EXP-029 | 2026-12-19 | P10 | Ensemble EXP-017b + EXP-005 + EXP-003 (TTA, 1:1:1) | ens_yolo_frcnn_tta | **58,41** | 73,76 | 5,13 | 8,07 | `ens_e29_17b_y5_y3` | validado (1428360): +2,18 [+1,53; +2,84] |
 | EXP-029b | 2026-12-19 | P10 | Ensemble EXP-017b + EXP-005 + EXP-003 + EXP-030 (TTA, pesos iguales) | EXP-029 | **58,78** | 73,48 | 5,33 | 8,17 | `ens_e29_17b_y5_y3_y30` | validado (1428482): +0,37 [+0,16; +0,65] |
@@ -298,6 +299,59 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
   - **Precaución:** el corte en 0,01 deja fuera cajas que el rescoring puntúa por debajo, así que no mide solo la ordenación.
   - **Repetido a conf 0,001 con 200 réplicas** (1428162, COMPLETED): mismas cajas y mismo recall. Solo cambia el orden: +0,19 pp, IC 95 % [−0,24; +0,68], P = 0,21, **no concluyente**.
   - Además, el agregado mezcla 5 modelos (CHG-020). Por ahora, la ganancia por partición (+0,68) no está confirmada en el conjunto de val agregado.
+
+### EXP-024 (completo): rescoring con características de otros detectores
+- **Fecha:** 2026-12-22 · **Base:** EXP-021 S3 (objetivo `frcnn`) y EXP-029d (objetivo `ens`, 59,06) · **Estado:** ejecutado y validado (1433359 `frcnn`, 1433360 `ens`; `debug`, 8 CPU; bootstrap 1433362/363). Lanzado a petición del usuario ("sigue con EXP-024 completo").
+- **Hipótesis:** si otro detector ha visto el mismo objeto, una caja tiene más probabilidad de ser correcta. EXP-022 midió que FRCNN y YOLO se equivocan distinto; la confianza de un modelo no sabe nada de los otros.
+- **Cambio:** las mismas cajas, reordenadas con el protocolo de EXP-021 (LightGBM, restricción monótona en la confianza propia, 5 particiones por escena, fuera de muestra). El factor son las características de miembro. Para cada candidato y cada detector m:
+  - `iou_m`: mejor IoU con una caja de m de la misma clase;
+  - `sb_m`: confianza de esa caja;
+  - `s50_m` / `so50_m`: confianza máxima de m con IoU ≥ 0,5 en la misma clase / en otra clase;
+  - más `n_agree` (miembros con `s50` ≥ 0,05) y `s50_mean`.
+- **Dos objetivos:**
+  - **`frcnn`** (el EXP-024 del plan): candidatos de EXP-021. S3 (réplica de EXP-021) → **S4 = S3 + los 4 YOLO** (EXP-005/003/030/033 con TTA; factor) → S5 = S4 + RT-DETR-L como testigo.
+  - **`ens`** (EXP-024b): candidatos del ensemble EXP-029d. E1 (clase y confianza; control de la técnica) → E2 (+ contexto de S3 sin vistas) → **E3 = E2 + sus 5 miembros** (factor) → E4 = E3 + RT-DETR-L como testigo (aporta características, no cajas).
+- **Fundamento:**
+  - gradient boosting [R15];
+  - usar las salidas de varios modelos como entrada de un segundo modelo entrenado fuera de muestra es *stacking* [R18];
+  - la restricción monótona y la CV por escena vienen de EXP-021.
+- **Riesgo:** val se reutiliza (eligió los detectores y ahora entrena el rescoring). La CV por escena lo controla, pero la estimación es interna. Las mejoras por partición de EXP-021 (+0,68) no se confirmaron en el agregado: hace falta el bootstrap a conf 0,001.
+- **Criterio:** S4 > S3 y E3 > E2 en 5/5 particiones; después, bootstrap a conf 0,001 de E3 (o E4) frente a EXP-029d con IC > 0.
+- **Resultados** (1433359/360, COMPLETED en 3 min y 2 min 19 s; `experiments/exp024/{frcnn,ens}/`):
+
+  **Objetivo `frcnn`** (727 248 candidatos, 6,07 % TP; control A1, 54,02):
+
+  | Conjunto | Δ por partición frente al control | Agregado | Small car | Bus | Truck | Building |
+  |---|---|---|---|---|---|---|
+  | S3 (réplica de EXP-021) | +0,68 (5/5) | 54,21 | 80,25 | 52,25 | 17,09 | 67,26 |
+  | **S4 = S3 + 4 YOLO** | **+4,53 (5/5)** | **57,89** | 82,63 | 57,25 | 21,65 | 70,02 |
+  | S5 = S4 + RT-DETR | +4,89 (5/5) | 58,33 | 82,42 | 58,23 | 22,40 | 70,25 |
+
+  - **S4 frente a S3** (el factor): +3,85 pp por partición, **5/5** (+2,03 / +3,67 / +2,61 / +4,83 / +6,10).
+  - S5 frente a S4: +0,36, 4/5.
+  - **La hipótesis se confirma con margen:** que los YOLO vean una caja de FRCNN es muy informativo, sobre todo en Bus (+5,0) y Truck (+4,6).
+  - Aun así, el techo es el ensemble: el rescoring no añade las cajas que solo encuentra YOLO, y S5 (58,33) queda por debajo de EXP-029d (59,06).
+
+  **Objetivo `ens`** (534 797 candidatos, 8,32 % TP; control EXP-029d, 59,06):
+
+  | Conjunto | Δ por partición frente al control | Agregado |
+  |---|---|---|
+  | E1 (clase y confianza; control) | +0,00 (4/5) | 58,73 |
+  | E2 (+ contexto) | +0,70 (5/5) | 59,04 |
+  | E3 (+ 5 miembros) | +0,79 (4/5) | 59,16 |
+  | E4 (+ RT-DETR testigo) | +0,96 (4/5) | 59,29 |
+
+  - Por pares: E2 frente a E1 +0,69 (5/5); **E3 frente a E2 +0,09 (3/5)**; E4 frente a E3 +0,18 (3/5).
+  - Las características de los miembros apenas aportan sobre la confianza fusionada, que ya contiene sus votos. Lo útil es el contexto, como en EXP-021.
+  - El agregado penaliza la mezcla de 5 calibraciones: E1 conserva el orden en cada partición y aun así pierde 0,33 en el agregado.
+  - **Bootstrap a conf 0,001** (200 réplicas, frente a EXP-029d):
+    - E4: +0,24 [−0,15; +0,86], P = 0,105 (1433362);
+    - E2: −0,01 [−0,32; +0,48], P = 0,39 (1433363);
+    - los dos **no concluyentes**.
+- **Conclusión:**
+  - Sobre un solo detector, el rescoring con evidencia de otros modelos funciona muy bien (+3,85 pp, 5/5). Pero lo que aporta ya lo recoge la fusión del ensemble.
+  - Sobre el ensemble, la ganancia por partición (+0,7–1,0, sobre todo por el contexto) no se confirma en el agregado. EXP-029d sigue siendo el mejor confirmado.
+  - E4 queda como candidato para EXP-028, igual que EXP-021 S3 y EXP-029e. Para test se entrenaría un único LightGBM con todo val, lo que evita la penalización por mezcla, pero entonces no queda val para medirlo: habría que decidirlo con CV.
 
 ### EXP-024 (primer paso): ensemble FRCNN + YOLO con las variantes de puntuación de FRCNN
 - **Fecha:** 2026-12-19 · **Base:** `ens_yolo_frcnn_tta` (56,11) · **Estado:** ejecutado y validado (1428156/157, CMP 1428158/159; repetición a conf 0,001 en 1428163)
@@ -906,6 +960,15 @@ Por ISS-004 y con autorización del usuario, se bajó con `scontrol update` el `
   - **Estimación lineal** (cota alta, porque incluye el arranque de los workers): unos 320 s/época a 800 y unos 390 s a 1024. A 1024 las 18 épocas podrían no caber en `max_hours` 1,9; si el tope actúa, EXP-011 tendrá menos épocas que EXP-009 y quedará anotado en `actual_epochs`.
 - **Cola (14/12, 00:14):** `standard-gpu-centos` está INACTIVE (solo r2n1). Con `--test-only`, EXP-009 en `standard-gpu` arrancaría el 15/12 a las 18:17 (peor caso) y el smoke en `debug-gpu` hoy a las 03:27.
 
+### CHG-026: `tools/exp024.py`, rescoring con características de otros detectores (2026-12-22)
+- Reutiliza de `tools/exp021.py`: `candidates` (S3), `labels_of`, `rescored`, la configuración de LightGBM y las mismas 5 particiones por escena (semilla 0).
+- **Nuevo:**
+  - `member_feats` (IoU y confianzas de cada detector miembro frente a cada candidato, `torchvision.ops.box_iou`);
+  - `context` (el contexto de S3 para cajas ya exportadas, sin características de vistas);
+  - `--target frcnn|ens`;
+  - comparación por pares de conjuntos (Δ por partición).
+- **Salidas:** `experiments/exp024/<target>/` y `preds/<stem>_e24<set>_val.npz`, utilizables con `tools/compare.py`.
+
 ### CHG-025: minería de negativos difíciles (`tools/hard_negatives.py`, `predict.py --split train`, `exp025`) (2026-12-21)
 - `predict.py --split train`: predice los 6838 tiles de train y guarda `preds/<run>_train.npz`, sin métricas ni submission (ISS-009).
 - `tools/hard_negatives.py` (CPU):
@@ -1328,6 +1391,7 @@ Por ISS-004 (cola de standard-gpu estimada hasta el 5/12), el usuario elige enco
 - [R15] Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., Liu, T.-Y. (2017). *LightGBM: A Highly Efficient Gradient Boosting Decision Tree*. NeurIPS. Gradient boosting con histogramas; se usa como clasificador TP/FP en el rescoring (EXP-021).
 - [R16] Zhao, Y., Lv, W., Xu, S., Wei, J., Wang, G., Dang, Q., Liu, Y., Chen, J. (2024). *DETRs Beat YOLOs on Real-time Object Detection* (RT-DETR). CVPR.
 - [R17] Shrivastava, A., Gupta, A., Girshick, R. (2016). *Training Region-based Object Detectors with Online Hard Example Mining* (OHEM). CVPR.
+- [R18] Wolpert, D. H. (1992). *Stacked generalization*. Neural Networks, 5(2), 241–259.
 
 ---
 

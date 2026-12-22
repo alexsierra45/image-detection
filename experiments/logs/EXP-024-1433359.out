@@ -1,0 +1,18 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r1n4.hpc.lan job=1433359 commit=eed0391 start=2026-12-22T11:37:46+01:00
+cmd: python tools/exp024.py --target frcnn --threads 8
+frcnn control: mAP50 0.5402, 727248 candidates, 6.07 % positive
+S3 (20 feats) mean fold Δ vs control +0.68 pp (5/5) | pooled 0.5421 (Δ +0.19)  mAcc 0.0605 mPrec 0.0363 mRec 0.7469  Small car 0.8025 Bus 0.5225 Truck 0.1709 Building 0.6726
+S4 (38 feats) mean fold Δ vs control +4.53 pp (5/5) | pooled 0.5789 (Δ +3.87)  mAcc 0.0605 mPrec 0.0363 mRec 0.7469  Small car 0.8263 Bus 0.5725 Truck 0.2165 Building 0.7002
+S5 (44 feats) mean fold Δ vs control +4.89 pp (5/5) | pooled 0.5833 (Δ +4.30)  mAcc 0.0605 mPrec 0.0363 mRec 0.7469  Small car 0.8242 Bus 0.5823 Truck 0.2240 Building 0.7025
+PAIR S4 vs S3: mean fold Δ +3.85 pp, folds improved 5/5, per fold +2.03 +3.67 +2.61 +4.83 +6.10
+PAIR S5 vs S4: mean fold Δ +0.36 pp, folds improved 4/5, per fold -0.52 +0.34 +0.45 +0.97 +0.57
+-> /media/beegfs/home/y404/y404034/image-detection/experiments/exp024/frcnn
+end=2026-12-22T11:40:45+01:00 exit=0

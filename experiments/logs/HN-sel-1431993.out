@@ -8,3 +8,57 @@ The following have been reloaded with a version change:
 
 host=r3n1.hpc.lan job=1431993 commit=a889124 start=2026-12-21T12:56:54+01:00
 cmd: python tools/hard_negatives.py
+{
+ "base": "EXP-030_yolo11m_1024",
+ "classes": [
+  "Truck",
+  "Building"
+ ],
+ "conf": 0.25,
+ "top_frac": 0.15,
+ "copies": 1,
+ "train": {
+  "tiles": 6838,
+  "bg_fp": {
+   "Truck": 3158,
+   "Building": 34315
+  },
+  "bg_fp_per_tile": {
+   "Truck": 0.46183094472067854,
+   "Building": 5.018280198888564
+  },
+  "tiles_with_fp": 5899
+ },
+ "val": {
+  "tiles": 768,
+  "bg_fp": {
+   "Truck": 428,
+   "Building": 5172
+  },
+  "bg_fp_per_tile": {
+   "Truck": 0.5572916666666666,
+   "Building": 6.734375
+  },
+  "tiles_with_fp": 682
+ },
+ "selected": 1026,
+ "selected_share_of_bg_fp": {
+  "Truck": 0.3454718176060798,
+  "Building": 0.47737141191898586
+ },
+ "min_score_selected": 4.59415590763092,
+ "selected_gt_per_class": {
+  "Small car": 26214,
+  "Bus": 782,
+  "Truck": 1452,
+  "Building": 96757
+ },
+ "train_gt_per_class": {
+  "Small car": 169689,
+  "Bus": 5671,
+  "Truck": 9515,
+  "Building": 249288
+ },
+ "train_hn_images": 7864
+}
+end=2026-12-21T12:57:46+01:00 exit=0

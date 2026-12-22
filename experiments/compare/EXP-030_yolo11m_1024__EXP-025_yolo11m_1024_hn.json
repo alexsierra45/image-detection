@@ -1,0 +1,28 @@
+{
+ "base": "EXP-030_yolo11m_1024",
+ "new": "EXP-025_yolo11m_1024_hn",
+ "conf": 0.01,
+ "max_det": null,
+ "base_metrics": {
+  "mAP50": 0.5413552749376919,
+  "mean_accuracy": 0.1588760687368989,
+  "mean_precision": 0.15235861129305744,
+  "mean_recall": 0.6250222414180064
+ },
+ "new_metrics": {
+  "mAP50": 0.5390956104994222,
+  "mean_accuracy": 0.16469405002734258,
+  "mean_precision": 0.15910859676786246,
+  "mean_recall": 0.6140524577499493
+ },
+ "bootstrap": {
+  "delta": -0.0022596644382696374,
+  "ci95": [
+   -0.012224590034072648,
+   0.008542068011195754
+  ],
+  "p_le_0": 0.726,
+  "n_boot": 500
+ },
+ "verdict": "no concluyente"
+}

@@ -1,0 +1,28 @@
+{
+ "base": "ens_e29_17b_y5_y3_y30_y33",
+ "new": "ens_e29_5_hn",
+ "conf": 0.01,
+ "max_det": null,
+ "base_metrics": {
+  "mAP50": 0.5864519910882695,
+  "mean_accuracy": 0.18086310138344003,
+  "mean_precision": 0.13152230319734756,
+  "mean_recall": 0.6885449521765021
+ },
+ "new_metrics": {
+  "mAP50": 0.5875273477088259,
+  "mean_accuracy": 0.18212922698284678,
+  "mean_precision": 0.13428451888923904,
+  "mean_recall": 0.6880812863561727
+ },
+ "bootstrap": {
+  "delta": 0.0010753566205563558,
+  "ci95": [
+   -0.0004865369517712381,
+   0.0023420028552078634
+  ],
+  "p_le_0": 0.074,
+  "n_boot": 500
+ },
+ "verdict": "no concluyente"
+}

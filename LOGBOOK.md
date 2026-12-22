@@ -22,9 +22,9 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 | Entorno | Magerit: `.venv` con Python 3.13.5, torch 2.6.0+cu124, Ultralytics 8.4.218 (CHG-001). GPU *pendiente de verificar* (`slurm/gpu_check.sbatch`) |
 | Datos | Split por escena fijo (DEC-002): train 6838 / val 768 tiles (55 escenas). Export a YOLO en `cache/yolo` (CHG-002): 481 105 cajas, 7 descartadas, 44 344 recortadas al borde |
 | Métrica | Port 1:1 de la del profesor (CHG-003), validado: GT → mAP 1; versión rápida == referencia |
-| Mejor experimento | Mejor global: **ensemble de 5 con TTA: EXP-017b + EXP-005 + EXP-003 + EXP-030 + EXP-033 (EXP-029d), 59,06 %** (+0,24 [+0,04; +0,41] frente al de 4, 58,78; frente al de la entrega 2, 56,11). Mejor de dos etapas: EXP-017b con TTA, 55,31. Mejor de una etapa: YOLO11m/l a 1024 con TTA, unos 55,8 (EXP-032/033; diferencias dentro del ruido entre semillas, EXP-034) |
+| Mejor experimento | Mejor global: **ensemble de 5 con TTA: EXP-017b + EXP-005 + EXP-003 + EXP-030 + EXP-033 (EXP-029d), 59,06 %** (+0,24 [+0,04; +0,41] frente al de 4, 58,78; frente al de la entrega 2, 56,11). Mejor de dos etapas: EXP-017b con TTA, 55,31. Mejor de una etapa: YOLO11m/l a 1024 con TTA, unos 55,8 (EXP-032/033; diferencias dentro del ruido entre semillas, EXP-034). Candidato: + RT-DETR-L (EXP-029e), 59,20, +0,15 no concluyente al umbral de exportación |
 | Referencia | Notebook del profesor (KerasCV YOLOv8-xs, 40 épocas, split aleatorio por tile): mAP 19,73 %, mRecall 21,07 %, mPrecision 37,37 %, mAccuracy 33,92 %. No comparable con nuestro split |
-| Próximo paso | **Entrega 3** (DEC-011, cierra el 5/7/2027): inventario en `experiments/experimentos.csv`. Hechos el 19/12: EXP-003/004/005, 014b, 017b/c, 018–023, 024a y 029. En curso: EXP-030 (YOLO11m a 1024). Después: incorporar EXP-030 al ensemble, EXP-024 completo, EXP-025/026 y la selección final EXP-028 |
+| Próximo paso | **Entrega 3** (DEC-011, cierra el 5/7/2027): inventario en `experiments/experimentos.csv`. Hechos hasta el 22/12: EXP-003..005, 014b, 017b/c, 018–025, 029–035. RT-DETR (EXP-035) y los negativos difíciles (EXP-025) no dan mejoras concluyentes. Siguiente: EXP-024 completo (reescoring con features de YOLO), EXP-026 (clases raras) y la selección final EXP-028 (bootstrap por escena, ablación, reentreno en train+val) |
 
 ## Índice de experimentos
 
@@ -56,12 +56,14 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 | EXP-029b | 2026-12-19 | P10 | Ensemble EXP-017b + EXP-005 + EXP-003 + EXP-030 (TTA, pesos iguales) | EXP-029 | **58,78** | 73,48 | 5,33 | 8,17 | `ens_e29_17b_y5_y3_y30` | validado (1428482): +0,37 [+0,16; +0,65] |
 | EXP-029c | 2026-12-19 | P10 | Ensemble de 5: EXP-029b + EXP-032 | EXP-029b | 59,01 | 73,35 | 5,53 | 8,33 | `ens_e29_17b_y5_y3_y30_y32` | validado (1428519): +0,19 [−0,02; +0,43], no concluyente |
 | EXP-029d | 2026-12-21 | P10 | Ensemble de 5: EXP-029b + EXP-033 (YOLO11l) | EXP-029b | **59,06** | 73,37 | 5,51 | 8,29 | `ens_e29_17b_y5_y3_y30_y33` | validado (1431574): +0,24 [+0,04; +0,41] |
+| EXP-029e | 2026-12-22 | P10 | Ensemble de 6: EXP-029d + EXP-035 (RT-DETR-L) | EXP-029d | 59,20 | 73,81 | 4,96 | 7,93 | `ens_e29_5_rtdetr` | validado (1433333): +0,42 [+0,19; +0,75] a conf 0,01, pero +0,15 [−0,06; +0,48] a 0,001 (1433348): no concluyente |
+| EXP-029f | 2026-12-22 | P10 | Ensemble de 6: EXP-029d + EXP-025 con TTA | EXP-029d | 59,15 | 73,07 | 5,64 | 8,37 | `ens_e29_5_hn` | validado (1433335): +0,11 [−0,05; +0,23], no concluyente |
 | EXP-030 | 2026-12-19 | P10 | YOLO11m a 1024 | EXP-005 | 54,37 | 64,18 | 8,35 | 8,18 | `EXP-030_yolo11m_1024` | validado (1428367): 54,37, +1,09 [+0,17; +2,11] frente a EXP-005; con TTA 55,15 |
 | EXP-032 | 2026-12-19 | P10 | Giros de 90° (transposición 0,5) | EXP-030 | 54,96 | 64,60 | 9,13 | 8,61 | `EXP-032_yolo11m_1024_rot90` | validado (1428402): 54,96, +0,55 [−0,49; +1,69] no concluyente; con TTA **55,78** |
 | EXP-033 | 2026-12-21 | P10 | Talla l (batch 8) | EXP-032 | 55,02 | 64,57 | 8,60 | | `EXP-033_yolo11l_1024_rot90` | validado (1431416): 55,02, +0,06 frente a EXP-032; la talla se satura |
 | EXP-034 | 2026-12-21 | P10 | Semilla 1 de EXP-030 y EXP-032 | EXP-030 / EXP-032 | | | | | `*_s1` | validado: s1 54,12 / 54,09; efecto de los giros +0,59 (s0) y −0,03 (s1), **sin efecto** |
-| EXP-025 | 2026-12-21 | P10 | Negativos difíciles: ×2 el 15 % de tiles con más FP de fondo de Truck/Building | EXP-030 | | | | | `EXP-025_yolo11m_1024_hn` | enviado (selección 1431993 → entrenamiento 1431994; ISS-009) |
-| EXP-035 | 2026-12-21 | P10 | Detector RT-DETR-L (AdamW 1e-4, 300 queries) | EXP-030 | | | | | `EXP-035_rtdetr_l_1024` | smoke validado (1431948); run enviado (1431949) |
+| EXP-025 | 2026-12-21 | P10 | Negativos difíciles: ×2 el 15 % de tiles con más FP de fondo de Truck/Building | EXP-030 | 54,20 | 63,29 | 8,52 | 8,48 | `EXP-025_yolo11m_1024_hn` | validado (1431994): 54,20, −0,23 [−1,22; +0,85]; con TTA 55,27; en el ensemble +0,11 n.s. |
+| EXP-035 | 2026-12-21 | P10 | Detector RT-DETR-L (AdamW 1e-4, 300 queries) | EXP-030 | 52,66 | 65,01 | 10,10 | 16,37 | `EXP-035_rtdetr_l_1024` | validado (1431949): −1,48 [−3,63; +0,45]; Bus +2,8, Truck +2,4, Small car −8,3 |
 | EXP-014b | 2026-12-19 | P10 | Umbral por clase sobre el modelo final | EXP-010 + NMS 0,5 + TTA | | | | | — | validado: la CV no favorece el umbral por clase; umbral global |
 | EXP-017b | 2026-12-19 | P10 | 36 épocas con giros | EXP-017 / EXP-017c | 52,54 | 72,17 | 5,20 | 8,72 | `EXP-017b_frcnn_rot90_36ep` | validado (1428151): +2,39 frente a 017c, +0,97 frente a 017; con TTA **55,31** |
 | EXP-017c | 2026-12-19 | P10 | 36 épocas sin giros (control) | EXP-010 nms05 | 50,25 | 71,29 | 5,59 | 9,47 | `EXP-017c_frcnn_36ep` | validado (1428152): sobreajusta tras la época 17; −0,86 [−1,88; +0,08] |
@@ -105,6 +107,18 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
   - Las predicciones sobre train están sesgadas por la memorización: el modelo ya vio esos tiles, así que encuentra menos FP que en datos nuevos. `hard_negatives.py` compara la tasa de FP de fondo por tile en train y en val para medirlo.
   - EXP-018 vio tejados sin anotar entre los FP de fondo. Sobremuestrear esos tiles enseña a suprimir objetos reales no etiquetados.
 - **Criterio:** IC del bootstrap frente a EXP-030 > 0 (con la referencia del ruido entre semillas de EXP-034, 0,25–0,87 pp), con subida de AP en Truck y Building; después, que aporte al ensemble.
+- **Selección** (1431993, COMPLETED en 54 s; `experiments/hard_negatives/EXP-030_yolo11m_1024.json`):
+  - **FP de fondo por tile** (conf ≥ 0,25): en train, Truck 0,46 y Building 5,02; en val, 0,56 y 6,73. Train da el 83 % y el 75 % de la tasa de val. El sesgo por memorización existe pero es moderado: los FP de train sirven para elegir tiles.
+  - **Tiles elegidos:** 1026 (15 % de train, score mínimo 4,59). Concentran el 35 % de los FP de fondo de Truck y el 48 % de los de Building.
+  - Lista de entrenamiento: 7864 imágenes (6838 + 1026).
+  - **Confusión del factor:** como la puntuación suma los FP y Building tiene unas 10 veces más, la selección la dominan los tiles densos en edificios. Esos tiles contienen el 39 % de los Building anotados de train (96 757 de 249 288), frente al 15 % de Truck (1452 de 9515). Así que EXP-025 sobremuestrea también positivos de Building, no solo fondo difícil. Si mejora Building pero no Truck, no se podrá separar una cosa de la otra. La variante natural sería puntuar solo con Truck.
+- **Resultado** (1431994, COMPLETED en 2 h 38 min, sin errores): **54,20** · mRec 63,29 · mPrec 8,52 · Small car 81,39 · Bus 53,00 · Truck 17,26 · Building 65,16.
+  - 73 épocas (7864 imágenes por época), la mejor en la 34; EXP-030 tuvo la mejor en la 54.
+  - **Frente a EXP-030** (CMP 1433331, conf 0,01): −0,23 [−1,22; +0,85], no concluyente. Truck −0,6 y Building −0,4: **no baja los FP de fondo** lo bastante para notarse.
+  - **TTA** (1433332): 55,27, frente a 55,15 de EXP-030 con TTA.
+  - **Ensemble EXP-029d + EXP-025 con TTA** (`ens_e29_5_hn`, 1433335/336): 59,15, +0,11 [−0,05; +0,23], no concluyente.
+- **Conclusión:** el sobremuestreo de tiles con FP de fondo, tal como está (dominado por Building), no mejora. Se cierra IDEA-008 en esta forma. La variante puntuando solo Truck queda como idea de baja prioridad: el efecto esperable es pequeño y el ruido entre semillas es de 0,3–0,9 pp.
+
 
 ### EXP-035: RT-DETR-L a 1024 (IDEA-007)
 - **Fecha:** 2026-12-21 · **Base:** EXP-030 (YOLO11m a 1024, sin giros; 54,37, con TTA 55,15) · **Estado:** smoke validado (1431948); run enviado (1431949, `standard-gpu`, L40S, `--time` 3:50). Lanzado a petición del usuario ("lanza RT-DETR").
@@ -117,6 +131,16 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
   - Sin TTA: Ultralytics no admite `augment` en RT-DETR (vuelve a escala única).
 - **Hipótesis:** como modelo individual, probablemente peor que YOLO11m en objetos pequeños y tiles densos. Pero predice por conjuntos, sin NMS ni anclas [R16], así que sus errores deberían estar menos correlacionados con YOLO y Faster R-CNN y aportar al ensemble (EXP-022, EXP-029).
 - **Criterio:** IC > 0 del ensemble EXP-029d + EXP-035 frente a EXP-029d (59,06). Como modelo solo, se compara con EXP-030 por bootstrap.
+- **Resultado** (1431949, COMPLETED en 3 h 26 min, L40S, sin errores): **52,66** · mRec 65,01 · mPrec 10,10 · mAcc 16,37 · Small car 73,04 · Bus **55,47** · Truck **20,30** · Building 61,83.
+  - 58 épocas a unos 210 s/época; la mejor, la 27. Desde ahí el mAP de val se estanca y baja un poco (52,0 en la última), así que más presupuesto no habría ayudado.
+  - **Frente a EXP-030** (CMP 1433330, conf 0,01): −1,48 [−3,63; +0,45], no concluyente.
+    - Por clase: gana en Bus (+2,8) y Truck (+2,4), las clases más débiles, y pierde en Small car (−8,3) y Building (−3,7).
+    - La pérdida en Small car cuadra con el límite de 300 queries y con la debilidad conocida de los DETR en objetos pequeños, aunque aquí no está aislada.
+  - **Ensemble EXP-029d + EXP-035** (`ens_e29_5_rtdetr`, 1433333, pesos 1:1, IoU 0,5): **59,20** (+0,14 frente a 59,06) · Small car 83,33 (−0,41) · Bus 60,40 (+0,69) · Truck 23,22 (+0,66) · Building 69,87 (−0,34).
+    - Bootstrap a conf 0,01 (1433334): +0,42 [+0,19; +0,75], mejora.
+    - Con el corte a 0,01 la ganancia sale mayor que a 0,001: es la advertencia de siempre sobre el corte (EXP-021).
+    - **Bootstrap a conf 0,001** (1433348, 200 réplicas; el umbral real de exportación): +0,15 [−0,06; +0,48], P(Δ ≤ 0) = 0,11, **no concluyente**.
+- **Conclusión:** RT-DETR solo es peor que YOLO11m, pero aporta algo de diversidad en Bus y Truck. Al umbral de exportación, la mejora del ensemble (+0,15) no se distingue de 0. EXP-029d (59,06) sigue siendo el mejor confirmado; EXP-029e (59,20) queda como candidato para la selección final (EXP-028).
 
 ### EXP-033: YOLO11l a 1024 con giros
 - **Fecha:** 2026-12-21 · **Base:** EXP-032 (YOLO11m a 1024 con giros; 54,96, con TTA 55,78) · **Estado:** enviado (1431416, `standard-gpu`, L40S, `--time` 3:50, `time` 3,4 h). Propuesta 1 de `next-ideas`, lanzada a petición del usuario.
@@ -1084,14 +1108,14 @@ Probablemente Codabench usa el mismo código. Por eso `to_submission` escribe si
 - **Éxito:** un `conf` que mantenga el mAP@50 a < 0,2 pp del máximo y mejore las otras tres.
 
 ### IDEA-007: RT-DETR-L a 1024 con giros, para la diversidad del ensemble · prioridad media (2026-12-21)
-- **Estado:** en prueba → EXP-035 (sin giros, por EXP-034).
+- **Estado:** probada → EXP-035: peor solo (52,66); en el ensemble, 59,20 (EXP-029e), +0,15 no concluyente a conf 0,001. Candidato para EXP-028.
 - **Qué:** detector con transformer, sin anclas ni NMS (Ultralytics `rtdetr-l.pt`).
 - **Por qué:** el ensemble gana sobre todo con modelos que se equivocan distinto (EXP-022, EXP-029). Un detector con predicción por conjuntos aporta errores menos correlacionados con YOLO y Faster R-CNN [R16].
 - **Coste y riesgo:** parecido a EXP-033, más la descarga de pesos y un smoke test. Los DETR suelen ser más débiles en objetos pequeños y aquí hay tiles con más de 1000 objetos (límite de consultas: 300 por defecto).
 - **Éxito:** IC > 0 del ensemble de 4 + RT-DETR frente al de 4, aunque solo no gane a YOLO.
 
 ### IDEA-008: negativos difíciles para Truck y Building (EXP-025 del plan) · prioridad media (2026-12-21)
-- **Estado:** en prueba → EXP-025 (base EXP-030, sin giros, por EXP-034).
+- **Estado:** probada → EXP-025: sin mejora (−0,23, n.s.). Variante pendiente: puntuar solo Truck (baja prioridad).
 - **Qué:** sobremuestrear en el entrenamiento los tiles con más falsos positivos de fondo del modelo base (EXP-032), calculados en train con validación cruzada o con predicciones de train.
 - **Por qué:** EXP-018 mide que quitar los FP de fondo subiría Truck +23,7 pp, el error dominante de la clase más débil. Es heurística de *hard example mining*, sin cita verificada todavía.
 - **Coste:** 2,6 h de GPU más el código del muestreador (Ultralytics no tiene pesos por imagen; habría que duplicar entradas en la lista de train).

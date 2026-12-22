@@ -186,18 +186,26 @@ def to_submission(dets, filenames):
     """dets: {filename: (boxes (N,4) xyxy, scores (N,), labels (N,))}; every filename gets an entry.
 
     Detections are written per image and per class sorted by descending confidence: the reference evaluator
-    sorts the boxes but not their confidences (ISS-001), so pre-sorted input keeps them aligned."""
+    sorts the boxes but not their confidences (ISS-001), so pre-sorted input keeps them aligned.
+
+    Coordinates are integers as in the professor's cell 23, but ROUNDED, not truncated with int(): truncation shifts
+    every box up to 1 px towards the origin and cost -0.63 pp of val mAP@50 (ISS-010). Boxes with zero width or
+    height after rounding (sub-pixel slivers on the tile border from YOLO TTA) are dropped."""
     out = {'images': {}, 'annotations': {}, 'categories': CATEGORIES}
     a_idx = 0
     for i, f in enumerate(filenames):
         boxes, scores, labels = dets.get(f, (np.zeros((0, 4)), np.zeros(0), np.zeros(0, int)))
+        bi = np.round(np.asarray(boxes, dtype=np.float64).reshape(-1, 4)).astype(np.int64)
+        keep = (bi[:, 2] > bi[:, 0]) & (bi[:, 3] > bi[:, 1])
         image_id = os.path.basename(f)
-        out['images'][i] = {'image_id': image_id, 'filename': f, 'num_objects': int(len(boxes)), 'width': TILE, 'height': TILE}
+        out['images'][i] = {'image_id': image_id, 'filename': f, 'num_objects': int(keep.sum()), 'width': TILE, 'height': TILE}
         order = np.lexsort((-np.asarray(scores), np.asarray(labels)))
         for j in order:
-            x1, y1, x2, y2 = boxes[j]
+            if not keep[j]:
+                continue
+            x1, y1, x2, y2 = (int(v) for v in bi[j])
             out['annotations'][a_idx] = {'image_id': image_id, 'category_id': CATEGORIES[int(labels[j])],
-                                         'bbox': (int(x1), int(y1), int(x2), int(y2)), 'confidence': str(float(scores[j]))}
+                                         'bbox': (x1, y1, x2, y2), 'confidence': str(float(scores[j]))}
             a_idx += 1
     return out
 

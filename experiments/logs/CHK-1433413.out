@@ -1,0 +1,20 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r3n1.hpc.lan job=1433413 commit=59c9efc start=2026-12-22T12:22:13+01:00
+cmd: python /home/y404/SCRATCH/y404034/tmp/int_val.py
+GT integer-valued fraction 1.0
+ens_final_f17b_y5_y30_y33 float 0.59035 {'Small car': 0.837, 'Bus': 0.5958, 'Truck': 0.2244, 'Building': 0.7042} 540519
+ens_final_f17b_y5_y30_y33 trunc 0.5841 {'Small car': 0.8185, 'Bus': 0.5933, 'Truck': 0.2241, 'Building': 0.7004} 540075
+ens_final_f17b_y5_y30_y33 round 0.59026 {'Small car': 0.8358, 'Bus': 0.5964, 'Truck': 0.2244, 'Building': 0.7044} 539210
+ens_final_f17b_y5_y30_y33 outward 0.58816 {'Small car': 0.8234, 'Bus': 0.5986, 'Truck': 0.224, 'Building': 0.7066} 540519
+EXP-010_frcnn_anch16_nms05_tta float 0.53913 {'Small car': 0.7896, 'Bus': 0.5282, 'Truck': 0.1757, 'Building': 0.6631} 728751
+EXP-010_frcnn_anch16_nms05_tta trunc 0.53279 {'Small car': 0.7688, 'Bus': 0.5267, 'Truck': 0.1747, 'Building': 0.661} 728751
+EXP-010_frcnn_anch16_nms05_tta round 0.53786 {'Small car': 0.7853, 'Bus': 0.5264, 'Truck': 0.1767, 'Building': 0.663} 728751
+EXP-010_frcnn_anch16_nms05_tta outward 0.53649 {'Small car': 0.7739, 'Bus': 0.5324, 'Truck': 0.1757, 'Building': 0.664} 728751
+end=2026-12-22T12:22:43+01:00 exit=0

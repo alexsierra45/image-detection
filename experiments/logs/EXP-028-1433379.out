@@ -1,0 +1,36 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r3n2.hpc.lan job=1433379 commit=59c9efc start=2026-12-22T11:58:13+01:00
+cmd: python tools/exp028.py --procs 8
+VAR control      mAP50 0.5391  Small car 0.7896 Bus 0.5282 Truck 0.1757 Building 0.6631  boxes/tile 949
+VAR single_y32   mAP50 0.5578  Small car 0.8222 Bus 0.5433 Truck 0.1968 Building 0.6687  boxes/tile 521
+VAR single_f17b  mAP50 0.5531  Small car 0.7979 Bus 0.5538 Truck 0.1836 Building 0.6771  boxes/tile 820
+VAR ens4         mAP50 0.5878  Small car 0.8366 Bus 0.5946 Truck 0.2188 Building 0.7012  boxes/tile 706
+VAR ens5         mAP50 0.5906  Small car 0.8374 Bus 0.5971 Truck 0.2256 Building 0.7021  boxes/tile 696
+VAR ens6_rtdetr  mAP50 0.5920  Small car 0.8333 Bus 0.6040 Truck 0.2322 Building 0.6987  boxes/tile 729
+VAR ens5_E4      mAP50 0.5929  Small car 0.8362 Bus 0.5908 Truck 0.2264 Building 0.7184  boxes/tile 696
+VAR loo_f17b     mAP50 0.5768  Small car 0.8310 Bus 0.5754 Truck 0.2162 Building 0.6848  boxes/tile 592
+VAR loo_y5       mAP50 0.5898  Small car 0.8342 Bus 0.5992 Truck 0.2226 Building 0.7031  boxes/tile 695
+VAR loo_y3       mAP50 0.5903  Small car 0.8370 Bus 0.5958 Truck 0.2244 Building 0.7042  boxes/tile 704
+VAR loo_y30      mAP50 0.5889  Small car 0.8352 Bus 0.5954 Truck 0.2239 Building 0.7010  boxes/tile 700
+VAR loo_y33      mAP50 0.5878  Small car 0.8366 Bus 0.5946 Truck 0.2188 Building 0.7012  boxes/tile 706
+PAIR control      -> ens5         Δ +5.14 pp  IC95 [+3.96, +6.61]  P(Δ<=0) 0.000  mejora  | sin 1 escena: [+4.83, +5.44], cambios de signo 0; más influyentes: 2009 -0.32; 31 +0.30; 888 +0.30
+PAIR single_y32   -> ens5         Δ +3.28 pp  IC95 [+2.58, +4.29]  P(Δ<=0) 0.000  mejora  | sin 1 escena: [+3.08, +3.52], cambios de signo 0; más influyentes: 31 +0.24; 1192 -0.20; 360 +0.13
+PAIR single_f17b  -> ens5         Δ +3.75 pp  IC95 [+2.46, +4.77]  P(Δ<=0) 0.000  mejora
+PAIR ens4         -> ens5         Δ +0.28 pp  IC95 [+0.03, +0.43]  P(Δ<=0) 0.015  mejora
+PAIR ens5         -> ens6_rtdetr  Δ +0.15 pp  IC95 [-0.06, +0.44]  P(Δ<=0) 0.065  no concluyente  | sin 1 escena: [+0.10, +0.27], cambios de signo 0; más influyentes: 418 +0.12; 888 +0.06; 1192 +0.05
+PAIR ens5         -> ens5_E4      Δ +0.24 pp  IC95 [-0.28, +1.16]  P(Δ<=0) 0.175  no concluyente  | sin 1 escena: [+0.14, +0.47], cambios de signo 0; más influyentes: 2574 +0.23; 107 +0.22; 888 +0.13
+PAIR control      -> single_y32   Δ +1.86 pp  IC95 [+0.33, +3.15]  P(Δ<=0) 0.015  mejora
+PAIR loo_f17b     -> ens5         Δ +1.37 pp  IC95 [+0.99, +1.65]  P(Δ<=0) 0.000  mejora
+PAIR loo_y5       -> ens5         Δ +0.08 pp  IC95 [-0.13, +0.31]  P(Δ<=0) 0.225  no concluyente
+PAIR loo_y3       -> ens5         Δ +0.02 pp  IC95 [-0.19, +0.24]  P(Δ<=0) 0.475  no concluyente
+PAIR loo_y30      -> ens5         Δ +0.17 pp  IC95 [-0.05, +0.43]  P(Δ<=0) 0.090  no concluyente
+PAIR loo_y33      -> ens5         Δ +0.28 pp  IC95 [-0.01, +0.45]  P(Δ<=0) 0.030  no concluyente
+-> /media/beegfs/home/y404/y404034/image-detection/experiments/exp028
+end=2026-12-22T12:14:35+01:00 exit=0

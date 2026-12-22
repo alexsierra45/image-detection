@@ -22,7 +22,7 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 | Entorno | Magerit: `.venv` con Python 3.13.5, torch 2.6.0+cu124, Ultralytics 8.4.218 (CHG-001). GPU *pendiente de verificar* (`slurm/gpu_check.sbatch`) |
 | Datos | Split por escena fijo (DEC-002): train 6838 / val 768 tiles (55 escenas). Export a YOLO en `cache/yolo` (CHG-002): 481 105 cajas, 7 descartadas, 44 344 recortadas al borde |
 | Métrica | Port 1:1 de la del profesor (CHG-003), validado: GT → mAP 1; versión rápida == referencia |
-| Mejor experimento | Mejor global: **ensemble de 5 con TTA: EXP-017b + EXP-005 + EXP-003 + EXP-030 + EXP-033 (EXP-029d), 59,06 %** (+0,24 [+0,04; +0,41] frente al de 4, 58,78; frente al de la entrega 2, 56,11). Mejor de dos etapas: EXP-017b con TTA, 55,31. Mejor de una etapa: YOLO11m/l a 1024 con TTA, unos 55,8 (EXP-032/033; diferencias dentro del ruido entre semillas, EXP-034). Candidato: + RT-DETR-L (EXP-029e), 59,20, +0,15 no concluyente al umbral de exportación |
+| Mejor experimento | **Modelo final de la entrega 3 (DEC-013, EXP-028): ensemble de 4 con TTA: EXP-017b + EXP-005 + EXP-030 + EXP-033, 59,03 %** en val (+5,14 [+3,96; +6,61] frente al envío de la entrega 2, IC por escena). Igual que el de 5 (EXP-029d, 59,06), con un modelo menos. Mejor individual: EXP-032 con TTA, 55,78. Envío listo y verificado: `submissions/ens_final_f17b_y5_y30_y33/prediction.zip` (export corregido, ISS-010) |
 | Referencia | Notebook del profesor (KerasCV YOLOv8-xs, 40 épocas, split aleatorio por tile): mAP 19,73 %, mRecall 21,07 %, mPrecision 37,37 %, mAccuracy 33,92 %. No comparable con nuestro split |
 | Próximo paso | **Entrega 3** (DEC-011, cierra el 5/7/2027): inventario en `experiments/experimentos.csv`. Hechos hasta el 22/12: EXP-003..005, 014b, 017b/c, 018–025, 029–035. RT-DETR (EXP-035) y los negativos difíciles (EXP-025) no dan mejoras concluyentes. Siguiente: EXP-024 completo (reescoring con features de YOLO), EXP-026 (clases raras) y la selección final EXP-028 (bootstrap por escena, ablación, reentreno en train+val) |
 
@@ -51,6 +51,7 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 | EXP-021 | 2026-12-19 | P10 | Rescoring LightGBM (3 conjuntos de características, 5 particiones por escena) | EXP-019 A1 | 54,21 (agregado) | | | | — | validado (1428139): S3 +0,68 pp por partición, 5/5 mejoran; S1/S2 ≈ 0 |
 | EXP-022 | 2026-12-19 | P10 | Cobertura YOLO11s frente a Faster R-CNN | — | | | | | — | validado: complementarios en coche/edificio (unión +6–8 pp de recall a top 100); YOLO no aporta Bus/Truck nuevos |
 | EXP-023 | 2026-12-19 | P10 | Ensemble: pesos FRCNN/YOLO 1–3 × IoU 0,5/0,6 | ens_yolo_frcnn_tta | 56,16 | 74,29 | 3,92 | 6,39 | — | validado: 1:1 es lo mejor; IoU 0,6 +0,05, IC [−0,06; +0,18] no concluyente |
+| EXP-028 | 2026-12-22 | P10 | Selección final: ablación + bootstrap por escenas | EXP-010 nms05 tta | | | | | `ens_final_f17b_y5_y30_y33` | validado §5.1–5.3: ensemble frente a control +5,14 [+3,96; +6,61] por escena; elegido el de 4 sin YOLO11m 640 (DEC-013) |
 | EXP-024 | 2026-12-22 | P10 | Rescoring + características de otros detectores (`frcnn`: S4 vs S3; `ens`: E3 vs E2) | EXP-021 S3 / EXP-029d | | | | | `*_e24*` | validado: `frcnn` S4 frente a S3 +3,85 pp (5/5), agregado 57,89; `ens` E3 frente a E2 +0,09 (3/5), E4 59,29, IC [−0,15; +0,86] no concluyente |
 | EXP-024a | 2026-12-19 | P10 | Ensemble 1:1 con FRCNN reescalado por S3 (y A1) | ens_yolo_frcnn_tta | 56,33 | 74,04 | 4,26 | 7,06 | — | validado: +0,22 pp, IC (conf 0,001) [−0,12; +0,54] no concluyente |
 | EXP-029 | 2026-12-19 | P10 | Ensemble EXP-017b + EXP-005 + EXP-003 (TTA, 1:1:1) | ens_yolo_frcnn_tta | **58,41** | 73,76 | 5,13 | 8,07 | `ens_e29_17b_y5_y3` | validado (1428360): +2,18 [+1,53; +2,84] |
@@ -94,6 +95,78 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
   - El de 3 modelos es el **mejor resultado del proyecto: 58,41 en val**.
   - Añadir un segundo Faster R-CNN (EXP-010, correlacionado con EXP-017b) no aporta.
   - Es una combinación de una y dos etapas. Como "mejor modelo de dos etapas" sigue figurando EXP-017b con TTA (55,31).
+
+### EXP-028: selección final (plan §5)
+- **Fecha:** 2026-12-22 · **Control:** EXP-010 + NMS 0,5 + TTA (modelo enviado en la entrega 2, 53,90) · **Estado:** §5.1–5.5 ejecutados y validados; envío preparado y verificado, pendiente de subir (decisión del usuario). Lanzado a petición del usuario ("sigue con EXP-028").
+- **§5.1, mejor individual frente a mejor combinación, con ablación:**
+  - individuales: EXP-032 con TTA (55,78) y EXP-017b con TTA (55,31);
+  - ensembles: EXP-029b (4), EXP-029d (5), EXP-029e (6, + RT-DETR-L) y EXP-029d con el rescoring E4 de EXP-024;
+  - ablación: EXP-029d quitando un miembro cada vez (5 ensembles de 4, la misma `fusion.fuse` que `tools/ensemble.py`).
+- **§5.2, incertidumbre por escenas:**
+  - bootstrap pareado que remuestrea las 55 escenas de val completas (con reemplazo; el mismo remuestreo para los dos miembros del par), conf 0,001, 200 réplicas;
+  - dependencia de zonas: la diferencia se recalcula quitando cada escena (jackknife). Se dan el rango, los cambios de signo y las 3 escenas más influyentes.
+  - El bootstrap por escena respeta la correlación entre tiles de una misma escena, a diferencia del bootstrap por imagen usado hasta ahora (`compare.py`), así que sus IC son más anchos y más honestos. Remuestrear los conglomerados completos es el bootstrap por bloques o conglomerados [R19].
+- **§5.3, criterio:** se elige la variante con mejora consistente (IC por escena > 0). Si la diferencia es incierta, la más sencilla. Las pérdidas en Truck o Bus y el coste (número de modelos, ms/tile) se explican.
+- **Resultados §5.1–5.3** (1433379, COMPLETED en 16 min; `experiments/exp028/`). Conf 0,001; IC 95 % por escena, 200 réplicas:
+
+  | Variante | mAP@50 | Small car | Bus | Truck | Building | Cajas/tile |
+  |---|---|---|---|---|---|---|
+  | control (EXP-010 + TTA) | 53,91 | 78,96 | 52,82 | 17,57 | 66,31 | 949 |
+  | EXP-032 + TTA (mejor individual) | 55,78 | 82,22 | 54,33 | 19,68 | 66,87 | 521 |
+  | EXP-017b + TTA | 55,31 | 79,79 | 55,38 | 18,36 | 67,71 | 820 |
+  | ensemble de 4 (EXP-029b) | 58,78 | 83,66 | 59,46 | 21,88 | 70,12 | 706 |
+  | **ensemble de 5 (EXP-029d)** | **59,06** | 83,74 | 59,71 | 22,56 | 70,21 | 696 |
+  | ensemble de 6 + RT-DETR (EXP-029e) | 59,20 | 83,33 | 60,40 | 23,22 | 69,87 | 729 |
+  | EXP-029d + rescoring E4 | 59,29 | 83,62 | 59,08 | 22,64 | 71,84 | 696 |
+
+  | Par (base → nueva) | Δ pp | IC 95 % por escena | Sin una escena (jackknife) |
+  |---|---|---|---|
+  | control → ensemble de 5 | +5,14 | [+3,96; +6,61] **mejora** | [+4,83; +5,44], sin cambios de signo |
+  | EXP-032 → ensemble de 5 | +3,28 | [+2,58; +4,29] **mejora** | [+3,08; +3,52], sin cambios de signo |
+  | EXP-017b → ensemble de 5 | +3,75 | [+2,46; +4,77] **mejora** | |
+  | control → EXP-032 | +1,86 | [+0,33; +3,15] mejora | |
+  | ensemble de 5 → + RT-DETR | +0,15 | [−0,06; +0,44] no concluyente | [+0,10; +0,27] |
+  | ensemble de 5 → + E4 | +0,24 | [−0,28; +1,16] no concluyente | [+0,14; +0,47] |
+
+  **Ablación** (ensemble de 5 frente a quitar un miembro):
+
+  | Miembro quitado | mAP@50 sin él | Aportación | IC 95 % por escena |
+  |---|---|---|---|
+  | EXP-017b (FRCNN 36 épocas) | 57,68 | +1,37 | [+0,99; +1,65] **mejora** |
+  | EXP-033 (YOLO11l 1024) | 58,78 | +0,28 | [−0,01; +0,45], P = 0,03 (con otra semilla del remuestreo, ens4 → ens5: [+0,03; +0,43]); en el límite |
+  | EXP-030 (YOLO11m 1024) | 58,89 | +0,17 | [−0,05; +0,43] |
+  | EXP-005 (YOLO11s 1024) | 58,98 | +0,08 | [−0,13; +0,31] |
+  | EXP-003 (YOLO11m 640) | 59,03 | +0,02 | [−0,19; +0,24] |
+
+  - La combinación gana al mejor individual y al control con margen. Ninguna escena sola cambia la conclusión: el jackknife se mueve ±0,3 pp. **No depende de unas pocas zonas.**
+  - El componente clave es el detector de dos etapas (+1,37, sobre todo en Bus y Building). Los YOLO son redundantes entre sí: cada uno aporta poco.
+  - Los quitar-uno de Truck no muestran ningún miembro imprescindible para Truck, salvo EXP-017b (−0,94 pp) y EXP-033 (−0,68 pp).
+- **Elección (DEC-013):** ensemble de 4: EXP-017b + EXP-005 + EXP-030 + EXP-033, todos con TTA (`ens_final_f17b_y5_y30_y33`, 59,03 en val).
+
+- **§5.4, umbrales con el modelo elegido** (val `ens_final_f17b_y5_y30_y33` 59,03, 1433397; barrido 1433398; umbral por clase 1433399):
+  - **Barrido del umbral global:**
+
+    | conf | mAP@50 | mAcc | mPrec | mRec | Cajas |
+    |---|---|---|---|---|---|
+    | **0,001** | **59,04** | 8,2 | 5,4 | 73,6 | 540 519 |
+    | 0,01 | 58,65 | 18,0 | 13,1 | 69,1 | 240 060 |
+    | 0,05 | 57,62 | 33,4 | 25,1 | 64,5 | 122 124 |
+    | 0,25 | 51,22 | 53,6 | 44,7 | 51,1 | 60 268 |
+    | 0,4 | 44,94 | 55,8 | 51,0 | 42,0 | 44 884 |
+
+    El tope de 1500 cajas por tile no actúa: con `max_det` 1000 la diferencia es menor de 0,01 pp.
+  - **Umbral por clase** (repetición de EXP-014, CV de 2 particiones por escena):
+    - con la salvaguarda de mAP: +11–12 pp de mAcc, pero −0,7 y −0,1 pp de mAP en las dos particiones;
+    - con la media de las 4 métricas: mixto (+0,5 y −3,1 pp de mAP).
+    - Como en EXP-014/014b, el umbral por clase no gana de forma consistente.
+  - **Configuraciones:**
+    - **ranking** (la que decide, mAP@50): umbral global 0,001;
+    - **precisión** (separada, solo si se quiere priorizar mAcc y mPrec): umbral global 0,25–0,4, con mAP 51–45.
+- **§5.5, predicciones de test regeneradas y verificadas:**
+  - 4 miembros con TTA en L40S (1433400–403: 174 / 29 / 37 / 43 ms/tile, unos 283 ms/tile en total más la fusión) y ensemble de test (1433404).
+  - La primera verificación (1433405) **falló**: 511 cajas con x1 = x2 o y1 = y2. Investigándolo apareció ISS-010: el export truncaba las coordenadas con `int()`.
+  - Corregido (CHG-029) y regenerado (1433414): `submissions/ens_final_f17b_y5_y30_y33/prediction.zip`, 852 imágenes, 630 624 detecciones (740 por imagen, máx. 1500), conf mínima 0,001. **Verificación OK** (1433415).
+  - *Pendiente:* subida a Codabench (decisión del usuario) y anotación de la nota.
 
 ### EXP-025: negativos difíciles para Truck y Building (IDEA-008)
 - **Fecha:** 2026-12-21 · **Base:** EXP-030 (YOLO11m a 1024, sin giros; 54,37, con TTA 55,15) · **Estado:** predicción en train 1431990 (`debug-gpu`): npz válido, pero el trabajo falló después (ISS-009). Cadena relanzada: selección 1431993 (`debug`, CPU) → entrenamiento 1431994 (`standard-gpu`, L40S, `--time` 2:55). Lanzado a petición del usuario ("lanza los negativos difíciles").
@@ -960,6 +1033,27 @@ Por ISS-004 y con autorización del usuario, se bajó con `scontrol update` el `
   - **Estimación lineal** (cota alta, porque incluye el arranque de los workers): unos 320 s/época a 800 y unos 390 s a 1024. A 1024 las 18 épocas podrían no caber en `max_hours` 1,9; si el tope actúa, EXP-011 tendrá menos épocas que EXP-009 y quedará anotado en `actual_epochs`.
 - **Cola (14/12, 00:14):** `standard-gpu-centos` está INACTIVE (solo r2n1). Con `--test-only`, EXP-009 en `standard-gpu` arrancaría el 15/12 a las 18:17 (peor caso) y el smoke en `debug-gpu` hoy a las 03:27.
 
+### CHG-029: `to_submission` redondea las coordenadas y descarta cajas de área 0 (2026-12-22)
+- Coordenadas con `np.round` en lugar de `int()`. Siguen siendo enteros, como en la celda 23.
+- Se descartan las cajas con ancho o alto 0 tras redondear; `num_objects` cuenta solo las escritas.
+- Efecto en val: −0,01 pp frente a no convertir (antes −0,63; ISS-010). Afecta a `predict.py`, `tools/ensemble.py` y a los notebooks, que usan `to_submission`.
+
+### CHG-028: `tools/check_submission.py`, verificación independiente del envío (2026-12-22)
+- Comprueba un `prediction.zip`:
+  - estructura (solo `prediction.json`, claves de la celda 23 del notebook del profesor);
+  - las 852 imágenes de test, cada una una vez;
+  - `image_id` conocidos y clases válidas;
+  - bbox finitas, ordenadas y dentro del tile (±1 px);
+  - confianza como cadena finita en [0, 1];
+  - como mucho 1500 detecciones por imagen.
+- Sale con código 1 si falla algo.
+- Validado con el envío de la entrega 2 (`EXP-010_nms05_tta`: 852 imágenes, 843 014 detecciones, conf mínima 0,001, OK).
+
+### CHG-027: `tools/exp028.py`, selección final con ablación y bootstrap por escenas (2026-12-22)
+- Construye en proceso los ensembles sin un miembro (`fusion.fuse`, pesos 1, IoU 0,5) y carga las demás variantes desde `preds/`.
+- Bootstrap pareado por escenas y jackknife por escena, paralelizados con `multiprocessing`.
+- Salidas: `experiments/exp028/{variants.csv,pairs.csv,summary.json}`.
+
 ### CHG-026: `tools/exp024.py`, rescoring con características de otros detectores (2026-12-22)
 - Reutiliza de `tools/exp021.py`: `candidates` (S3), `labels_of`, `rescored`, la configuración de LightGBM y las mismas 5 particiones por escena (semilla 0).
 - **Nuevo:**
@@ -1138,6 +1232,21 @@ Probablemente Codabench usa el mismo código. Por eso `to_submission` escribe si
   2. Dejar EXP-001 en 50 épocas y reentrenar EXP-002 sin `time` (otra hora de GPU y otra cola).
   3. Dejarlo así y declarar la comparación confundida en el informe.
 - **Decisión del usuario (2026-11-24):** opción 1, aplicada en CHG-010.
+
+### ISS-010: el export truncaba las coordenadas a entero y costaba −0,63 pp de mAP@50 · resuelta (CHG-029)
+- **Qué:** `to_submission` escribía `int(x)` (truncamiento), copiado de la celda 23 del notebook del profesor. Todas las cajas se desplazaban hasta 1 px hacia el origen. Las cajas reales son enteras (100 % de los valores), así que el truncamiento no compensa nada.
+- **Medido en val** (1433412), mismo evaluador, exportando como el envío:
+
+  | Conversión | Ensemble final | EXP-010 + TTA (envío de la entrega 2) |
+  |---|---|---|
+  | sin convertir | 59,04 | 53,91 |
+  | **truncar (antes)** | **58,41 (−0,63)** | **53,28 (−0,63)** |
+  | redondear (ahora) | 59,03 (−0,01) | 53,79 (−0,13) |
+  | hacia fuera (floor/ceil) | 58,82 | 53,65 |
+
+  - Lo que más pierde es Small car (−1,85 en el ensemble): en un objeto de unos 15 px, 1 px de desplazamiento pesa mucho en el IoU.
+- **Consecuencia:** las notas de Codabench anteriores (44,78 de EXP-002 y las de la entrega 2) se obtuvieron con el truncamiento. Parte de la diferencia entre val y test viene de aquí. Las métricas de val del proyecto se calculan sin convertir, así que no están afectadas.
+- **Cómo se encontró:** el nuevo `check_submission.py` (CHG-028) detectó 511 cajas con x1 = x2: astillas de menos de 1 px en el borde del tile que dejan las cajas degeneradas de la TTA de YOLO, convertidas en ancho 0 al truncar.
 
 ### ISS-009: `predict.py --split train` caía en el código de la submission · resuelta (CHG-025)
 - **Qué pasó** (2026-12-21, trabajo 1431990, FAILED tras 2 min 40 s):
@@ -1347,6 +1456,15 @@ Por ISS-004 (cola de standard-gpu estimada hasta el 5/12), el usuario elige enco
 - Referencias renumeradas: [2] SSD, [8] Faster R-CNN, [9] Fast R-CNN, [10] WBF.
 - `make bundle D=02`: 0 errores, ~1717 palabras (~6,0 páginas estimadas), 10 frames y 10,5 min de notas.
 
+### DEC-013: modelo final de la entrega 3 = ensemble de 4 sin YOLO11m a 640 (2026-12-22)
+- **Elegido:** EXP-017b + EXP-005 + EXP-030 + EXP-033 con TTA, fusión 1:1, IoU 0,5, conf 0,001 (59,03 en val).
+- **Por qué** (EXP-028, regla del plan §5.3: "si la diferencia es incierta, conservar la más sencilla"):
+  - Las alternativas más complejas no se distinguen del ensemble de 5 con IC por escena: + RT-DETR +0,15 [−0,06; +0,44]; + rescoring E4 +0,24 [−0,28; +1,16].
+  - Quitar EXP-003 (YOLO11m a 640) del ensemble de 5 cambia −0,02 [−0,24; +0,19]. Es el miembro con menor aportación, así que un modelo menos por el mismo mAP.
+- **Coste:** Truck −0,12 y Bus −0,13 frente al de 5, dentro del ruido.
+- **Advertencia:** la ablación se elige sobre val, el mismo conjunto que la mide. El efecto de esa selección es pequeño porque solo se quita el miembro con aportación ≈ 0, pero conviene tenerlo presente.
+- **Descartados:** EXP-029e y E4 (no concluyentes). Siguen siendo opciones si se quiere apostar por la estimación puntual, pero no se justifican con la evidencia.
+
 ### DEC-011: alcance y protocolo de la entrega 3 (2026-12-19)
 **Enunciado:** "Conduct all previously planned experiments and tests that could not be completed in earlier phases, refining the final model". Abre el 22/12/2026 y cierra el **5/7/2027**. El usuario aporta un plan detallado (§1–§5): inventario de pendientes, protocolo, diagnóstico EXP-018, refinamiento EXP-019..027 y selección EXP-028.
 **Decisiones:**
@@ -1392,6 +1510,7 @@ Por ISS-004 (cola de standard-gpu estimada hasta el 5/12), el usuario elige enco
 - [R16] Zhao, Y., Lv, W., Xu, S., Wei, J., Wang, G., Dang, Q., Liu, Y., Chen, J. (2024). *DETRs Beat YOLOs on Real-time Object Detection* (RT-DETR). CVPR.
 - [R17] Shrivastava, A., Gupta, A., Girshick, R. (2016). *Training Region-based Object Detectors with Online Hard Example Mining* (OHEM). CVPR.
 - [R18] Wolpert, D. H. (1992). *Stacked generalization*. Neural Networks, 5(2), 241–259.
+- [R19] Davison, A. C., Hinkley, D. V. (1997). *Bootstrap Methods and their Application*. Cambridge University Press. Cap. 3.8 (datos con estructura jerárquica: remuestrear los conglomerados).
 
 ---
 

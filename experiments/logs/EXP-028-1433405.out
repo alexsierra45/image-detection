@@ -1,0 +1,15 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r3n1.hpc.lan job=1433405 commit=59c9efc start=2026-12-22T12:20:07+01:00
+cmd: python tools/check_submission.py submissions/ens_final_f17b_y5_y30_y33/prediction.zip
+submissions/ens_final_f17b_y5_y30_y33/prediction.zip: 852 imágenes, 631953 detecciones (742/imagen, máx 1500), conf mínima 0.0010, por clase {'Small car': 165642, 'Bus': 14117, 'Truck': 39826, 'Building': 412368}
+ERROR anotaciones inválidas: {'bbox': 511}
+FALLA
+srun: error: r3n1: task 0: Exited with exit code 1
+end=2026-12-22T12:20:12+01:00 exit=1

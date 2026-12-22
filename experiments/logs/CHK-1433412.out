@@ -1,0 +1,15 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r3n1.hpc.lan job=1433412 commit=59c9efc start=2026-12-22T12:21:32+01:00
+cmd: python /home/y404/SCRATCH/y404034/tmp/degen_val.py
+float 0.590346 {'AP_Small car': 0.83699, 'AP_Bus': 0.59579, 'AP_Truck': 0.22442, 'AP_Building': 0.70419} 540519
+int 0.584103 {'AP_Small car': 0.81854, 'AP_Bus': 0.59335, 'AP_Truck': 0.22415, 'AP_Building': 0.70038} 540519
+int+drop 0.584104 {'AP_Small car': 0.81854, 'AP_Bus': 0.59335, 'AP_Truck': 0.22415, 'AP_Building': 0.70038} 540075
+dropped 444
+end=2026-12-22T12:21:46+01:00 exit=0

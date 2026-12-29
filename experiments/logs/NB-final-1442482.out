@@ -1,0 +1,44 @@
+apps/avx512-2025: este nodo no es Intel. Para nodos AMD Zen 5 usa 'module load
+apps/zen5-2025' y para GPU usa 'module load apps/gpu-2025'. 
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r2n8.hpc.lan job=1442482 gres=0 commit=8896108 start=2026-12-29T06:13:20+01:00
+cmd: python tools/run_notebook.py xview_detection_final.ipynb --python .venv/bin/python
+name, memory.total [MiB], driver_version
+NVIDIA L40S, 46068 MiB, 615.71.10
+06:13:22 START /media/beegfs/home/y404/y404034/image-detection/xview_detection_final.ipynb (18 cells) kernel=.venv/bin/python progress=/tmp/run_notebook_9ycpgxab/xview_detection_final.running.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+06:13:23 cell 1 start: import torch
+06:13:27 cell 1 done in 4s
+06:13:27 cell 2 start: # Final model: 4 members, each one entry of the model definitions (swe
+06:13:27 cell 2 done in 0s
+06:13:27 cell 3 start: import os
+06:13:34 cell 3 done in 7s
+06:13:34 cell 5 start: gt = load_annotations()
+06:13:37 cell 5 done in 3s
+06:13:37 cell 6 start: members = {}
+06:13:37 cell 6 done in 0s
+06:13:37 cell 7 start: fig, axes = plt.subplots(2, len(members), figsize=(4.2 * len(members),
+06:13:39 cell 7 done in 2s
+06:13:39 cell 9 start: def predict_member(mb, files):
+06:17:10 cell 9 done in 211s
+06:17:10 cell 10 start: print('Confusion matrix (rows = annotation, cols = prediction, [BACKGR
+06:17:12 cell 10 done in 1s
+06:17:12 cell 11 start: # The other three Codabench metrics count every exported detection, so
+06:17:14 cell 11 done in 3s
+06:17:14 cell 12 start: # Two validation tiles: annotations (white) and detections with confid
+06:17:16 cell 12 done in 2s
+06:17:16 cell 14 start: anns = test_filenames()
+06:21:03 cell 14 done in 227s
+06:21:03 cell 15 start: out = Path('submissions/notebook_final')      # keep apart from the ot
+06:21:11 cell 15 done in 7s
+06:21:11 cell 16 start: # Format check of the zip (tools/check_submission.py) and agreement wi
+06:21:16 cell 16 done in 5s
+06:21:19 DONE: outputs written to /media/beegfs/home/y404/y404034/image-detection/xview_detection_final.ipynb
+end=2026-12-29T06:21:19+01:00 exit=0

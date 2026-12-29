@@ -1140,7 +1140,8 @@ Por ISS-004 y con autorización del usuario, se bajó con `scontrol update` el `
   - En la fase 2 se añaden dos frases: el test de las fases 1 y 2 queda claramente por debajo de la validación (unos 8-9 pp), mientras que desde la fase 3 la diferencia es ≤ 1 pp. La causa no se diagnostica (DEC-020 de reconocimiento).
 - **Pendiente:**
   - compilar en Overleaf, porque no hay LaTeX local;
-  - los 3 notebooks nuevos (trabajos 1442482-84).
+  - los notebooks de las fases 4 y 5 de reconocimiento. Sus trabajos 1442483-84 fallaron por el `.venv` (ISS-027 de reconocimiento) y se relanzaron como 1444434-35;
+  - el de la fase 3 de detección ya está validado (CHG-031).
 
 ### CHG-032: el pipeline del informe admite una entrega que importa otras (2026-12-29, DEC-014)
 - **`scripts/build_results.py`:**
@@ -1170,6 +1171,12 @@ Por ISS-004 y con autorización del usuario, se bajó con `scontrol update` el `
     - `prediction.zip` en `submissions/notebook_final/` con `to_submission` (redondeo, CHG-029), verificado con `tools/check_submission.py` y comparado con el zip enviado.
 - **Por qué:** el enunciado pide un notebook por fase con la implementación y los resultados del mejor modelo. Reentrenar los 4 miembros (unas 10 h de GPU) no aporta nada a la reproducción, porque el código de entrenamiento queda en el notebook tras el flag (decisión del usuario, DEC-014).
 - **Ejecución:** trabajo 1442482 (`standard-gpu`, L40S). **Criterio:** reproducir val 59,03 y un zip equivalente al enviado.
+- **Resultado** (trabajo 1442482: COMPLETED en 8 min, exit 0). Validado en las salidas del notebook y comparando los zips:
+  - **val:** mAP@50 **59,04** (59,039), mAcc 8,20, mRec 73,56 y mPrec 5,41, con 540 509 detecciones. La referencia (EXP-028 §5.4) daba 59,04 con 540 519: hay 10 cajas menos, sin efecto con dos decimales. La causa no se ha investigado; pueden ser el no determinismo de la GPU o el driver nuevo (ISS-027 de reconocimiento).
+  - **Miembros con TTA:** Faster R-CNN 55,31; YOLO11s-1024 54,41; YOLO11m-1024 55,15; YOLO11l-1024 55,78.
+  - **Test:** 852 tiles y 630 624 detecciones, las mismas en cada imagen que el zip enviado (`ens_final_f17b_y5_y30_y33`). `check_submission.py` da OK.
+    - Caja a caja, 15 de las 630 624 cajas se desplazan 1 px y las confianzas difieren como mucho 1,2·10⁻⁷ (la precisión de float32). Es compatible con pequeñas diferencias de coma flotante antes del redondeo. Es el mismo envío.
+  - Copiado a `final_delivery/notebooks/detection_phase3_final.ipynb`.
 
 ### CHG-030: `scripts/cesvima_usage.py`, uso de Magerit desde la contabilidad de SLURM (2026-12-29, DEC-014)
 - **Qué:** lee `sacct -X` del usuario (una línea por asignación) y atribuye cada trabajo a un proyecto por su directorio de trabajo.

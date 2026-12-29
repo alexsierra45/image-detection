@@ -25,6 +25,30 @@ SEARCH_PATH_LINE = ('\\makeatletter\\def\\input@path{{%(d)s/}}\\makeatother   %%
                     '\\AtBeginDocument{\\graphicspath{{%(d)s/}}}\n')
 
 
+def kinds(delivery_dir):
+    """Documents of a delivery: delivery.yaml `documents` (e.g. [report] for the final report, CHG-032), else both."""
+    import yaml
+    path = os.path.join(delivery_dir, 'delivery.yaml')
+    cfg = yaml.safe_load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
+    return tuple(cfg.get('documents', KINDS))
+
+
+def report_pages(delivery_dir):
+    """Expected page range of the report: delivery.yaml `report_pages` (default 4-6.5, the template rule)."""
+    import yaml
+    path = os.path.join(delivery_dir, 'delivery.yaml')
+    cfg = yaml.safe_load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
+    return tuple(cfg.get('report_pages', (4, 6.5)))
+
+
+def hide_logbook_ids(delivery_dir):
+    """delivery.yaml `hide_logbook_ids` (final report, CHG-035): the rendered text and tables must not cite logbook IDs."""
+    import yaml
+    path = os.path.join(delivery_dir, 'delivery.yaml')
+    cfg = yaml.safe_load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
+    return bool(cfg.get('hide_logbook_ids', False))
+
+
 def name(delivery_dir):
     """reports/delivery_02 -> delivery_02"""
     return os.path.basename(os.path.normpath(delivery_dir))
@@ -62,6 +86,6 @@ def write_main(delivery_dir, kind, src=None):
 
 
 if __name__ == '__main__':
-    for k in KINDS:
+    for k in kinds(sys.argv[1]):
         p = write_main(sys.argv[1], k)
         print('%-9s %s' % ('written' if p else 'exists', main_file(sys.argv[1], k)))

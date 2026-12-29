@@ -1,0 +1,124 @@
+# Figures of the final report (DEC-014) that are NEW: recognition phase 5 and detection phase 3. The figures of the
+# earlier phases are imported from their deliveries (delivery.yaml `imports`) as figures/<prefix>-<id>.png, with their
+# captions as \figcaption{<prefix>-<id>}. English labels, Spanish captions, plot_theme style, validation only.
+
+# ------------------------------------------------------------------ detection, phase 3
+- id: det3-class-ap
+  type: class_ap
+  select:
+    runs:
+      - {model: yolo-s, label: "YOLO11s (phase 1)"}
+      - {model: d2-final, label: "Faster R-CNN (phase 2)"}
+      - {model: yolo-m-1024-rot-tta, label: "YOLO11m 1024"}
+      - {model: frcnn-36-rot-tta, label: "Faster R-CNN 36 ep"}
+      - {model: final, label: "Ensemble (final)"}
+  layout: full
+  options: {title: "AP@50 per class: best model of each phase"}
+  caption_es: "AP@50 por clase en validación del modelo final de cada fase de detección (YOLO11s, Faster R-CNN con TTA y el ensemble de 4) y de los dos mejores detectores individuales de la fase 3, todos con TTA salvo YOLO11s y con conf 0,001. Un run por modelo."
+  caption_slides_es: "AP@50 por clase: el mejor modelo de cada fase."
+
+- id: det3-decisions
+  type: forest
+  select:
+    items:
+      - {label: "YOLO11s -> YOLO11m (size)", path: experiments/compare/EXP-002_yolo11s__EXP-003_yolo11m.json, delta: [bootstrap, delta], lo: [bootstrap, ci95, 0], hi: [bootstrap, ci95, 1]}
+      - {label: "YOLO11n COCO -> from scratch", path: experiments/compare/EXP-001_yolo11n__EXP-004_yolo11n_scratch.json, delta: [bootstrap, delta], lo: [bootstrap, ci95, 0], hi: [bootstrap, ci95, 1]}
+      - {label: "YOLO11s 640 -> 1024 px", path: experiments/compare/EXP-002_yolo11s__EXP-005_yolo11s_1024.json, delta: [bootstrap, delta], lo: [bootstrap, ci95, 0], hi: [bootstrap, ci95, 1]}
+      - {label: "1024 px: YOLO11s -> m", path: experiments/compare/EXP-005_yolo11s_1024__EXP-030_yolo11m_1024.json, delta: [bootstrap, delta], lo: [bootstrap, ci95, 0], hi: [bootstrap, ci95, 1]}
+      - {label: "YOLO11m 1024 + 90° rotations", path: experiments/compare/EXP-030_yolo11m_1024__EXP-032_yolo11m_1024_rot90.json, delta: [bootstrap, delta], lo: [bootstrap, ci95, 0], hi: [bootstrap, ci95, 1]}
+      - {label: "YOLO11m -> l (1024, rotations)", path: experiments/compare/EXP-032_yolo11m_1024_rot90__EXP-033_yolo11l_1024_rot90.json, delta: [bootstrap, delta], lo: [bootstrap, ci95, 0], hi: [bootstrap, ci95, 1]}
+      - {label: "YOLO11m + hard negatives", path: experiments/compare/EXP-030_yolo11m_1024__EXP-025_yolo11m_1024_hn.json, delta: [bootstrap, delta], lo: [bootstrap, ci95, 0], hi: [bootstrap, ci95, 1]}
+      - {label: "YOLO11m -> RT-DETR-L", path: experiments/compare/EXP-030_yolo11m_1024__EXP-035_rtdetr_l_1024.json, delta: [bootstrap, delta], lo: [bootstrap, ci95, 0], hi: [bootstrap, ci95, 1]}
+      - {label: "Faster R-CNN 18 -> 36 epochs", path: experiments/compare/EXP-010_frcnn_anch16_nms05__EXP-017c_frcnn_36ep.json, delta: [bootstrap, delta], lo: [bootstrap, ci95, 0], hi: [bootstrap, ci95, 1]}
+      - {label: "Faster R-CNN 36 ep + rotations", path: experiments/compare/EXP-017c_frcnn_36ep__EXP-017b_frcnn_rot90_36ep.json, delta: [bootstrap, delta], lo: [bootstrap, ci95, 0], hi: [bootstrap, ci95, 1]}
+  options: {scale: 100, xlabel: "difference in val mAP@50 (pp), 95 % CI (per-image bootstrap)", title: "Phase 3: one factor at a time"}
+  layout: full
+  caption_es: "Fase 3 de detección: diferencia de mAP@50 de validación de cada cambio de un factor frente a su base, con su IC del 95 % (bootstrap pareado por imagen, conf 0,01, 500 réplicas; \\texttt{tools/compare.py}). En color, los IC que excluyen el 0. Diez comparaciones, todas las de modelos individuales entrenados en la fase 3."
+  caption_slides_es: "Fase 3: cada cambio frente a su base (IC 95 %)."
+
+- id: det3-ensemble
+  type: forest
+  select:
+    items:
+      - {label: "phase-2 model -> ensemble of 5", path: experiments/exp028/summary.json, delta: [pairs, "control->ens5", delta], lo: [pairs, "control->ens5", ci_lo], hi: [pairs, "control->ens5", ci_hi]}
+      - {label: "best single (YOLO11m + TTA) -> ensemble of 5", path: experiments/exp028/summary.json, delta: [pairs, "single_y32->ens5", delta], lo: [pairs, "single_y32->ens5", ci_lo], hi: [pairs, "single_y32->ens5", ci_hi]}
+      - {label: "+ RT-DETR-L (6 members)", path: experiments/exp028/summary.json, delta: [pairs, "ens5->ens6_rtdetr", delta], lo: [pairs, "ens5->ens6_rtdetr", ci_lo], hi: [pairs, "ens5->ens6_rtdetr", ci_hi]}
+      - {label: "+ LightGBM rescoring (E4)", path: experiments/exp028/summary.json, delta: [pairs, "ens5->ens5_E4", delta], lo: [pairs, "ens5->ens5_E4", ci_lo], hi: [pairs, "ens5->ens5_E4", ci_hi]}
+      - {label: "contribution of Faster R-CNN 36 ep", path: experiments/exp028/summary.json, delta: [pairs, "loo_f17b->ens5", delta], lo: [pairs, "loo_f17b->ens5", ci_lo], hi: [pairs, "loo_f17b->ens5", ci_hi]}
+      - {label: "contribution of YOLO11l 1024", path: experiments/exp028/summary.json, delta: [pairs, "loo_y33->ens5", delta], lo: [pairs, "loo_y33->ens5", ci_lo], hi: [pairs, "loo_y33->ens5", ci_hi]}
+      - {label: "contribution of YOLO11m 1024", path: experiments/exp028/summary.json, delta: [pairs, "loo_y30->ens5", delta], lo: [pairs, "loo_y30->ens5", ci_lo], hi: [pairs, "loo_y30->ens5", ci_hi]}
+      - {label: "contribution of YOLO11s 1024", path: experiments/exp028/summary.json, delta: [pairs, "loo_y5->ens5", delta], lo: [pairs, "loo_y5->ens5", ci_lo], hi: [pairs, "loo_y5->ens5", ci_hi]}
+      - {label: "contribution of YOLO11m 640", path: experiments/exp028/summary.json, delta: [pairs, "loo_y3->ens5", delta], lo: [pairs, "loo_y3->ens5", ci_lo], hi: [pairs, "loo_y3->ens5", ci_hi]}
+  options: {scale: 100, xlabel: "difference in val mAP@50 (pp), 95 % CI (scene bootstrap)", title: "Final selection (EXP-028)"}
+  layout: full
+  caption_es: "Selección final (EXP-028): diferencias de mAP@50 de validación con IC del 95 % por bootstrap pareado que remuestrea las 55 escenas de validación completas (200 réplicas, conf 0,001). Arriba, el ensemble de 5 frente a los modelos de partida y frente a dos añadidos; abajo, la aportación de cada miembro (ensemble de 5 menos el de 4 sin él). En color, los IC que excluyen el 0."
+  caption_slides_es: "Selección final: ensemble y aportación de cada miembro (IC por escena)."
+
+- id: det3-losses
+  type: losses
+  select:
+    runs:
+      - {model: frcnn-36-rot, label: "Faster R-CNN 36 ep (EXP-017b)"}
+      - {model: yolo-s-1024, label: "YOLO11s 1024 (EXP-005)"}
+      - {model: yolo-m-1024, label: "YOLO11m 1024 (EXP-030)"}
+      - {model: yolo-l-1024-rot, label: "YOLO11l 1024 (EXP-033)"}
+  layout: full
+  caption_es: "Pérdida de entrenamiento (discontinua) y de validación (continua) por época de los cuatro miembros del modelo final. Las pérdidas de Faster R-CNN (torchvision) y de YOLO (Ultralytics) no son comparables entre sí."
+  caption_slides_es: "Pérdidas de los cuatro miembros del modelo final."
+
+- id: det3-conf-sweep
+  type: conf_sweep
+  select: {model: final}
+  layout: full
+  caption_es: "Las cuatro métricas de evaluación del modelo final en validación según el umbral de confianza de exportación (máximo 1500 detecciones por imagen). El mAP@50 es máximo con el umbral mínimo; las otras tres métricas cuentan todas las detecciones exportadas."
+  caption_slides_es: "Métricas del modelo final según el umbral de exportación."
+
+- id: det3-pr
+  type: pr_curves
+  select: {model: final}
+  layout: full
+  caption_es: "Curvas precisión-recall por clase del modelo final en validación (IoU 0,5, conf 0,001)."
+  caption_slides_es: "Curvas PR por clase del modelo final."
+
+- id: det3-confusion
+  type: confusion
+  select: {model: final}
+  options: {conf: 0.25}
+  layout: full
+  caption_es: "Matriz de confusión del modelo final de detección en validación, con la clase BACKGROUND (filas: anotación; columnas: predicción; normalizada por filas), con las detecciones de confianza ≥ 0,25. La fila BACKGROUND reparte los falsos positivos según la clase predicha, y la columna BACKGROUND recoge los objetos no detectados."
+  caption_slides_es: "Matriz de confusión del modelo final de detección (conf ≥ 0,25)."
+
+# ------------------------------------------------------------------ recognition, phase 5 (../image-recognition)
+- id: rec5-cv
+  type: forest
+  select:
+    items:
+      - {label: "phase-4 recipe -> ViT fine-tuning recipe (EXP-067)", path: ../image-recognition/experiments/cv/compare_EXP-067_dinov3_recipe_vs_EXP-066_dinov3_dp.json, delta: [diff, acc], lo: [ci95, acc, 0], hi: [ci95, acc, 1]}
+      - {label: "DINOv3-L -> DINOv2-B backbone (EXP-070)", path: ../image-recognition/experiments/cv/compare_EXP-070_dinov2_recipe_vs_EXP-067_dinov3_recipe.json, delta: [diff, acc], lo: [ci95, acc, 0], hi: [ci95, acc, 1]}
+      - {label: "CutMix -> MixUp only (EXP-080)", path: ../image-recognition/experiments/cv/compare_EXP-080_dinov3_nocutmix_vs_EXP-067_dinov3_recipe.json, delta: [diff, acc], lo: [ci95, acc, 0], hi: [ci95, acc, 1]}
+      - {label: "+ flips, full D4 group (EXP-083)", path: ../image-recognition/experiments/cv/compare_EXP-083_dinov3_d4_vs_EXP-067_dinov3_recipe.json, delta: [diff, acc], lo: [ci95, acc, 0], hi: [ci95, acc, 1]}
+      - {label: "peak lr 5e-5 -> 8e-5 (EXP-084)", path: ../image-recognition/experiments/cv/compare_EXP-084_lr8e5_vs_EXP-067_dinov3_recipe.json, delta: [diff, acc], lo: [ci95, acc, 0], hi: [ci95, acc, 1]}
+      - {label: "layer-wise lr decay 0.85 -> 0.9 (EXP-084)", path: ../image-recognition/experiments/cv/compare_EXP-084_llrd09_vs_EXP-067_dinov3_recipe.json, delta: [diff, acc], lo: [ci95, acc, 0], hi: [ci95, acc, 1]}
+  options: {scale: 100, xlabel: "difference in out-of-fold accuracy (pp), 95 % CI", title: "Recognition phase 5: 5-fold cross-validation"}
+  layout: full
+  caption_es: "Fase 5 de reconocimiento: diferencia de \\emph{accuracy} fuera de fold (todas las imágenes etiquetadas, validación cruzada de 5 folds) de cada cambio frente a su base, con IC del 95 % por bootstrap pareado sobre las imágenes (\\texttt{tools/cv_eval.py}). En color, los IC que excluyen el 0. Seis comparaciones: todas las de un factor de la fase."
+  caption_slides_es: "Fase 5: cada cambio frente a su base (5 folds, IC 95 %)."
+
+- id: rec5-confusion
+  type: matrix
+  select: {path: ../image-recognition/experiments/cv/EXP-067_dinov3_recipe.json, field: [cm], classes_field: [recall]}
+  options: {title: "Final recipe (EXP-067), 5-fold out-of-fold"}
+  caption_es: "Matriz de confusión fuera de fold de la receta del modelo final de reconocimiento (EXP-067; todas las imágenes etiquetadas, cada una predicha por el modelo del fold que no la usó para entrenar), normalizada por filas (filas: anotación; columnas: predicción)."
+  caption_slides_es: "Matriz de confusión de la receta final de reconocimiento (5 folds)."
+
+- id: rec5-curves
+  type: keras_curves
+  select:
+    runs:
+      - {path: ../image-recognition/experiments/history/EXP-067_dinov3_recipe_f1.json, label: "fold 1"}
+      - {path: ../image-recognition/experiments/history/EXP-067_dinov3_recipe_f2.json, label: "fold 2"}
+      - {path: ../image-recognition/experiments/history/EXP-067_dinov3_recipe_f3.json, label: "fold 3"}
+      - {path: ../image-recognition/experiments/history/EXP-067_dinov3_recipe_f4.json, label: "fold 4"}
+      - {path: ../image-recognition/experiments/history/EXP-067_dinov3_recipe_f5.json, label: "fold 5"}
+  caption_es: "Pérdida y \\emph{accuracy} por época de la receta final de reconocimiento (EXP-067) en los 5 folds: entrenamiento (discontinua) y validación del fold (continua). En entrenamiento la pérdida es mayor y la \\emph{accuracy} menor que en validación porque se miden sobre imágenes mezcladas con MixUp/CutMix y con \\emph{label smoothing}."
+  caption_slides_es: "Curvas de la receta final de reconocimiento (5 folds)."

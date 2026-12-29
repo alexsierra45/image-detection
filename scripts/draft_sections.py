@@ -58,7 +58,7 @@ def main(delivery_dir, status_only=False):
     if not status_only:
         with open(state_path, 'w') as ofs:
             json.dump(state, ofs, indent=1, sort_keys=True)
-        for kind in project_paths.KINDS:
+        for kind in project_paths.kinds(delivery_dir):
             if project_paths.write_main(delivery_dir, kind):
                 print('%-12s %s' % ('written', project_paths.main_file(delivery_dir, kind)))
 

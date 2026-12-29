@@ -1,0 +1,240 @@
+% Fuentes: image-recognition LOGBOOK.md (EXP-000..EXP-084, DEC-006..DEC-023) e informes de sus entregas
+% (reports/overleaf/delivery_01, delivery_02, delivery_03_04), importados con los prefijos rec1, rec2 y rec34.
+% Fase 5: experiments/cv/*.json (validación cruzada) y LOGBOOK EXP-066..EXP-084 (claves rec5-*, rec-test-*).
+\section{Reconocimiento: de una red densa a un \emph{transformer} preentrenado}\label{sec:recognition}
+Las cinco fases siguen la secuencia del curso: redes densas (fases 1 y 2), redes convolucionales desde cero (fase 3),
+\emph{transfer learning} (fase 4) y una fase libre para refinar el mejor modelo (fase 5). Cada una parte del modelo
+final de la anterior.
+
+\subsection{Fase 1: hacer que una red densa entrene}
+El modelo del enunciado aplica una ReLU a los píxeles, que no son negativos, así que la ReLU es la identidad y el
+modelo se reduce a una regresión logística multinomial. Llega a un \emph{mean recall} de
+\res{rec1-baseline-mean-recall} y a una \emph{accuracy} de \res{rec1-baseline-val-acc}, no muy lejos de predecir
+siempre la clase mayoritaria (\res{rec1-majority-acc}). Su pérdida de entrenamiento se queda en torno a
+\res{rec1-baseline-train-loss}: no es un problema de capacidad, sino de optimización. Casi toda la fase consistió en
+diagnosticar por qué no entrenaba.
+
+\decisionpoint{Con píxeles en $[0, 255]$, los \emph{logits} iniciales son enormes, la softmax se satura y el gradiente
+apenas informa; normalizar la entrada es la práctica estándar~\cite{lecun}.}
+{Escalar a $[0, 1]$ dentro del modelo baja la pérdida dos órdenes de magnitud y sube el \emph{mean recall}
++\res{rec1-gain-normalisation}~pp. Estandarizar por canal, que en teoría condiciona mejor el problema, empeora con
+la misma \emph{learning rate}: el paso de Adam en un \emph{logit} crece con $\sum_i |x_i|$, mayor con entradas
+estandarizadas.}
+{El mismo argumento explica el resultado más llamativo de la fase: la resolución óptima es de solo
+\res{rec1-phase2-res}~$\times$~\res{rec1-phase2-res}~px (+\res{rec1-gain-resolution}~pp). A
+\res{rec1-res224-res}~px, también el entrenamiento empeora, así que no es sobreajuste. Con muchas más entradas, cada
+paso de Adam mueve más las preactivaciones; muchas ReLU quedan negativas para todas las imágenes y dejan de recibir
+gradiente. Medido sobre los modelos guardados, la fracción de unidades que no se activan con ninguna imagen de
+validación pasa del \res{rec1-phase2-inactive}\,\% a 16~px al \res{rec1-res224-inactive}\,\% a 224~px
+(Figura~\ref{fig:rec-activation}). Con la \emph{learning rate} óptima de cada resolución, esa fracción se iguala
+y el máximo sigue en 16~px.}
+{Entrada de 16~px con \texttt{Rescaling} dentro del modelo, de modo que entrenamiento, validación y test reciben el
+mismo preprocesado.}
+
+\begin{figure}[h]
+  \centering
+  \safegraphics[width=0.9\linewidth]{figures/rec1-activation.png}{}
+  \caption{\figcaption{rec1-activation}}\label{fig:rec-activation}
+\end{figure}
+
+Con la entrada fijada, el resto de la fase da mejoras menores. Una red de 4 capas de 256 unidades (\res{rec1-phase3-params}
+parámetros) supera a una sola capa en +\res{rec1-gain-depth}~pp y empata con otra de \res{rec1-big3layer-params}: la
+capacidad extra solo memoriza. LeakyReLU con $\alpha = \res{rec1-phase4-leaky-alpha}$~\cite{maas} elimina las unidades muertas
+(+\res{rec1-gain-activation}~pp). Al repetir con 3 semillas, Adam y SGD con momentum empatan
+(\res{rec1-adam-b1-mean-recall} y \res{rec1-sgd-m09-seeds-mean-recall}), y esa es la primera medida del ruido entre
+ejecuciones (\res{rec1-seed-noise-pp}~pp): varias decisiones anteriores, tomadas con una semilla, caían dentro de él.
+Elegimos Adam con batch de \res{rec1-final-batch}, que hace cada época \res{rec1-speedup-batch256} veces más rápida a
+cambio de \res{rec1-cost-batch256}~pp, menos que el ruido. El modelo final de la fase dobla el \emph{mean recall} de partida (\res{rec1-final-mean-recall}, $\times$\res{rec1-gain-total-ratio})
+y sube la \emph{accuracy} +\res{rec1-gain-total-acc}~pp, hasta \res{rec1-final-val-acc}. Sus curvas
+(Figura~\ref{fig:rec-stopping}) muestran cómo deciden la parada y las bajadas de la \emph{learning rate}.
+
+\subsection{Fase 2: regularizar un modelo limitado por el sesgo}
+El modelo de la fase 1 separa \res{rec2-phase0-gap-acc}~pp de \emph{accuracy} entre entrenamiento y validación, y en
+la fase 1 más parámetros solo aumentaban esa brecha. Todo apuntaba a sobreajuste. Si lo era, regularizar debía cerrar
+la brecha \emph{subiendo} la validación; si lo que limitaba era el sesgo del modelo, la cerraría bajando el
+entrenamiento, sin ganar nada en validación. Los experimentos de la fase (todos con 3 semillas) distinguen los dos
+casos.
+
+\textbf{La regularización explícita no ayuda.} Dropout~\cite{srivastava} cierra la brecha, pero hundiendo también la
+validación: \res{rec2-loss-dropout01}~pp con $p = 0{,}1$ y \res{rec2-loss-dropout05}~pp con $p = 0{,}5$, y la
+primera clase que se pierde es la más pequeña. L2 no cambia nada con $\lambda$ pequeña y empeora con
+$\lambda = 10^{-3}$; \emph{label smoothing}~\cite{szegedy}, \res{rec2-loss-ls01}~pp. Para descartar que fuera culpa
+de la red pequeña, cruzamos anchura (256 a 1024 unidades) y regularizador: Dropout cuesta menos cuanto más ancha es la
+red (de \res{rec2-cost-d02-w256} a \res{rec2-cost-d02-w1024}~pp con $p = 0{,}2$), pero ninguna celda supera al
+modelo sin regularizar (Figura~\ref{fig:rec-capreg}). Una red densa sobre píxeles no tiene ninguna invarianza
+espacial, y ese sesgo, no la varianza, es lo que la limita~\cite{goodfellow}.
+
+\begin{figure}[h]
+  \centering
+  \safegraphics[width=0.95\linewidth]{figures/rec2-capacity_reg.png}{}
+  \caption{\figcaption{rec2-capacity_reg}}\label{fig:rec-capreg}
+\end{figure}
+
+\textbf{Lo que sí funciona: invarianzas a través de los datos y una optimización más rápida.} Una imagen cenital no
+tiene orientación canónica, así que los giros de 90° conservan la etiqueta y, sobre la rejilla de píxeles, son
+permutaciones exactas. Con giros aleatorios, el \emph{mean recall} de entrenamiento baja y el de validación sube
+(+\res{rec2-gain-rot90}~pp): es la única técnica de la fase que cierra la brecha por el lado bueno. BatchNorm~\cite{ioffe}
+por sí solo aporta poco (+\res{rec2-gain-bn}~pp, gracias a que permite triplicar la \emph{learning rate}), pero con
+\emph{augmentation} quitarlo cuesta \res{rec2-loss-no-bn}~pp: con más variedad que ajustar, la optimización más rápida
+se nota. En cambio, la invarianza a traslaciones no se le puede dar a una red densa a 16~px: desplazar 1 o 2~px
+cuesta \res{rec2-loss-shift1} y \res{rec2-loss-shift2}~pp, porque un píxel es una fracción grande de un recorte
+encuadrado sobre el objeto. El último salto (+\res{rec2-gain-rlr8}~pp) no vino de una técnica, sino de la paciencia
+de \emph{ReduceLROnPlateau}: con giros, la validación oscila entre épocas y una paciencia corta bajaba la
+\emph{learning rate} antes de tiempo. El modelo final de la fase llega a \res{rec2-final-mean-recall} de
+\emph{mean recall} (+\res{rec2-gain-total}~pp) y \res{rec2-final-val-acc} de \emph{accuracy}
+(Figura~\ref{fig:rec-curves12}; matriz de confusión en la Figura~\ref{fig:rec2-confusion} del
+apéndice).
+
+En el test, los modelos de las dos primeras fases sacaron \res{rec-test-d1}~\% y \res{rec-test-d2}~\% de
+\emph{accuracy}. La mejora de la fase 2 se mantiene, pero los dos quedan claramente por debajo de su validación,
+mientras que desde la fase 3 la diferencia es de un punto o menos (Cuadro~\ref{tab:phases}). Sin las etiquetas del
+test no podemos saber por qué.
+
+\begin{figure}[h]
+  \centering
+  \begin{minipage}[t]{0.49\linewidth}\centering
+    \safegraphics[width=\linewidth]{figures/rec1-stopping.png}{}
+    \caption{\figcaption{rec1-stopping}}\label{fig:rec-stopping}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\linewidth}\centering
+    \safegraphics[width=\linewidth]{figures/rec2-overfitting_curves.png}{}
+    \caption{\figcaption{rec2-overfitting_curves}}\label{fig:rec-curves12}
+  \end{minipage}
+\end{figure}
+
+\subsection{Fase 3: redes convolucionales desde cero}
+\decisionpoint{Si el límite de las fases 1 y 2 era la falta de pesos compartidos, una CNN con la misma entrada de
+16~px debería superar a la red densa sin más píxeles ni más parámetros.}
+{Una CNN de 3 bloques con \emph{global average pooling}~\cite{lin} tiene \res{rec34-phase1-params} parámetros, frente
+a los \res{rec34-phase0-params} de la red densa.}
+{\res{rec34-phase1-val-acc} de \emph{accuracy} frente a \res{rec34-phase0-val-acc}: +\res{rec34-gain-conv}~pp con
+menos parámetros. Es el salto más grande de toda la competición, y viene del sesgo inductivo de la convolución
+(equivarianza a traslaciones y composición de patrones locales~\cite{goodfellow}), no de ver más información.}
+{La CNN pasa a ser la base.}
+
+Ahora sí la resolución ayuda, pero solo con profundidad suficiente (Figura~\ref{fig:rec-resdepth}): con 3
+bloques, subir de 32 a 112~px \emph{baja} la \emph{accuracy} de \res{rec34-r32-b3-val-acc} a
+\res{rec34-r112-b3-val-acc}, y con 5 bloques llega a \res{rec34-r112-b5-val-acc}. Con pocas capas, el campo receptivo
+cubre solo una parte del objeto, y el efectivo es aún menor que el teórico~\cite{luo}. Al cambiar el criterio a la
+\emph{accuracy}, revisamos el tratamiento del desbalance: el \emph{logit adjustment}~\cite{menon} sube el \emph{mean
+recall} +\res{rec34-gain-logitadj-mr}~pp pero baja la \emph{accuracy} (\res{rec34-loss-logitadj}~pp), como cabe esperar de
+un método que minimiza el error balanceado. Se descarta. De los regularizadores probados (recortes, color,
+\emph{Random Erasing}, MixUp~\cite{mixup}, CutMix~\cite{cutmix}, Dropout, \emph{weight decay}), solo los desplazamientos
+de $\pm 2$~px mejoran en las 3 semillas (+\res{rec34-gain-shift}~pp): lo que en la red densa no se podía aprender,
+la CNN lo aprovecha.
+
+Con la misma receta a 112~px, VGG16~\cite{vgg} con BatchNorm, ResNet50~\cite{resnet}, InceptionV3~\cite{inception} y
+la CNN propia quedan a menos de 1~pp entre sí (\res{rec34-phase5-val-acc}, \res{rec34-resnet50-scratch-val-acc},
+\res{rec34-inception-scratch-val-acc} y \res{rec34-phase4-val-acc}), aunque ResNet50 tiene
+\res{rec34-params-resnet-vs-cnn} veces más parámetros (Figura~\ref{fig:rec-scratch}). VGG16 sin
+normalización colapsa a la clase mayoritaria en 2 de 3 semillas. Con \res{rec1-n-train} imágenes, la arquitectura ya
+no era el cuello de botella; como ninguna ganaba, las combinamos. La TTA de giros y desplazamientos sube la CNN propia
++\res{rec34-tta-cnn-gain-acc}~pp, y el ensemble de 12 modelos (4 arquitecturas $\times$ 3 semillas) con TTA llega a
+\res{rec34-ens12-tta}~\cite{lakshminarayanan}. Reentrenado con entrenamiento y validación juntos, obtiene
+\res{rec-test-d3}~\% en el test.
+
+\begin{figure}[h]
+  \centering
+  \begin{minipage}[t]{0.47\linewidth}\centering
+    \safegraphics[width=\linewidth]{figures/rec34-res_depth.png}{}
+    \caption{\figcaption{rec34-res_depth}}\label{fig:rec-resdepth}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.51\linewidth}\centering
+    \safegraphics[width=\linewidth]{figures/rec34-scratch_archs.png}{}
+    \caption{\figcaption{rec34-scratch_archs}}\label{fig:rec-scratch}
+  \end{minipage}
+\end{figure}
+
+\subsection{Fase 4: \emph{transfer learning}}
+Para saber cuánto ajustar un modelo preentrenado recorrimos tres niveles~\cite{kornblith}: usarlo sin entrenar
+(CLIP~\cite{clip} \emph{zero-shot}, describiendo cada clase con texto), congelar sus \emph{features} con una sonda
+lineal encima y ajustarlo entero. CLIP acierta \res{rec34-clip-zeroshot}, prácticamente lo mismo que predecir la clase mayoritaria, y la
+mejor sonda lineal (\res{rec34-probe-dinov3-web}, de 10 \emph{backbones}) queda por debajo de entrenar desde cero
+(Figura~\ref{fig:rec-transfer}): las capas altas de un modelo de ImageNet son específicas de su tarea
+original~\cite{yosinski}, y una vista cenital está lejos de ese dominio. Con \emph{fine-tuning} completo, en cambio,
+todos los \emph{backbones} superan a su versión desde cero. ResNet50 llega a \res{rec34-resnet50-ft-val-acc}
+(+\res{rec34-gain-resnet-ft}~pp) y alcanza su mejor época mucho antes (Figura~\ref{fig:rec-convergence}). Dos
+variantes pensadas para proteger las \emph{features} preentrenadas empeoran: ajustar primero solo la cabeza
+(LP-FT~\cite{kumar}, \res{rec34-loss-lpft}~pp) y congelar las estadísticas de BatchNorm (\res{rec34-loss-bnfrozen}~pp),
+que deben adaptarse a otra distribución de color y textura~\cite{adabn}.
+
+\begin{figure}[h]
+  \centering
+  \begin{minipage}[t]{0.51\linewidth}\centering
+    \safegraphics[width=\linewidth]{figures/rec34-transfer_spectrum.png}{}
+    \caption{\figcaption{rec34-transfer_spectrum}}\label{fig:rec-transfer}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.47\linewidth}\centering
+    \safegraphics[width=\linewidth]{figures/rec34-convergence.png}{}
+    \caption{\figcaption{rec34-convergence}}\label{fig:rec-convergence}
+  \end{minipage}
+\end{figure}
+
+Lo que más pesa es la calidad del preentreno, no la arquitectura. Entre ViT~\cite{vit} del mismo tamaño, el
+preentreno autosupervisado de DINOv2-B~\cite{dinov2} supera al supervisado en +\res{rec34-gain-dinov2-vs-vitb}~pp, y
+DINOv3-L~\cite{dinov3} (\res{rec34-phase8-params} parámetros) llega a \res{rec34-phase8-val-acc},
++\res{rec34-gain-dinov3-vs-effnet}~pp sobre la mejor CNN. Su versión preentrenada con imágenes de satélite queda por
+debajo (\res{rec34-loss-sat}~pp): para recortes centrados en un objeto, la diversidad del preentreno web pesó más que
+la coincidencia de dominio. DINOv3-L alcanza su mejor época muy pronto (la \res{rec34-phase8-best-epoch}.ª) y después
+memoriza; \emph{stochastic depth}~\cite{stochdepth} con probabilidad 0,2, el regularizador habitual al ajustar
+ViT~\cite{howtovit}, reduce esa memorización y sube la clase más difícil (+\res{rec34-gain-dp-min}~pp de recall
+mínimo), aunque la \emph{accuracy} solo gana +\res{rec34-gain-dp}~pp, dentro del ruido. El envío de la fase son 3
+de estos modelos reentrenados con todas las imágenes: \res{rec-test-d4}~\% en el test.
+
+\subsection{Fase 5: una receta de \emph{fine-tuning} medida con validación cruzada}
+Con \res{rec1-n-valid} imágenes de validación, el error estándar de una \emph{accuracy} cercana a 0,86 es de unos
+\res{rec-val-se}~pp, y las mejoras que quedaban por probar eran de décimas. Por eso la fase 5 cambió el protocolo: cada
+variante se entrena en 5 folds estratificados, se evalúa con las predicciones fuera de fold de las \res{rec-n-labelled} imágenes
+etiquetadas y se compara con su base con un IC por \emph{bootstrap} pareado. Se acepta si el IC excluye el 0 o si
+mejoran al menos 4 de los 5 folds. La receta de la fase 4, repetida así, da
+\res{rec5-base-acc}~[\res{rec5-base-lo}; \res{rec5-base-hi}]: la línea base de la fase.
+
+\begin{figure}[h]
+  \centering
+  \safegraphics[width=0.78\linewidth]{figures/rec5-cv.png}{}
+  \caption{\figcaption{rec5-cv}}\label{fig:rec5-cv}
+\end{figure}
+
+La Figura~\ref{fig:rec5-cv} resume las seis comparaciones de un factor. El cambio que se acepta es la receta estándar
+de \emph{fine-tuning} de ViT~\cite{howtovit,beit}: AdamW~\cite{adamw}, \emph{learning rate} por capas que decae
+hacia la entrada, calentamiento y coseno, \emph{label smoothing}, MixUp/CutMix y una media móvil de los pesos. Es un
+paquete de cambios, no un solo factor, y lo aceptamos por poco: +\res{rec5-recipe-delta}~pp
+[\res{rec5-recipe-lo}; \res{rec5-recipe-hi}], con \res{rec5-recipe-folds} de 5 folds a favor. Sus curvas
+(Figura~\ref{fig:rec5-curves}) son estables y casi idénticas en los cinco folds, sin el pico temprano seguido de
+memorización de la fase 4. Lo demás no mejora: DINOv2-B como segundo \emph{backbone} queda
+\res{rec5-dinov2-acc} y no aporta al ensemble; quitar CutMix (\res{rec5-nocutmix-delta}~pp) o añadir volteos para
+completar el grupo de simetrías del cuadrado (\res{rec5-d4-delta}~pp) empatan. Subir la \emph{learning rate} a
+$8\cdot10^{-5}$ pasa la regla (+\res{rec5-lr-delta}~pp [\res{rec5-lr-lo}; \res{rec5-lr-hi}]), pero llegó con la fase
+ya cerrada y no se reentrenó el envío.
+
+\begin{figure}[h]
+  \centering
+  \safegraphics[width=0.95\linewidth]{figures/rec5-curves.png}{}
+  \caption{\figcaption{rec5-curves}}\label{fig:rec5-curves}
+\end{figure}
+
+\textbf{Dónde está el techo.} Los errores que quedan se concentran entre vehículos (Figuras~\ref{fig:rec34-confusion} y~\ref{fig:rec-confusion}):
+Truck tiene un recall de \res{rec5-recipe-truck} y se confunde con Small car, Bus y Dump truck. Con la receta de la
+fase 4, en el \res{rec5-top2-share}~\% de los errores la clase correcta es la segunda opción (\emph{accuracy} top-2 de
+\res{rec5-top2}). Revisamos a mano los \res{rec5-manual-n} errores fuera de fold más seguros entre vehículos: el
+\res{rec5-manual-unreadable}~\% de los recortes son ilegibles a esta resolución y el \res{rec5-manual-ambiguous}~\%
+son ambiguos incluso para nosotros. Una parte importante de lo que queda es ruido de etiqueta o falta de información en
+la imagen, no un defecto del modelo que otro experimento pudiera corregir.
+
+\begin{figure}[h]
+  \centering
+  \begin{minipage}[t]{0.49\linewidth}\centering
+    \safegraphics[width=\linewidth]{figures/rec34-confusion.png}{}
+    \caption{\figcaption{rec34-confusion}}\label{fig:rec34-confusion}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\linewidth}\centering
+    \safegraphics[width=\linewidth]{figures/rec5-confusion.png}{}
+    \caption{\figcaption{rec5-confusion}}\label{fig:rec-confusion}
+  \end{minipage}
+\end{figure}
+
+\textbf{Modelo final.} Tres DINOv3-L con la receta aceptada en esta fase, entrenados con las \res{rec-n-labelled} imágenes y semillas
+distintas, promediados a partes iguales con los 3 modelos de la fase 4. La combinación se fijó antes de ver
+el test: en validación cruzada, mezclar las dos recetas sumaba +\res{rec5-mix-delta}~pp
+[\res{rec5-mix-lo}; \res{rec5-mix-hi}]. En el test obtiene \textbf{\res{rec-test-d5}~\%} de
+\emph{accuracy}, \res{rec-test-d5-prec}~\% de \emph{precision} y \res{rec-test-d5-rec}~\% de \emph{recall}.

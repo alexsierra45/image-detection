@@ -1,0 +1,144 @@
+% Fuentes: LOGBOOK.md (detección) EXP-001..EXP-036, DEC-004..DEC-014, ISS-010; informe delivery_02 (fases 1-2,
+% importado con el prefijo det12); experiments/compare/*.json (bootstrap por imagen), experiments/exp018, exp028 y
+% exp036 (diagnóstico, selección final por escenas y umbral/consenso).
+\section{Detección: de SSD a un ensemble de detectores}\label{sec:detection}
+Todos los detectores parten de pesos COCO (salvo una prueba desde cero) y se entrenan con volteos horizontales y
+verticales, porque en una imagen cenital no hay un ``arriba'' canónico. Las diferencias se dan en puntos de mAP@50 de
+validación con su IC del 95~\%.
+
+\subsection{Fase 1: detectores de una etapa}
+Comparamos SSD300-VGG16~\cite{ssd}, RetinaNet-R50-FPN~\cite{focal} y YOLO11~\cite{yolo11} en sus tallas n y s. La
+hipótesis era que, con objetos de unos \res{data-box-side-median}~px, ganaría el detector que conserve más resolución
+efectiva, y el orden de los resultados lo confirma (Figuras~\ref{fig:det12-bars} y~\ref{fig:det12-classap}): SSD \res{det12-ssd-map50},
+RetinaNet \res{det12-retinanet-map50}, YOLO11n \res{det12-yolo-n-map50} y YOLO11s \res{det12-yolo-s-map50}. SSD reduce
+el tile a 300~px y sus cajas por defecto más finas equivalen a unos 45~px del tile original: solo detecta bien Building
+(AP \res{det12-ssd-ap-building}) y casi nunca Truck (\res{det12-ssd-ap-truck}). RetinaNet trabaja a 800~px, pero sus
+anclas mínimas de 32~px son grandes para los coches (AP \res{det12-retinanet-ap-smallcar}). YOLO11, sin anclas y a
+640~px nativos, mejora sobre todo en Small car (\res{det12-yolo-n-ap-smallcar}), y la talla s supera a la n en
++\res{det12-cmp-size-delta}~pp [\res{det12-cmp-size-ci-lo}; \res{det12-cmp-size-ci-hi}]. YOLO11s fue el modelo de la
+fase. La cola de GPU de esos días (Sección~\ref{sec:cesvima}) dejó fuera las pruebas con la talla m y con entrada de
+1024~px, que se hicieron en la fase 3.
+
+\begin{figure}[h]
+  \centering
+  \begin{minipage}[t]{0.49\linewidth}\centering
+    \safegraphics[width=\linewidth]{figures/det12-metric_bars.png}{}
+    \caption{Fases 1 y 2: \figcaption{det12-metric_bars}}\label{fig:det12-bars}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\linewidth}\centering
+    \safegraphics[width=\linewidth]{figures/det12-class_ap.png}{}
+    \caption{Fases 1 y 2: \figcaption{det12-class_ap}}\label{fig:det12-classap}
+  \end{minipage}
+\end{figure}
+
+\subsection{Fase 2: detectores de dos etapas}
+\decisionpoint{Con la misma receta, un detector de dos etapas debería detectar mejor objetos pequeños en escenas
+densas: la RPN descarta la mayor parte del fondo y la segunda etapa reclasifica cada propuesta con un muestreo
+equilibrado de positivos y negativos~\cite{fasterrcnn,fastrcnn}.}
+{Faster R-CNN R50-FPN v2~\cite{fasterrcnn,li2021} con \emph{exactamente} la receta de RetinaNet (mismo
+\emph{backbone}~\cite{fpn}, entrada, épocas, optimizador e inferencia), de modo que el único factor es una etapa
+frente a dos.}
+{+\res{det12-cmp-stage-delta}~pp [\res{det12-cmp-stage-ci-lo}; \res{det12-cmp-stage-ci-hi}], sobre todo en Small car
+y Bus.}
+{Faster R-CNN es la base de la fase.}
+
+El resto de la fase adaptó Faster R-CNN al tamaño de los objetos. Un ancla de la RPN cuenta como positiva con IoU
+$\geq 0{,}7$~\cite{fasterrcnn}, y para cuadrados concéntricos de lados $s < a$ el IoU es $(s/a)^2$: un objeto de
+16~px frente al ancla mínima de 32~px se queda en 0,25 y nunca es positivo. Bajar las anclas a 16--256~px da la
+mayor mejora de la fase (+\res{det12-cmp-anch16-delta}~pp [\res{det12-cmp-anch16-ci-lo}; \res{det12-cmp-anch16-ci-hi}]),
+casi toda en Small car (AP de \res{det12-frcnn-ap-smallcar} a \res{det12-frcnn-anch16-ap-smallcar}); ampliar la
+entrada a 1024~px, el otro remedio posible, aporta menos (+\res{det12-gain-1024}~pp) y es más lento, y un
+\emph{backbone} MobileNetV3 sin niveles finos se hunde (\res{det12-gain-mbv3}~pp). En inferencia, un NMS más estricto
+(0,5 en lugar de 0,7) elimina duplicados que eran falsos positivos (+\res{det12-cmp-nms-delta}~pp
+[\res{det12-cmp-nms-ci-lo}; \res{det12-cmp-nms-ci-hi}]), y la TTA con las 8 simetrías del cuadrado, fusionadas por
+votación ponderada al estilo de WBF~\cite{wbf}, suma +\res{det12-cmp-tta-delta}~pp
+[\res{det12-cmp-tta-ci-lo}; \res{det12-cmp-tta-ci-hi}]. El modelo de la fase llega a \res{det12-final-map50} en
+validación (curvas PR y matriz de confusión en las Figuras~\ref{fig:det12-pr} y~\ref{fig:det12-confusion} del apéndice). En igualdad de condiciones (mismo NMS, sin TTA), Faster R-CNN y YOLO11s empatan
+(+\res{det12-cmp-nms-yolo-delta}~pp [\res{det12-cmp-nms-yolo-ci-lo}; \res{det12-cmp-nms-yolo-ci-hi}]), pero con
+perfiles distintos: el primero tiene más \emph{recall} y el segundo, más precisión. Esa diferencia es la que
+aprovechará la fase 3.
+
+\subsection{Fase 3: pruebas pendientes y modelo final}\label{sec:det3}
+\textbf{Dónde se pierde el AP.} Antes de probar nada nuevo, descompusimos los errores del modelo de la fase 2,
+recalculando el mAP@50 tras eliminar cada tipo de falso positivo. Sin los falsos positivos de fondo el
+mAP@50 subiría +\res{e18-bg}~pp; sin los de localización (sobre todo cajas de Building mal ajustadas), +\res{e18-loc}~pp;
+y sin las confusiones entre clases (Bus y Truck), +\res{e18-cls}~pp. Truck pasaría de un AP de
+\res{det12-final-ap-truck} a \res{e18-truck-bg}. El AP no se pierde por objetos que el modelo no encuentra (el
+\emph{recall} ya es alto), sino por el orden: muchas detecciones de fondo reciben más confianza que objetos reales.
+
+\textbf{Las pruebas de un factor} (Figura~\ref{fig:det3-decisions}) confirman lo que la fase 1 no pudo
+probar. La talla m mejora a la s (+\res{cmp-size-m-delta}~pp [\res{cmp-size-m-ci-lo}; \res{cmp-size-m-ci-hi}]), y
+entrenar a 1024~px, todavía más (+\res{cmp-1024-delta}~pp [\res{cmp-1024-ci-lo}; \res{cmp-1024-ci-hi}]): ampliar la
+entrada agranda los objetos respecto al \emph{stride} de la red. A 1024~px, pasar de s a m todavía suma
+(+\res{cmp-m1024-delta}~pp [\res{cmp-m1024-ci-lo}; \res{cmp-m1024-ci-hi}]), pero de m a l ya no
+(+\res{cmp-l-delta}~pp, IC [\res{cmp-l-ci-lo}; \res{cmp-l-ci-hi}]): la talla se satura. Entrenar YOLO11n sin los pesos
+COCO cuesta \res{cmp-scratch-delta}~pp [\res{cmp-scratch-ci-lo}; \res{cmp-scratch-ci-hi}], aunque entrena más
+épocas (\res{yolo-n-scratch-epochs} frente a \res{yolo-n-epochs}): el preentreno sirve incluso para vistas cenitales, como en reconocimiento. En Faster R-CNN, doblar las épocas
+a 36 no mejora por sí solo (\res{cmp-36-delta}~pp; su mejor época es la \res{frcnn-36-best-epoch}.ª y después
+sobreajusta), pero con giros de 90° en
+entrenamiento sí (+\res{cmp-36-rot-delta}~pp [\res{cmp-36-rot-ci-lo}; \res{cmp-36-rot-ci-hi}] frente a 36 épocas sin
+giros): un entrenamiento más largo necesita más variedad. Otras tres ideas no se confirman.
+Los giros en YOLO (+\res{cmp-rot-delta}~pp, IC [\res{cmp-rot-ci-lo}; \res{cmp-rot-ci-hi}]) desaparecen al repetir con
+otra semilla. Duplicar los tiles con más falsos positivos de fondo, una forma de minería de negativos
+difíciles~\cite{ohem}, da \res{cmp-hn-delta}~pp [\res{cmp-hn-ci-lo}; \res{cmp-hn-ci-hi}]. Y RT-DETR-L~\cite{rtdetr},
+un detector basado en \emph{transformers} sin NMS, queda en \res{cmp-rtdetr-delta}~pp
+[\res{cmp-rtdetr-ci-lo}; \res{cmp-rtdetr-ci-hi}]: mejora Bus y Truck, pero pierde mucho en Small car.
+
+\begin{figure}[h]
+  \centering
+  \begin{minipage}[t]{0.495\linewidth}\centering
+    \safegraphics[width=\linewidth]{figures/det3-decisions.png}{}
+    \caption{\figcaption{det3-decisions}}\label{fig:det3-decisions}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.495\linewidth}\centering
+    \safegraphics[width=\linewidth]{figures/det3-ensemble.png}{}
+    \caption{\figcaption{det3-ensemble}}\label{fig:det3-ensemble}
+  \end{minipage}
+\end{figure}
+
+\textbf{Reordenar sin reentrenar.} Como el problema es el orden por confianza, probamos a reescalar la puntuación de
+cada detección con un clasificador LightGBM~\cite{lightgbm} entrenado sobre características de la propia detección
+(acuerdo entre las vistas de la TTA, geometría, vecinos) y de los otros detectores, con particiones por escena para no
+evaluar sobre lo aprendido. Sobre un solo detector ayuda, pero sobre el ensemble final la mejora
+(+\res{e28-e4-delta}~pp [\res{e28-e4-lo}; \res{e28-e4-hi}]) no es concluyente, y no compensaba un modelo más en la
+cadena.
+
+\textbf{Combinar detectores.} YOLO y Faster R-CNN encuentran coches y edificios distintos, así que
+fusionar sus cajas debería ordenar mejor: un objeto que detectan varios modelos recibe más confianza que una detección
+aislada. Un ensemble de tres (Faster R-CNN de 36 épocas, YOLO11s a 1024 y YOLO11m) mejora +\res{cmp-ens3-delta}~pp
+[\res{cmp-ens3-ci-lo}; \res{cmp-ens3-ci-hi}] al ensemble de la fase 2 (YOLO11s y Faster R-CNN), y añadir YOLO11m y YOLO11l a 1024 suma algo
+más. Como el modelo final se elegía entre muchas variantes, la selección se hizo con un criterio más
+exigente: \emph{bootstrap} pareado sobre las \res{data-n-val-scenes} escenas completas, porque los tiles de una escena
+no son independientes (Figura~\ref{fig:det3-ensemble}). El ensemble de 5 supera al modelo de la fase 2 en
++\res{e28-ens-control-delta}~pp [\res{e28-ens-control-lo}; \res{e28-ens-control-hi}] y al mejor modelo único en
++\res{e28-ens-single-delta}~pp [\res{e28-ens-single-lo}; \res{e28-ens-single-hi}]; quitando una escena cada vez, la
+mejora sobre la fase 2 se mueve entre \res{e28-ens-control-jmin} y \res{e28-ens-control-jmax}~pp. Retirando cada
+miembro de uno en uno, solo Faster R-CNN aporta con claridad (+\res{e28-loo-f17b-delta}~pp
+[\res{e28-loo-f17b-lo}; \res{e28-loo-f17b-hi}]), probablemente porque es el único de dos etapas y sus errores se
+parecen menos a los de los demás.
+YOLO11m a 640~px no aporta nada (+\res{e28-loo-y3-delta}~pp), así que se quita. Añadir RT-DETR-L como sexto
+miembro tampoco es concluyente (+\res{e28-rtdetr-delta}~pp [\res{e28-rtdetr-lo}; \res{e28-rtdetr-hi}]).
+
+\subsection{Umbral de exportación: precisión frente a mAP}\label{sec:det-threshold}
+El mAP@50 solo depende del orden por confianza: añadir detecciones de baja confianza al final de la lista no lo
+empeora y puede recuperar algún objeto. Las otras tres métricas de Codabench, en cambio, cuentan cada detección
+exportada, así que dependen del umbral (Figura~\ref{fig:det3-threshold}). Con el umbral mínimo (0,001), el
+modelo final exporta muchas detecciones y su \emph{precision} media es baja. Probamos dos formas de enviar menos sin
+reentrenar: subir el umbral global y exigir que la caja fusionada la hayan detectado al menos dos de los
+cuatro miembros. \res{e36-single-share} cajas fusionadas proceden de un solo miembro, y era razonable esperar que
+fueran sobre todo fondo. No es así: exigir dos miembros cuesta \res{e36-k2-delta}~pp [\res{e36-k2-lo}; \res{e36-k2-hi}] (IC por escenas)
+(Bus, \res{e36-k2-bus}~pp) con pocas cajas menos (\res{e36-k2-boxes}~\%), y subir el umbral a 0,01 cuesta
+\res{e36-c001-delta}~pp [\res{e36-c001-lo}; \res{e36-c001-hi}] (cajas: \res{e36-c001-boxes}~\%). Toda reducción
+cuesta mAP@50, y el umbral global quita más cajas a menor coste que el filtro de consenso. Los envíos usan 0,001.
+
+\begin{figure}[h]
+  \centering
+  \begin{minipage}[t]{0.49\linewidth}\centering
+    \safegraphics[width=\linewidth]{figures/det3-class-ap.png}{}
+    \caption{\figcaption{det3-class-ap}}\label{fig:det3-classap}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\linewidth}\centering
+    \safegraphics[width=\linewidth]{figures/det3-conf-sweep.png}{}
+    \caption{\figcaption{det3-conf-sweep}}\label{fig:det3-threshold}
+  \end{minipage}
+\end{figure}

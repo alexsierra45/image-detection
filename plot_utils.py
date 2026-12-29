@@ -211,8 +211,10 @@ def plot_class_ap(rows, labels, ax=None):
         vals = [float(r['AP_' + c]) for c in CLASS_NAMES]
         ax.bar(x + (i - (n - 1) / 2) * w, vals, w, color=PALETTE[i % len(PALETTE)], label=lab)
     ax.set_xticks(x); ax.set_xticklabels(CLASS_NAMES); ax.set_ylabel('validation AP@50')
-    if n > 4:   # many models: legend in a band above the bars instead of on top of them
-        ax.set_ylim(top=ax.get_ylim()[1] * 1.22)
+    if n > 4:   # many models: legend in a band above the bars (two rows), no AP ticks above 1 under it
+        top = ax.get_ylim()[1]
+        ax.set_ylim(top=top * 1.35)
+        ax.set_yticks([t for t in ax.get_yticks() if t <= min(1.0, top) + 1e-9])
         ax.legend(fontsize=7, ncol=4, loc='upper center')
     else:
         ax.legend(fontsize=7)

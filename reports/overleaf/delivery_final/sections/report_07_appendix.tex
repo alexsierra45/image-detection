@@ -1,0 +1,66 @@
+% Tablas completas de los experimentos de las dos competiciones (generated/tables: las de reconocimiento, importadas
+% de sus entregas con los prefijos rec1/rec2/rec34; las de detección, generadas desde experiments/ de este proyecto)
+% y figuras complementarias de fases intermedias.
+\section{Tablas completas de experimentos}\label{sec:appendix}
+Estas tablas recogen los modelos de cada fase que se citan en el texto, con todas sus métricas de validación. La
+bitácora de cada proyecto contiene además los experimentos descartados en cribados y los análisis sin entrenamiento.
+
+\subsection{Reconocimiento}
+\begin{table}[h]
+  \centering\small
+  \safetable{generated/tables/rec1-phase_summary}
+  \caption{Fase 1 (red densa): modelo que se conserva tras cada paso (validación 90/10).}\label{tab:rec1}
+\end{table}
+
+\begin{table}[h]
+  \centering\small
+  \safetable{generated/tables/rec2-phase_summary}
+  \caption{Fase 2 (regularización): modelo que se conserva tras cada paso (media $\pm$ desviación típica de 3 semillas).}\label{tab:rec2}
+\end{table}
+
+\begin{table}[h]
+  \centering\small
+  \safetable{generated/tables/rec34-phase_summary}
+  \caption{Fases 3 y 4 (CNN desde cero y \emph{transfer learning}): modelo que se conserva tras cada paso (3 semillas
+  hasta VGG16-BN; una semilla en \emph{transfer learning}).}\label{tab:rec34}
+\end{table}
+
+\begin{table}[h]
+  \centering\scriptsize
+  \resizebox{\linewidth}{!}{\safetable{generated/tables/rec34-transfer_variants}}
+  \caption{Fase 4: modelos preentrenados con \emph{fine-tuning} (validación, una semilla cada uno).}\label{tab:rec-transfer}
+\end{table}
+
+\subsection{Detección}
+\begin{table}[h]
+  \centering\scriptsize
+  \resizebox{\linewidth}{!}{\safetable{generated/tables/models}}
+  \caption{Detección: todos los modelos entrenados y las variantes de inferencia citadas, con las cuatro métricas en
+  validación (conf 0,001, hasta 1500 detecciones por imagen) y los minutos de entrenamiento (\emph{min}). En negrita, el
+  mejor valor de cada columna; las métricas distintas del mAP@50 dependen del umbral de exportación
+  (Sección~\ref{sec:det-threshold}).}\label{tab:det-models}
+\end{table}
+
+\begin{table}[h]
+  \centering\scriptsize
+  \safetable{generated/tables/class_ap}
+  \caption{Detección: AP@50 por clase en validación de los mismos modelos.}\label{tab:det-classap}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \begin{minipage}[t]{0.55\linewidth}\centering
+    \safegraphics[width=\linewidth]{figures/det12-pr_curves.png}{}
+    \caption{Fase 2 de detección: \figcaption{det12-pr_curves}}\label{fig:det12-pr}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.43\linewidth}\centering
+    \safegraphics[width=\linewidth]{figures/det12-confusion.png}{}
+    \caption{Fase 2 de detección: \figcaption{det12-confusion}}\label{fig:det12-confusion}
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \safegraphics[width=0.6\linewidth]{figures/rec2-confusion.png}{}
+  \caption{Fase 2 de reconocimiento: \figcaption{rec2-confusion}}\label{fig:rec2-confusion}
+\end{figure}

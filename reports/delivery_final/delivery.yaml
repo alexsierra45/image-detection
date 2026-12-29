@@ -1,0 +1,227 @@
+# Final delivery of the course work (DEC-014): ONE report covering every phase of BOTH challenges
+# (image recognition, ../image-recognition, phases 1-5; object detection, this project, phases 1-3) + the use of CeSViMa.
+# The intermediate reports are the BASE, not the script (user, 2026-12-29): the text is written anew; their numbers,
+# tables and figures are imported read-only with a prefix (imports), so every number still traces back to its delivery.
+# New numbers: detection phase 3 (experiments/ of this project), recognition phase 5 (json_values on
+# ../image-recognition/experiments/cv), CeSViMa (experiments/cesvima/usage.json, scripts/cesvima_usage.py).
+number: "final"
+documents: [report]              # report only; the optional slides of detection phase 3 are a separate delivery
+hide_logbook_ids: true           # no logbook IDs in the text or tables of the report (user, 2026-12-29; CHG-035)
+report_pages: [20, 27]
+title_es: "Reconocimiento y detección de objetos en imágenes de satélite (xView)"
+short_title_es: "xView: reconocimiento y detección"
+subtitle_es: "Informe final: todas las fases de los dos challenges"
+date: auto
+baseline_experiment: EXP-001
+final_experiment: ens_final_f17b_y5_y30_y33
+
+format: {metric: 3, pct: 1, pp: 2}
+
+imports:                         # earlier deliveries (Overleaf folders), read-only
+  - {prefix: rec1, path: ../image-recognition/reports/overleaf/delivery_01}      # recognition phase 1: ffNN
+  - {prefix: rec2, path: ../image-recognition/reports/overleaf/delivery_02}      # recognition phase 2: regularisation
+  - {prefix: rec34, path: ../image-recognition/reports/overleaf/delivery_03_04}  # recognition phases 3-4: CNN, transfer
+  - {prefix: det12, path: reports/overleaf/delivery_02}                          # detection phases 1-2
+
+# ---------------------------------------------------------------- detection (this project)
+models:
+  ssd: EXP-006_ssd300
+  retinanet: EXP-007_retinanet
+  yolo-n: EXP-001_yolo11n
+  yolo-s: EXP-002_yolo11s                       # final model of phase 1
+  yolo-m: EXP-003_yolo11m
+  yolo-n-scratch: EXP-004_yolo11n_scratch
+  yolo-s-1024: EXP-005_yolo11s_1024
+  yolo-m-1024: EXP-030_yolo11m_1024
+  yolo-m-1024-rot: EXP-032_yolo11m_1024_rot90
+  yolo-l-1024-rot: EXP-033_yolo11l_1024_rot90
+  yolo-hn: EXP-025_yolo11m_1024_hn
+  rtdetr: EXP-035_rtdetr_l_1024
+  frcnn: EXP-009_frcnn
+  frcnn-anch16: EXP-010_frcnn_anch16
+  frcnn-1024: EXP-011_frcnn_1024
+  frcnn-mbv3: EXP-012_frcnn_mbv3
+  frcnn-nms05: EXP-010_frcnn_anch16_nms05
+  frcnn-samp: EXP-015_frcnn_samp
+  frcnn-a16-1024: EXP-016_frcnn_anch16_1024
+  frcnn-rot: EXP-017_frcnn_rot90
+  frcnn-36: EXP-017c_frcnn_36ep
+  frcnn-36-rot: EXP-017b_frcnn_rot90_36ep
+  d2-final: EXP-010_frcnn_anch16_nms05_tta      # model submitted in phase 2 (control of EXP-028)
+  frcnn-36-rot-tta: EXP-017b_frcnn_rot90_36ep_nms05_tta
+  yolo-s-1024-tta: EXP-005_yolo11s_1024_nms05_tta
+  yolo-m-1024-tta: EXP-030_yolo11m_1024_nms05_tta
+  yolo-m-1024-rot-tta: EXP-032_yolo11m_1024_rot90_nms05_tta
+  yolo-l-1024-rot-tta: EXP-033_yolo11l_1024_rot90_nms05_tta
+  ens2: ens_yolo_frcnn_tta                      # phase 2: YOLO11s + Faster R-CNN, both with TTA
+  ens3: ens_e29_17b_y5_y3
+  ens4b: ens_e29_17b_y5_y3_y30
+  ens5: ens_e29_17b_y5_y3_y30_y33
+  ens6-rtdetr: ens_e29_5_rtdetr
+  final: ens_final_f17b_y5_y30_y33              # final model (DEC-013)
+table_models: [ssd, retinanet, yolo-n, yolo-s, yolo-m, yolo-n-scratch, yolo-s-1024, yolo-m-1024, yolo-m-1024-rot,
+               yolo-l-1024-rot, yolo-hn, rtdetr, frcnn, frcnn-anch16, frcnn-1024, frcnn-mbv3, frcnn-nms05, frcnn-samp,
+               frcnn-a16-1024, frcnn-rot, frcnn-36, frcnn-36-rot, d2-final, frcnn-36-rot-tta, yolo-l-1024-rot-tta, ens2,
+               ens3, ens4b, ens5, ens6-rtdetr, final]
+
+labels:                          # row names of tables/models.tex and class_ap.tex (appendix)
+  yolo-n-scratch: "YOLO11n desde cero"
+  yolo-m-1024-rot: "YOLO11m + giros 90°"
+  yolo-l-1024-rot: "YOLO11l + giros 90°"
+  yolo-hn: "YOLO11m + negativos difíciles"
+  rtdetr: "RT-DETR-L"
+  frcnn-anch16: "Faster R-CNN, anclas 16 px"
+  frcnn-nms05: "Faster R-CNN, anclas 16 + NMS 0,5"
+  frcnn-samp: "Faster R-CNN, más muestras"
+  frcnn-a16-1024: "Faster R-CNN, anclas 16 a 1024"
+  frcnn-rot: "Faster R-CNN + giros 90°"
+  frcnn-36: "Faster R-CNN, 36 épocas"
+  frcnn-36-rot: "Faster R-CNN, 36 ép. + giros"
+  d2-final: "Faster R-CNN + TTA (final fase 2)"
+  frcnn-36-rot-tta: "Faster R-CNN, 36 ép. + giros + TTA"
+  yolo-l-1024-rot-tta: "YOLO11l + giros + TTA"
+  ens2: "Ensemble YOLO11s + Faster R-CNN (fase 2)"
+  ens3: {name: "Ensemble de 3", exp: "EXP-029"}
+  ens4b: {name: "Ensemble de 4 (+ YOLO11m 1024)", exp: "EXP-029b"}
+  ens5: {name: "Ensemble de 5 (+ YOLO11l)", exp: "EXP-029d"}
+  ens6-rtdetr: {name: "Ensemble de 6 (+ RT-DETR-L)", exp: "EXP-029e"}
+  final: {name: "Ensemble final de 4", exp: "EXP-028"}
+
+deltas:
+  - {key: gain-final-d2, a: final, b: d2-final, metric: mAP50}
+  - {key: gain-final-d1, a: final, b: yolo-s, metric: mAP50}
+  - {key: gain-final-best-single, a: final, b: yolo-m-1024-rot-tta, metric: mAP50}
+
+comparisons:                     # tools/compare.py (per-image paired bootstrap) -> experiments/compare/
+  - {key: cmp-size-m, base: yolo-s, new: yolo-m}
+  - {key: cmp-scratch, base: yolo-n, new: yolo-n-scratch}
+  - {key: cmp-1024, base: yolo-s, new: yolo-s-1024}
+  - {key: cmp-m1024, base: yolo-s-1024, new: yolo-m-1024}
+  - {key: cmp-rot, base: yolo-m-1024, new: yolo-m-1024-rot}
+  - {key: cmp-l, base: yolo-m-1024-rot, new: yolo-l-1024-rot}
+  - {key: cmp-hn, base: yolo-m-1024, new: yolo-hn}
+  - {key: cmp-rtdetr, base: yolo-m-1024, new: rtdetr}
+  - {key: cmp-36, base: frcnn-nms05, new: frcnn-36}
+  - {key: cmp-36-rot, base: frcnn-36, new: frcnn-36-rot}
+  - {key: cmp-ens3, base: ens2, new: ens3}
+
+infer_sweeps:                    # export threshold of the final model (EXP-028 §5.4)
+  - {key: fsw-c0001, run: ens_final_f17b_y5_y30_y33, conf: 0.001}
+  - {key: fsw-c001, run: ens_final_f17b_y5_y30_y33, conf: 0.01}
+  - {key: fsw-c005, run: ens_final_f17b_y5_y30_y33, conf: 0.05}
+  - {key: fsw-c025, run: ens_final_f17b_y5_y30_y33, conf: 0.25}
+  - {key: fsw-c04, run: ens_final_f17b_y5_y30_y33, conf: 0.4}
+
+codabench:                       # Codabench 17966 (test; never used to decide)
+  - {key: cb-d1, exp: EXP-002, mAP50: 0.4478, mean_accuracy: 0.0886, mean_precision: 0.0697, mean_recall: 0.5970, source: "leaderboard 2026-11-25, YOLO11s conf 0.001 (phase 1)"}
+  - {key: cb-d2, exp: EXP-010, mAP50: 0.4836, mean_accuracy: 0.0644, mean_precision: 0.0363, mean_recall: 0.7436, source: "leaderboard 2026-12-18, EXP-010 + NMS 0,5 + TTA (phase 2, DEC-009)"}
+  - {key: cb-final, exp: EXP-028, mAP50: 0.5518, mean_accuracy: 0.0877, mean_precision: 0.0535, mean_recall: 0.7503, source: "given by the user 2026-12-29, ens_final_f17b_y5_y30_y33 conf 0.001 (phase 3, DEC-013)"}
+
+json_values:
+  # EXP-028: scene bootstrap (55 val scenes, 200 replicates) of the final selection
+  - {key: e28-ens-control-delta, path: experiments/exp028/summary.json, field: [pairs, "control->ens5", delta], scale: 100}
+  - {key: e28-ens-control-lo, path: experiments/exp028/summary.json, field: [pairs, "control->ens5", ci_lo], scale: 100}
+  - {key: e28-ens-control-hi, path: experiments/exp028/summary.json, field: [pairs, "control->ens5", ci_hi], scale: 100}
+  - {key: e28-ens-control-jmin, path: experiments/exp028/summary.json, field: [pairs, "control->ens5", jack_min], scale: 100}
+  - {key: e28-ens-control-jmax, path: experiments/exp028/summary.json, field: [pairs, "control->ens5", jack_max], scale: 100}
+  - {key: e28-ens-single-delta, path: experiments/exp028/summary.json, field: [pairs, "single_y32->ens5", delta], scale: 100}
+  - {key: e28-ens-single-lo, path: experiments/exp028/summary.json, field: [pairs, "single_y32->ens5", ci_lo], scale: 100}
+  - {key: e28-ens-single-hi, path: experiments/exp028/summary.json, field: [pairs, "single_y32->ens5", ci_hi], scale: 100}
+  - {key: e28-rtdetr-delta, path: experiments/exp028/summary.json, field: [pairs, "ens5->ens6_rtdetr", delta], scale: 100}
+  - {key: e28-rtdetr-lo, path: experiments/exp028/summary.json, field: [pairs, "ens5->ens6_rtdetr", ci_lo], scale: 100}
+  - {key: e28-rtdetr-hi, path: experiments/exp028/summary.json, field: [pairs, "ens5->ens6_rtdetr", ci_hi], scale: 100}
+  - {key: e28-e4-delta, path: experiments/exp028/summary.json, field: [pairs, "ens5->ens5_E4", delta], scale: 100}
+  - {key: e28-e4-lo, path: experiments/exp028/summary.json, field: [pairs, "ens5->ens5_E4", ci_lo], scale: 100}
+  - {key: e28-e4-hi, path: experiments/exp028/summary.json, field: [pairs, "ens5->ens5_E4", ci_hi], scale: 100}
+  - {key: e28-loo-f17b-delta, path: experiments/exp028/summary.json, field: [pairs, "loo_f17b->ens5", delta], scale: 100}
+  - {key: e28-loo-f17b-lo, path: experiments/exp028/summary.json, field: [pairs, "loo_f17b->ens5", ci_lo], scale: 100}
+  - {key: e28-loo-f17b-hi, path: experiments/exp028/summary.json, field: [pairs, "loo_f17b->ens5", ci_hi], scale: 100}
+  - {key: e28-loo-y3-delta, path: experiments/exp028/summary.json, field: [pairs, "loo_y3->ens5", delta], scale: 100}
+  - {key: e28-loo-y3-lo, path: experiments/exp028/summary.json, field: [pairs, "loo_y3->ens5", ci_lo], scale: 100}
+  - {key: e28-loo-y3-hi, path: experiments/exp028/summary.json, field: [pairs, "loo_y3->ens5", ci_hi], scale: 100}
+  - {key: e28-loo-y33-delta, path: experiments/exp028/summary.json, field: [pairs, "loo_y33->ens5", delta], scale: 100}
+  # EXP-036: fewer exported detections
+  - {key: e36-k2-delta, path: experiments/exp036/summary.json, field: [pairs, c0.001_k2, delta], scale: 100}
+  - {key: e36-k2-lo, path: experiments/exp036/summary.json, field: [pairs, c0.001_k2, ci_lo], scale: 100}
+  - {key: e36-k2-hi, path: experiments/exp036/summary.json, field: [pairs, c0.001_k2, ci_hi], scale: 100}
+  - {key: e36-k2-boxes, path: experiments/exp036/summary.json, field: [pairs, c0.001_k2, d_boxes], scale: 100, digits: 0}
+  - {key: e36-k2-bus, path: experiments/exp036/summary.json, field: [pairs, c0.001_k2, "dAP_Bus"], scale: 100}
+  - {key: e36-c001-delta, path: experiments/exp036/summary.json, field: [pairs, c0.01_k1, delta], scale: 100}
+  - {key: e36-c001-lo, path: experiments/exp036/summary.json, field: [pairs, c0.01_k1, ci_lo], scale: 100}
+  - {key: e36-c001-hi, path: experiments/exp036/summary.json, field: [pairs, c0.01_k1, ci_hi], scale: 100}
+  - {key: e36-c001-boxes, path: experiments/exp036/summary.json, field: [pairs, c0.01_k1, d_boxes], scale: 100, digits: 0}
+  - {key: e36-single-share, path: experiments/exp036/summary.json, field: [agree_hist, 1], kind: thousands}
+  # recognition phase 5 (5-fold CV, DEC-023 of image-recognition)
+  - {key: rec5-base-acc, path: ../image-recognition/experiments/cv/EXP-066_dinov3_dp.json, field: [oof, acc], digits: 3}
+  - {key: rec5-base-lo, path: ../image-recognition/experiments/cv/EXP-066_dinov3_dp.json, field: [ci95, acc, 0], digits: 3}
+  - {key: rec5-base-hi, path: ../image-recognition/experiments/cv/EXP-066_dinov3_dp.json, field: [ci95, acc, 1], digits: 3}
+  - {key: rec5-recipe-acc, path: ../image-recognition/experiments/cv/EXP-067_dinov3_recipe.json, field: [oof, acc], digits: 3}
+  - {key: rec5-recipe-mr, path: ../image-recognition/experiments/cv/EXP-067_dinov3_recipe.json, field: [oof, mean_recall], digits: 3}
+  - {key: rec5-recipe-truck, path: ../image-recognition/experiments/cv/EXP-067_dinov3_recipe.json, field: [recall, Truck], digits: 2}
+  - {key: rec5-recipe-delta, path: ../image-recognition/experiments/cv/compare_EXP-067_dinov3_recipe_vs_EXP-066_dinov3_dp.json, field: [diff, acc], scale: 100}
+  - {key: rec5-recipe-lo, path: ../image-recognition/experiments/cv/compare_EXP-067_dinov3_recipe_vs_EXP-066_dinov3_dp.json, field: [ci95, acc, 0], scale: 100}
+  - {key: rec5-recipe-hi, path: ../image-recognition/experiments/cv/compare_EXP-067_dinov3_recipe_vs_EXP-066_dinov3_dp.json, field: [ci95, acc, 1], scale: 100}
+  - {key: rec5-dinov2-acc, path: ../image-recognition/experiments/cv/EXP-070_dinov2_recipe.json, field: [oof, acc], digits: 3}
+  - {key: rec5-nocutmix-delta, path: ../image-recognition/experiments/cv/compare_EXP-080_dinov3_nocutmix_vs_EXP-067_dinov3_recipe.json, field: [diff, acc], scale: 100}
+  - {key: rec5-d4-delta, path: ../image-recognition/experiments/cv/compare_EXP-083_dinov3_d4_vs_EXP-067_dinov3_recipe.json, field: [diff, acc], scale: 100}
+  - {key: rec5-lr-delta, path: ../image-recognition/experiments/cv/compare_EXP-084_lr8e5_vs_EXP-067_dinov3_recipe.json, field: [diff, acc], scale: 100}
+  - {key: rec5-lr-lo, path: ../image-recognition/experiments/cv/compare_EXP-084_lr8e5_vs_EXP-067_dinov3_recipe.json, field: [ci95, acc, 0], scale: 100}
+  - {key: rec5-lr-hi, path: ../image-recognition/experiments/cv/compare_EXP-084_lr8e5_vs_EXP-067_dinov3_recipe.json, field: [ci95, acc, 1], scale: 100}
+  # CeSViMa (scripts/cesvima_usage.py, sacct up to 2026-12-29)
+  - {key: hpc-rec-jobs, path: experiments/cesvima/usage.json, field: [projects, image-recognition, jobs], kind: thousands}
+  - {key: hpc-rec-gpuh, path: experiments/cesvima/usage.json, field: [projects, image-recognition, gpu_hours], digits: 0}
+  - {key: hpc-rec-gpuh-a100, path: experiments/cesvima/usage.json, field: [projects, image-recognition, gpu_hours_by_type, a100], digits: 0}
+  - {key: hpc-rec-gpuh-l40s, path: experiments/cesvima/usage.json, field: [projects, image-recognition, gpu_hours_by_type, l40s], digits: 0}
+  - {key: hpc-rec-wait-med, path: experiments/cesvima/usage.json, field: [projects, image-recognition, wait_h_standard_gpu, median], scale: 60, digits: 1}
+  - {key: hpc-rec-wait-p90, path: experiments/cesvima/usage.json, field: [projects, image-recognition, wait_h_standard_gpu, p90], digits: 1}
+  - {key: hpc-rec-wait-max, path: experiments/cesvima/usage.json, field: [projects, image-recognition, wait_h_standard_gpu, max], digits: 1}
+  - {key: hpc-rec-longest, path: experiments/cesvima/usage.json, field: [projects, image-recognition, longest_job, elapsed_h], digits: 1}
+  - {key: hpc-det-jobs, path: experiments/cesvima/usage.json, field: [projects, image-detection, jobs], kind: thousands}
+  - {key: hpc-det-gpuh, path: experiments/cesvima/usage.json, field: [projects, image-detection, gpu_hours], digits: 0}
+  - {key: hpc-det-gpuh-l40s, path: experiments/cesvima/usage.json, field: [projects, image-detection, gpu_hours_by_type, l40s], digits: 0}
+  - {key: hpc-det-wait-med, path: experiments/cesvima/usage.json, field: [projects, image-detection, wait_h_standard_gpu, median], digits: 1}
+  - {key: hpc-det-wait-p90, path: experiments/cesvima/usage.json, field: [projects, image-detection, wait_h_standard_gpu, p90], digits: 1}
+  - {key: hpc-det-wait-max, path: experiments/cesvima/usage.json, field: [projects, image-detection, wait_h_standard_gpu, max], digits: 1}
+  - {key: hpc-det-cpu-jobs, path: experiments/cesvima/usage.json, field: [projects, image-detection, by_partition, debug, jobs], kind: thousands}
+  - {key: hpc-rec-cpuh, path: experiments/cesvima/usage.json, field: [projects, image-recognition, cpu_core_hours], digits: 0}
+  - {key: hpc-rec-failed, path: experiments/cesvima/usage.json, field: [projects, image-recognition, states, FAILED], kind: thousands}
+  - {key: hpc-rec-gpu-jobs, path: experiments/cesvima/usage.json, field: [projects, image-recognition, gpu_jobs], kind: thousands}
+  - {key: hpc-rec-std-jobs, path: experiments/cesvima/usage.json, field: [projects, image-recognition, by_partition, standard-gpu, jobs], kind: thousands}
+  - {key: hpc-rec-dbg-jobs, path: experiments/cesvima/usage.json, field: [projects, image-recognition, by_partition, debug-gpu, jobs], kind: thousands}
+  - {key: hpc-det-cpuh, path: experiments/cesvima/usage.json, field: [projects, image-detection, cpu_core_hours], digits: 0}
+  - {key: hpc-det-failed, path: experiments/cesvima/usage.json, field: [projects, image-detection, states, FAILED], kind: thousands}
+  - {key: hpc-det-gpu-jobs, path: experiments/cesvima/usage.json, field: [projects, image-detection, gpu_jobs], kind: thousands}
+  - {key: hpc-det-std-jobs, path: experiments/cesvima/usage.json, field: [projects, image-detection, by_partition, standard-gpu, jobs], kind: thousands}
+  - {key: hpc-det-dbg-jobs, path: experiments/cesvima/usage.json, field: [projects, image-detection, by_partition, debug-gpu, jobs], kind: thousands}
+  - {key: hpc-det-longest, path: experiments/cesvima/usage.json, field: [projects, image-detection, longest_job, elapsed_h], digits: 1}
+  - {key: hpc-det-gpuh-a100, path: experiments/cesvima/usage.json, field: [projects, image-detection, gpu_hours_by_type, a100], digits: 0}
+  - {key: hpc-tot-gpu-jobs, path: experiments/cesvima/usage.json, field: [projects, total, gpu_jobs], kind: thousands}
+  - {key: hpc-tot-jobs, path: experiments/cesvima/usage.json, field: [projects, total, jobs], kind: thousands}
+  - {key: hpc-tot-gpuh, path: experiments/cesvima/usage.json, field: [projects, total, gpu_hours], digits: 0}
+  - {key: hpc-tot-cpuh, path: experiments/cesvima/usage.json, field: [projects, total, cpu_core_hours], digits: 0}
+  - {key: hpc-tot-failed, path: experiments/cesvima/usage.json, field: [projects, total, states, FAILED], kind: thousands}
+
+constants:                       # not in any json; source mandatory
+  - {key: rec-n-labelled, value: 18746, kind: thousands, source: "image-recognition: n-train + n-valid (16 871 + 1 875), all labelled images used by the 5-fold CV (DEC-023)"}
+  - {key: rec-val-se, value: 0.8, digits: 1, source: "binomial standard error sqrt(p(1-p)/n) x100 with p = 0.857 (rec34-final-ens-val-acc) and n = 1875 (rec1-n-valid)"}
+  - {key: rec5-top2-share, value: 65, digits: 0, source: "image-recognition LOGBOOK EXP-082: share of top-1 errors whose 2nd choice is correct (EXP-066 recipe, 5-fold OOF)"}
+  - {key: rec5-manual-n, value: 99, digits: 0, source: "image-recognition LOGBOOK EXP-078: number of reviewed errors"}
+  - {key: rec5-recipe-folds, value: 4, digits: 0, source: "image-recognition LOGBOOK EXP-067: folds that improve over EXP-066 (of 5)"}
+  - {key: e18-bg, value: 11.7, digits: 1, source: "experiments/exp018/EXP-010_frcnn_anch16_nms05_tta_e3_impact.csv: mAP50 'without background' - 'original' (0.6562 - 0.5390), x100"}
+  - {key: e18-loc, value: 4.2, digits: 1, source: "same csv: 'without localisation' - 'original' (0.5810 - 0.5390), x100"}
+  - {key: e18-cls, value: 3.0, digits: 1, source: "same csv: 'without classification' - 'original' (0.5687 - 0.5390), x100"}
+  - {key: e18-truck-bg, value: 0.413, digits: 3, source: "same csv: AP_Truck 'without background' (0.4127)"}
+  - {key: rec-test-d1, value: 53.23, digits: 2, source: "Codabench 17964, prediction.json of the phase-1 notebook (EXP-010; image-recognition LOGBOOK EXP-010). User data, 2026-12-29: accuracy 53.2347, precision 48.0730, recall 46.5757"}
+  - {key: rec-test-d2, value: 55.26, digits: 2, source: "Codabench 17964, prediction.json of the phase-2 notebook (EXP-021; image-recognition LOGBOOK EXP-021). User data, 2026-12-29: accuracy 55.2643, precision 56.5339, recall 52.8756"}
+  - {key: rec-test-d3, value: 81.65, digits: 2, source: "Codabench 17964, EXP-051 (image-recognition LOGBOOK)"}
+  - {key: rec-test-d4, value: 85.20, digits: 2, source: "Codabench 17964, EXP-065 (image-recognition LOGBOOK)"}
+  - {key: rec-test-d5, value: 86.64, digits: 2, source: "Codabench 17964, EXP-081_mix, submission fixed before the test (image-recognition LOGBOOK EXP-081)"}
+  - {key: rec-test-d5-prec, value: 87.40, digits: 2, source: "Codabench 17964, EXP-081_mix (image-recognition LOGBOOK EXP-081)"}
+  - {key: rec-test-d5-rec, value: 86.23, digits: 2, source: "Codabench 17964, EXP-081_mix (image-recognition LOGBOOK EXP-081)"}
+  - {key: rec5-mix-delta, value: 0.27, digits: 2, source: "image-recognition LOGBOOK EXP-079: OOF surrogate (EXP-066 + EXP-067, w 3/8) vs EXP-067"}
+  - {key: rec5-mix-lo, value: 0.03, digits: 2, source: "image-recognition LOGBOOK EXP-079"}
+  - {key: rec5-mix-hi, value: 0.53, digits: 2, source: "image-recognition LOGBOOK EXP-079"}
+  - {key: rec5-top2, value: 0.949, digits: 3, source: "image-recognition experiments/analysis/EXP-082/topk_EXP-066_dinov3_dp.json (LOGBOOK EXP-082)"}
+  - {key: rec5-manual-unreadable, value: 41, digits: 0, source: "image-recognition LOGBOOK EXP-078: 99 most confident OOF vehicle errors reviewed by hand"}
+  - {key: rec5-manual-ambiguous, value: 47, digits: 0, source: "image-recognition LOGBOOK EXP-078"}
+  - {key: iss010-loss, value: 0.63, digits: 2, source: "LOGBOOK ISS-010: val mAP@50 truncated vs float coordinates"}

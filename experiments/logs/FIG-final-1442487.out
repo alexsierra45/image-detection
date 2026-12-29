@@ -1,0 +1,16 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r3n34.hpc.lan job=1442487 commit=ce613ba start=2026-12-29T01:48:30+01:00
+cmd: python scripts/build_figures.py reports/delivery_final
+import rec1   9 figures, 18 captions
+import rec2   10 figures, 20 captions
+import rec34  8 figures, 16 captions
+import det12  8 figures, 16 captions
+10 figures -> /media/beegfs/home/y404/y404034/image-detection/reports/overleaf/delivery_final/figures
+end=2026-12-29T01:48:46+01:00 exit=0

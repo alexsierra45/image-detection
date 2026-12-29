@@ -1,0 +1,33 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) apps/avx512-2025
+
+The following have been reloaded with a version change:
+  1) apps/avx512-2025 => apps/2021
+
+host=r3n3.hpc.lan job=1442478 commit=ce613ba start=2026-12-29T01:32:45+01:00
+cmd: python tools/exp036.py --procs 8
+agreement of fused boxes (k = 0..4): [0, 99015, 93384, 121532, 226588]
+VAR c0.001_k1   mAP50 0.5903 mAcc 0.0820 mPrec 0.0541 mRec 0.7355 boxes 540519 (704/tile)  Small car 0.8370 Bus 0.5958 Truck 0.2244 Building 0.7042
+VAR c0.001_k2   mAP50 0.5842 mAcc 0.0994 mPrec 0.0812 mRec 0.6843 boxes 441504 (575/tile)  Small car 0.8359 Bus 0.5796 Truck 0.2173 Building 0.7040
+VAR c0.001_k3   mAP50 0.5772 mAcc 0.1248 mPrec 0.1152 mRec 0.6569 boxes 348120 (453/tile)  Small car 0.8345 Bus 0.5609 Truck 0.2100 Building 0.7035
+VAR c0.01_k1    mAP50 0.5865 mAcc 0.1801 mPrec 0.1305 mRec 0.6907 boxes 240060 (313/tile)  Small car 0.8347 Bus 0.5900 Truck 0.2184 Building 0.7027
+VAR c0.01_k2    mAP50 0.5826 mAcc 0.1866 mPrec 0.1456 mRec 0.6727 boxes 230815 (301/tile)  Small car 0.8340 Bus 0.5781 Truck 0.2155 Building 0.7027
+VAR c0.01_k3    mAP50 0.5761 mAcc 0.1978 mPrec 0.1671 mRec 0.6505 boxes 216368 (282/tile)  Small car 0.8328 Bus 0.5605 Truck 0.2088 Building 0.7024
+VAR c0.02_k1    mAP50 0.5839 mAcc 0.2361 mPrec 0.1738 mRec 0.6750 boxes 180017 (234/tile)  Small car 0.8328 Bus 0.5871 Truck 0.2148 Building 0.7008
+VAR c0.02_k2    mAP50 0.5808 mAcc 0.2403 mPrec 0.1847 mRec 0.6632 boxes 176481 (230/tile)  Small car 0.8323 Bus 0.5771 Truck 0.2131 Building 0.7008
+VAR c0.02_k3    mAP50 0.5749 mAcc 0.2478 mPrec 0.2019 mRec 0.6445 boxes 170276 (222/tile)  Small car 0.8314 Bus 0.5600 Truck 0.2074 Building 0.7006
+VAR c0.05_k1    mAP50 0.5762 mAcc 0.3342 mPrec 0.2509 mRec 0.6452 boxes 122124 (159/tile)  Small car 0.8279 Bus 0.5757 Truck 0.2068 Building 0.6944
+VAR c0.05_k2    mAP50 0.5750 mAcc 0.3357 mPrec 0.2549 mRec 0.6417 boxes 121466 (158/tile)  Small car 0.8277 Bus 0.5717 Truck 0.2063 Building 0.6944
+VAR c0.05_k3    mAP50 0.5707 mAcc 0.3392 mPrec 0.2658 mRec 0.6302 boxes 119897 (156/tile)  Small car 0.8272 Bus 0.5585 Truck 0.2028 Building 0.6943
+PAIR c0.001_k1 -> c0.001_k2  Δ -0.61 pp IC95 [-0.77, -0.45] empeora | cajas -18% mAcc +1.7 mPrec +2.7
+PAIR c0.001_k1 -> c0.001_k3  Δ -1.31 pp IC95 [-1.62, -1.02] empeora | cajas -36% mAcc +4.3 mPrec +6.1
+PAIR c0.001_k1 -> c0.01_k1   Δ -0.39 pp IC95 [-0.51, -0.28] empeora | cajas -56% mAcc +9.8 mPrec +7.6
+PAIR c0.001_k1 -> c0.01_k2   Δ -0.78 pp IC95 [-0.97, -0.62] empeora | cajas -57% mAcc +10.5 mPrec +9.2
+PAIR c0.001_k1 -> c0.02_k1   Δ -0.65 pp IC95 [-0.79, -0.52] empeora | cajas -67% mAcc +15.4 mPrec +12.0
+PAIR c0.001_k1 -> c0.02_k2   Δ -0.95 pp IC95 [-1.13, -0.78] empeora | cajas -67% mAcc +15.8 mPrec +13.1
+PAIR c0.001_k1 -> c0.05_k1   Δ -1.42 pp IC95 [-1.62, -1.20] empeora | cajas -77% mAcc +25.2 mPrec +19.7
+PAIR c0.001_k1 -> c0.05_k2   Δ -1.53 pp IC95 [-1.79, -1.27] empeora | cajas -78% mAcc +25.4 mPrec +20.1
+-> /media/beegfs/home/y404/y404034/image-detection/experiments/exp036
+end=2026-12-29T01:39:19+01:00 exit=0

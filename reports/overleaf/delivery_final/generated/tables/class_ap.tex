@@ -1,0 +1,38 @@
+% >>> ARCHIVO GENERADO por scripts/build_results.py (solo el tabular). Se sobrescribe siempre. <<<
+\begin{tabular}{lrrrrr}
+\toprule
+Modelo & Small car & Bus & Truck & Building & mAP@50 \\
+\midrule
+SSD300-VGG16 & 0,155 & 0,002 & 0,003 & 0,478 & 0,160 \\
+RetinaNet-R50-FPN v2 & 0,400 & 0,254 & 0,073 & 0,550 & 0,319 \\
+YOLO11n & 0,703 & 0,406 & 0,113 & 0,601 & 0,456 \\
+YOLO11s & 0,755 & 0,466 & 0,135 & 0,625 & 0,495 \\
+YOLO11m & 0,794 & 0,523 & 0,165 & 0,634 & 0,529 \\
+YOLO11n desde cero & 0,676 & 0,406 & 0,102 & 0,586 & 0,442 \\
+YOLO11s & 0,816 & 0,511 & 0,161 & 0,642 & 0,533 \\
+YOLO11m & 0,813 & 0,527 & 0,179 & 0,655 & 0,544 \\
+YOLO11m + giros 90° & 0,821 & 0,535 & 0,188 & 0,655 & 0,550 \\
+YOLO11l + giros 90° & 0,813 & 0,532 & 0,198 & 0,657 & 0,550 \\
+YOLO11m + negativos difíciles & 0,814 & 0,530 & 0,173 & 0,652 & 0,542 \\
+RT-DETR-L & 0,730 & 0,555 & 0,203 & 0,618 & 0,527 \\
+Faster R-CNN R50-FPN v2 & 0,638 & 0,414 & 0,135 & 0,580 & 0,442 \\
+Faster R-CNN, anclas 16 px & 0,746 & 0,468 & 0,148 & 0,600 & 0,491 \\
+Faster R-CNN R50-FPN v2 & 0,664 & 0,441 & 0,143 & 0,597 & 0,461 \\
+Faster R-CNN MobileNetV3-FPN & 0,097 & 0,158 & 0,023 & 0,464 & 0,186 \\
+Faster R-CNN, anclas 16 + NMS 0,5 & 0,770 & 0,482 & 0,163 & 0,624 & 0,510 \\
+Faster R-CNN, más muestras & 0,780 & 0,508 & 0,158 & 0,613 & 0,515 \\
+Faster R-CNN, anclas 16 a 1024 & 0,771 & 0,450 & 0,170 & 0,631 & 0,506 \\
+Faster R-CNN + giros 90° & 0,762 & 0,500 & 0,162 & 0,636 & 0,515 \\
+Faster R-CNN, 36 épocas & 0,765 & 0,479 & 0,149 & 0,618 & 0,503 \\
+Faster R-CNN, 36 ép. + giros & 0,766 & 0,532 & 0,165 & 0,638 & 0,525 \\
+Faster R-CNN + TTA (final fase 2) & 0,790 & 0,528 & 0,176 & 0,663 & 0,539 \\
+Faster R-CNN, 36 ép. + giros + TTA & 0,798 & 0,554 & 0,184 & 0,677 & 0,553 \\
+YOLO11l + giros + TTA & 0,815 & 0,541 & 0,207 & 0,668 & 0,558 \\
+Ensemble YOLO11s + Faster R-CNN (fase 2) & 0,809 & 0,558 & 0,191 & 0,686 & 0,561 \\
+Ensemble de 3 & 0,833 & 0,591 & 0,215 & 0,698 & 0,584 \\
+Ensemble de 4 (+ YOLO11m 1024) & 0,837 & 0,595 & 0,219 & 0,701 & 0,588 \\
+Ensemble de 5 (+ YOLO11l) & \textbf{0,837} & 0,597 & 0,226 & 0,702 & 0,591 \\
+Ensemble de 6 (+ RT-DETR-L) & 0,833 & \textbf{0,604} & \textbf{0,232} & 0,699 & 0,592 \\
+Ensemble final de 4 & 0,837 & 0,596 & 0,224 & \textbf{0,704} & 0,590 \\
+\bottomrule
+\end{tabular}

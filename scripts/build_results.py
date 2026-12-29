@@ -8,11 +8,23 @@ The origin of every key goes to reports/delivery_NN/results_index.json. Keys use
 delivery.yaml (detection):
   models: {key: run_id}            per-run metrics -> \\res{key-map50}, \\res{key-ap-truck}, \\res{key-epochs}...
   table_models: [key, ...]         rows of tables/models.tex and tables/class_ap.tex (order kept)
+  labels: {key: name | {name, exp}} row name (and EXP) of a model in those tables, instead of model + variant
   deltas: [{key, a, b, metric}]    100 * (metric(a) - metric(b)) in pp
   comparisons: [{key, base, new}]  delta + 95 % CI from experiments/compare/<base>__<new>.json (tools/compare.py)
   infer_sweeps: [{key, run, conf}] metrics at a given export threshold from experiments/infer/<run>_sweep.csv
   codabench: [{key, exp, map50, mean_accuracy, mean_precision, mean_recall, source}]   leaderboard scores (the only
                                    numbers typed by hand: they come from Codabench; `source` says where)
+  json_values: [{key, path, field: [..], scale, digits, kind}]   one value of any json (path relative to the repo root,
+                                   e.g. experiments/exp028/summary.json or ../image-recognition/experiments/cv/...);
+                                   kind: num (default, signed with the macro format) | thousands | str (CHG-032)
+  constants: [{key, value, digits | kind, source}]   numbers that are not in any json (e.g. Codabench scores of the other
+                                   project, from its logbook); `source` is mandatory (CHG-032)
+  imports: [{prefix, path}]        (final report, DEC-014) the \\res macros and tables of an earlier delivery, possibly of
+                                   another project (path relative to the repo root: its reports/overleaf/delivery_XX),
+                                   copied read-only with `prefix-` before every key / table name (CHG-032)
+  hide_logbook_ids: true           (final report, CHG-035) the tables carry no logbook IDs: models.tex loses its EXP column
+                                   and imported tables lose the IDs in their cells ("... (EXP-030, EXP-031)" -> "...");
+                                   check_bundle.py then rejects IDs in the text of the sections and tables (not in figures)
 """
 import csv
 import json
@@ -20,6 +32,8 @@ import math
 import os
 import shutil
 import sys
+
+import re
 
 import yaml
 
@@ -32,9 +46,11 @@ from plot_utils import input_size  # noqa: E402
 CLASSES = ['Small car', 'Bus', 'Truck', 'Building']
 CLASS_KEY = {'Small car': 'smallcar', 'Bus': 'bus', 'Truck': 'truck', 'Building': 'building'}
 METRICS = [('mAP50', 'map50'), ('mean_recall', 'mean-rec'), ('mean_precision', 'mean-prec'), ('mean_accuracy', 'mean-acc')]
+LOGBOOK_ID = r'(?:EXP|DEC|ISS|CHG|IDEA)-\d+[a-z]*'
 MODEL_NAMES = {'yolo11n': 'YOLO11n', 'yolo11s': 'YOLO11s', 'yolo11m': 'YOLO11m', 'ssd300_vgg16': 'SSD300-VGG16',
                'ssdlite320': 'SSDlite320', 'retinanet_r50_fpn_v2': 'RetinaNet-R50-FPN v2',
                'fasterrcnn_r50_fpn_v2': 'Faster R-CNN R50-FPN v2', 'fasterrcnn_mbv3_fpn': 'Faster R-CNN MobileNetV3-FPN',
+               'yolo11l': 'YOLO11l', 'rtdetr-l': 'RT-DETR-L',
                'ensemble': 'Ensemble YOLO11s + Faster R-CNN'}
 
 
@@ -96,6 +112,14 @@ def display_name(r):
         return MODEL_NAMES['ensemble'] + (' + TTA' if 'tta' in r['id'] else '')
     name = MODEL_NAMES.get(r['model'], r['model'])
     return name + (' + ' + r['variant'] if r.get('variant') and r['model'] != 'ensemble' else '')
+
+
+def table_label(cfg, key, r):
+    """Row name and EXP of a model in the tables: delivery.yaml `labels: {key: name | {name, exp}}` overrides the defaults."""
+    lab = cfg.get('labels', {}).get(key)
+    if isinstance(lab, dict):
+        return lab.get('name', display_name(r)), lab.get('exp', r['exp_id'])
+    return (lab or display_name(r)), r['exp_id']
 
 
 def opt_num(x, d, scale=1.0):
@@ -165,6 +189,42 @@ def model_macros(M, rows, key, run_id, fmt):
         M.add('%s-ul-map5095' % key, num(r['ul_mAP50_95'], fmt['metric']), dict(src, column='ul_mAP50_95'))
 
 
+def strip_ids(text):
+    """Remove logbook IDs from table cells: '(EXP-030, EXP-031)' disappears, '(text; EXP-021, EXP-028)' -> '(text)'."""
+    ids = r'%s(?:\s*(?:,|;|/|y)\s*%s)*' % (LOGBOOK_ID, LOGBOOK_ID)
+    text = re.sub(r'\s*\(\s*%s\s*\)' % ids, '', text)
+    return re.sub(r'\s*[;,]\s*%s(?=\s*\))' % ids, '', text)
+
+
+MACRO_RE = re.compile(r'^\\expandafter\\def\\csname res@([a-z0-9-]+)\\endcsname\{(.*)\}\s*$')
+
+
+def import_delivery(M, out, imp, hide_ids=False):
+    """Macros and tables of an earlier delivery (another Overleaf folder), keys and table names prefixed."""
+    src = os.path.normpath(os.path.join(ROOT, imp['path']))
+    gen = os.path.join(src, 'generated')
+    n = 0
+    for line in open(os.path.join(gen, 'results_macros.tex'), encoding='utf-8'):
+        m = MACRO_RE.match(line)
+        if m:
+            M.add('%s-%s' % (imp['prefix'], m.group(1)), m.group(2), {'source': os.path.relpath(src, ROOT) + '/generated/results_macros.tex', 'key': m.group(1)})
+            n += 1
+    tdir = os.path.join(gen, 'tables')
+    tables = sorted(os.listdir(tdir)) if os.path.isdir(tdir) else []
+    for t in tables:
+        dst = os.path.join(out, 'tables', '%s-%s' % (imp['prefix'], t))
+        if not hide_ids:
+            shutil.copyfile(os.path.join(tdir, t), dst)
+            continue
+        text = strip_ids(open(os.path.join(tdir, t), encoding='utf-8').read())
+        left = sorted(set(re.findall(LOGBOOK_ID, re.sub(r'(?m)^%.*$', '', text))))
+        if left:
+            print('WARNING: %s-%s keeps logbook IDs it could not strip: %s' % (imp['prefix'], t, ', '.join(left)))
+        with open(dst, 'w', encoding='utf-8') as ofs:
+            ofs.write(text)
+    return n, len(tables)
+
+
 def main(delivery_dir):
     cfg = yaml.safe_load(open(os.path.join(delivery_dir, 'delivery.yaml'), encoding='utf-8'))
     fmt = cfg['format']
@@ -219,25 +279,46 @@ def main(delivery_dir):
         trows = []
         for k in keys:
             r = rows[models[k]]
-            trows.append([tex(display_name(r)), r['exp_id'], str(input_size(json.loads(r['config']))),
+            name, exp = table_label(cfg, k, r)
+            trows.append([tex(name), exp, str(input_size(json.loads(r['config']))),
                           'COCO' if r['pretrained'] == 'True' else 'no', str(r['actual_epochs'] or '--')]
                          + [bold(r[col], col) for col, _ in METRICS] + [opt_num(r['time_train_s'], 0, 1 / 60)])
-        table(os.path.join(out, 'tables', 'models.tex'),
-              ['Modelo', 'EXP', 'Entrada', 'Preentr.', 'Épocas', 'mAP@50', 'mRecall', 'mPrecision', 'mAcc', 'min'],
-              trows, 'llrlrrrrrr')
+        header = ['Modelo', 'EXP', 'Entrada', 'Preentr.', 'Épocas', 'mAP@50', 'mRecall', 'mPrecision', 'mAcc', 'min']
+        if cfg.get('hide_logbook_ids'):
+            header, trows = header[:1] + header[2:], [r[:1] + r[2:] for r in trows]
+        table(os.path.join(out, 'tables', 'models.tex'), header, trows, 'l' + 'l' * (len(header) == 10) + 'rlrrrrrr')
         best_ap = {c: max(float(rows[models[k]]['AP_' + c]) for k in keys) for c in CLASSES}
         crows = []
         for k in keys:
             r = rows[models[k]]
-            crows.append([tex(display_name(r))] +
+            crows.append([tex(table_label(cfg, k, r)[0])] +
                          [(r'\textbf{%s}' if float(r['AP_' + c]) == best_ap[c] else '%s') % num(r['AP_' + c], fmt['metric']) for c in CLASSES]
                          + [num(r['mAP50'], fmt['metric'])])
         table(os.path.join(out, 'tables', 'class_ap.tex'), ['Modelo'] + CLASSES + ['mAP@50'], crows, 'lrrrrr')
 
+    for jv in cfg.get('json_values', []):
+        path = os.path.normpath(os.path.join(ROOT, jv['path']))
+        if not os.path.exists(path):
+            missing.append('json %s' % jv['key'])
+            continue
+        v = json.load(open(path, encoding='utf-8'))
+        for k in jv['field']:
+            v = v[int(k)] if isinstance(v, list) else v[k]
+        kind = jv.get('kind', 'num')
+        val = tex(v) if kind == 'str' else (thousands(v) if kind == 'thousands' else num(float(v) * jv.get('scale', 1), jv.get('digits', fmt['pp'])))
+        M.add(jv['key'], val, {'source': os.path.relpath(path, ROOT), 'field': '.'.join(map(str, jv['field'])), 'scale': jv.get('scale', 1)})
+    for cst in cfg.get('constants', []):
+        assert cst.get('source'), cst
+        val = thousands(cst['value']) if cst.get('kind') == 'thousands' else num(cst['value'], cst.get('digits', fmt['pp']))
+        M.add(cst['key'], val, {'source': cst['source']})
+    for imp in cfg.get('imports', []):
+        n, nt = import_delivery(M, out, imp, cfg.get('hide_logbook_ids', False))
+        print('import %-6s %s: %d macros, %d tables' % (imp['prefix'], imp['path'], n, nt))
+
     date = cfg.get('date', 'auto')
     with open(os.path.join(out, 'meta.tex'), 'w', encoding='utf-8') as ofs:
         ofs.write('% >>> ARCHIVO GENERADO desde delivery.yaml. Se sobrescribe siempre. <<<\n')
-        ofs.write('\\newcommand{\\DeliveryNumber}{%d}\n' % cfg['number'])
+        ofs.write('\\newcommand{\\DeliveryNumber}{%s}\n' % cfg['number'])
         ofs.write('\\newcommand{\\DeliveryTitle}{%s}\n' % tex(cfg['title_es']))
         ofs.write('\\newcommand{\\DeliveryShortTitle}{%s}\n' % tex(cfg.get('short_title_es', cfg['title_es'])))
         ofs.write('\\newcommand{\\DeliverySubtitle}{%s}\n' % tex(cfg.get('subtitle_es', 'Entrega \\DeliveryNumber')).replace('\\textbackslash{}', '\\'))

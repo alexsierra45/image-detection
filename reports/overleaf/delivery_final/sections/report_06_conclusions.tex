@@ -1,0 +1,91 @@
+% Fuentes: síntesis de las Secciones 2-5; conclusiones de los informes intermedios (rec delivery_01/_02/_03_04,
+% det delivery_02). Bibliografía unificada de todas las entregas, más las referencias nuevas de la fase 3 de
+% detección y la fase 5 de reconocimiento.
+\section{Conclusiones}\label{sec:conclusions}
+Las dos competiciones, con datos y tareas distintos, dejan lecciones parecidas.
+
+\begin{itemize}
+  \item \textbf{El sesgo inductivo y el preentreno pesan más que el ajuste fino.} Los saltos grandes de reconocimiento
+  vienen de cambiar de familia de modelo: la convolución (+\res{rec34-gain-conv}~pp con menos parámetros) y el
+  preentreno autosupervisado a gran escala (DINOv3-L, \res{rec34-phase8-val-acc}). En detección, los pesos COCO ayudan
+  incluso con vistas cenitales, y la mayor mejora de la fase 2 vino de adaptar las anclas al tamaño de los objetos,
+  no de cambiar de arquitectura. Con un modelo ya adecuado, optimizadores, regularizadores y variantes de receta
+  movieron décimas.
+
+  \item \textbf{La resolución útil depende del modelo.} A una red densa, más píxeles solo le dificultaban la
+  optimización (máximo a 16~px); una CNN necesitó profundidad para aprovecharlos; y en detección, con objetos de unos
+  \res{data-box-side-median}~px, ampliar la entrada a 1024~px fue de lo más rentable (+\res{cmp-1024-delta}~pp).
+
+  \item \textbf{Las invarianzas se enseñan mejor con datos que con penalizaciones.} Dropout, L2 o \emph{label
+  smoothing} no mejoraron nunca la validación de las redes densas, mientras que los giros de 90° sí lo hicieron,
+  porque codifican una simetría real de las imágenes cenitales. En detección, los giros permitieron entrenar Faster
+  R-CNN el doble de épocas sin sobreajustar (+\res{cmp-36-rot-delta}~pp); en YOLO, que ya usa mosaicos y volteos, no
+  aportaron.
+
+  \item \textbf{Combinar modelos distintos da los últimos puntos.} El ensemble final de detección supera al mejor
+  modelo único en +\res{e28-ens-single-delta}~pp, y casi toda la aportación viene del único miembro de dos etapas. En
+  reconocimiento, combinar arquitecturas desde cero sumó y, en la fase 5, también mezclar dos recetas; añadir un
+  \emph{backbone} más débil (DINOv2-B) o un sexto detector, no. Lo que cuenta es la diversidad de los errores.
+
+  \item \textbf{Medir el ruido cambió decisiones.} Varias mejoras aparentes desaparecieron al repetir con otra semilla
+  o al calcular su IC: Adam frente a SGD, los giros en YOLO, RT-DETR-L, el \emph{rescoring} sobre el ensemble. Por eso
+  endurecimos el protocolo cuando las diferencias se hicieron pequeñas: validación cruzada en reconocimiento y
+  \emph{bootstrap} por escenas en la selección final de detección.
+
+  \item \textbf{Los límites que quedan están en los datos.} En reconocimiento, buena parte de los errores son
+  recortes ilegibles o ambiguos entre vehículos; en detección, el AP que falta se pierde separando el fondo de
+  objetos pequeños, sobre todo de Truck (AP \res{final-ap-truck}). Ninguno de los dos se resolvió con más
+  entrenamiento; posiblemente exigirían más resolución o contexto alrededor del objeto.
+\end{itemize}
+
+\textbf{Qué haríamos distinto.} Fijar desde el principio el protocolo de medida final (validación cruzada o
+\emph{bootstrap} por escenas), para no tener que revisar decisiones antiguas tomadas con una sola ejecución. Y
+comprobar el formato de envío con nuestro propio evaluador desde el primer envío: el truncamiento de coordenadas
+(Sección~\ref{sec:det-final}) estuvo en todos los envíos de detección hasta la fase 3.
+
+\begin{thebibliography}{99}\small
+\bibitem{adabn} Y. Li, N. Wang, J. Shi, J. Liu, X. Hou. \emph{Revisiting Batch Normalization For Practical Domain Adaptation}. arXiv:1603.04779, 2016.
+\bibitem{adamw} I. Loshchilov, F. Hutter. \emph{Decoupled Weight Decay Regularization}. ICLR, 2019.
+\bibitem{beit} H. Bao, L. Dong, S. Piao, F. Wei. \emph{BEiT: BERT Pre-Training of Image Transformers}. ICLR, 2022.
+\bibitem{blum} A. Blum, M. Hardt. \emph{The Ladder: A Reliable Leaderboard for Machine Learning Competitions}. ICML, 2015.
+\bibitem{bouthillier} X. Bouthillier et al. \emph{Accounting for Variance in Machine Learning Benchmarks}. MLSys, 2021.
+\bibitem{cawley} G. Cawley, N. Talbot. \emph{On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation}. JMLR 11, 2010.
+\bibitem{clip} A. Radford et al. \emph{Learning Transferable Visual Models From Natural Language Supervision}. ICML, 2021.
+\bibitem{coco} T.-Y. Lin et al. \emph{Microsoft COCO: Common Objects in Context}. ECCV, 2014.
+\bibitem{cutmix} S. Yun, D. Han, S. Oh, S. Chun, J. Choe, Y. Yoo. \emph{CutMix: Regularization Strategy to Train Strong Classifiers with Localizable Features}. ICCV, 2019.
+\bibitem{dinov2} M. Oquab et al. \emph{DINOv2: Learning Robust Visual Features without Supervision}. TMLR, 2024.
+\bibitem{dinov3} O. Siméoni et al. \emph{DINOv3}. arXiv:2508.10104, 2025.
+\bibitem{efron} B. Efron, R. J. Tibshirani. \emph{An Introduction to the Bootstrap}. Chapman \& Hall, 1993.
+\bibitem{fastrcnn} R. Girshick. \emph{Fast R-CNN}. ICCV, 2015.
+\bibitem{fasterrcnn} S. Ren, K. He, R. Girshick, J. Sun. \emph{Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks}. NeurIPS, 2015.
+\bibitem{focal} T.-Y. Lin, P. Goyal, R. Girshick, K. He, P. Dollár. \emph{Focal Loss for Dense Object Detection}. ICCV, 2017.
+\bibitem{fpn} T.-Y. Lin et al. \emph{Feature Pyramid Networks for Object Detection}. CVPR, 2017.
+\bibitem{goodfellow} I. Goodfellow, Y. Bengio, A. Courville. \emph{Deep Learning}. MIT Press, 2016.
+\bibitem{howtovit} A. Steiner, A. Kolesnikov, X. Zhai, R. Wightman, J. Uszkoreit, L. Beyer. \emph{How to train your ViT? Data, Augmentation, and Regularization in Vision Transformers}. TMLR, 2022.
+\bibitem{inception} C. Szegedy, V. Vanhoucke, S. Ioffe, J. Shlens, Z. Wojna. \emph{Rethinking the Inception Architecture for Computer Vision}. CVPR, 2016.
+\bibitem{ioffe} S. Ioffe, C. Szegedy. \emph{Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift}. ICML, 2015.
+\bibitem{kornblith} S. Kornblith, J. Shlens, Q. Le. \emph{Do Better ImageNet Models Transfer Better?} CVPR, 2019.
+\bibitem{kumar} A. Kumar, A. Raghunathan, R. Jones, T. Ma, P. Liang. \emph{Fine-Tuning can Distort Pretrained Features and Underperform Out-of-Distribution}. ICLR, 2022.
+\bibitem{lakshminarayanan} B. Lakshminarayanan, A. Pritzel, C. Blundell. \emph{Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles}. NeurIPS, 2017.
+\bibitem{lecun} Y. LeCun, L. Bottou, G. Orr, K.-R. Müller. \emph{Efficient BackProp}. En \emph{Neural Networks: Tricks of the Trade}, Springer, 1998.
+\bibitem{li2021} Y. Li, S. Xie, X. Chen, P. Dollár, K. He, R. Girshick. \emph{Benchmarking Detection Transfer Learning with Vision Transformers}. arXiv:2111.11429, 2021.
+\bibitem{lightgbm} G. Ke et al. \emph{LightGBM: A Highly Efficient Gradient Boosting Decision Tree}. NeurIPS, 2017.
+\bibitem{lin} M. Lin, Q. Chen, S. Yan. \emph{Network In Network}. ICLR, 2014.
+\bibitem{luo} W. Luo, Y. Li, R. Urtasun, R. Zemel. \emph{Understanding the Effective Receptive Field in Deep Convolutional Neural Networks}. NeurIPS, 2016.
+\bibitem{maas} A. L. Maas, A. Y. Hannun, A. Y. Ng. \emph{Rectifier Nonlinearities Improve Neural Network Acoustic Models}. ICML Workshop on Deep Learning for Audio, Speech and Language Processing, 2013.
+\bibitem{menon} A. Menon, S. Jayasumana, A. Rawat, H. Jain, A. Veit, S. Kumar. \emph{Long-tail learning via logit adjustment}. ICLR, 2021.
+\bibitem{mixup} H. Zhang, M. Cisse, Y. Dauphin, D. Lopez-Paz. \emph{mixup: Beyond Empirical Risk Minimization}. ICLR, 2018.
+\bibitem{ohem} A. Shrivastava, A. Gupta, R. Girshick. \emph{Training Region-based Object Detectors with Online Hard Example Mining}. CVPR, 2016.
+\bibitem{resnet} K. He, X. Zhang, S. Ren, J. Sun. \emph{Deep Residual Learning for Image Recognition}. CVPR, 2016.
+\bibitem{rtdetr} Y. Zhao et al. \emph{DETRs Beat YOLOs on Real-time Object Detection}. CVPR, 2024.
+\bibitem{srivastava} N. Srivastava, G. Hinton, A. Krizhevsky, I. Sutskever, R. Salakhutdinov. \emph{Dropout: A Simple Way to Prevent Neural Networks from Overfitting}. JMLR 15, 2014.
+\bibitem{ssd} W. Liu et al. \emph{SSD: Single Shot MultiBox Detector}. ECCV, 2016.
+\bibitem{stochdepth} G. Huang, Y. Sun, Z. Liu, D. Sedra, K. Weinberger. \emph{Deep Networks with Stochastic Depth}. ECCV, 2016.
+\bibitem{vgg} K. Simonyan, A. Zisserman. \emph{Very Deep Convolutional Networks for Large-Scale Image Recognition}. ICLR, 2015.
+\bibitem{vit} A. Dosovitskiy et al. \emph{An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale}. ICLR, 2021.
+\bibitem{voc} M. Everingham et al. \emph{The PASCAL Visual Object Classes (VOC) Challenge}. IJCV 88, 2010.
+\bibitem{wbf} R. Solovyev, W. Wang, T. Gabruseva. \emph{Weighted Boxes Fusion: Ensembling Boxes from Different Object Detection Models}. Image and Vision Computing 107, 2021.
+\bibitem{xview} D. Lam et al. \emph{xView: Objects in Context in Overhead Imagery}. arXiv:1802.07856, 2018.
+\bibitem{yolo11} G. Jocher, J. Qiu. \emph{Ultralytics YOLO11}. \texttt{github.com/ultralytics/ultralytics}, 2024.
+\bibitem{yosinski} J. Yosinski, J. Clune, Y. Bengio, H. Lipson. \emph{How transferable are features in deep neural networks?} NeurIPS, 2014.
+\end{thebibliography}

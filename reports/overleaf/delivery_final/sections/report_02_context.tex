@@ -1,0 +1,80 @@
+% Fuentes: informes de reconocimiento (delivery_01, _02, _03_04: datos y protocolo), informe de detección delivery_02
+% (datos, protocolo), DEC-002 (split por escena), DEC-020/DEC-023 (reconocimiento: test y validación cruzada).
+\section{Dos problemas y un protocolo común}\label{sec:context}
+
+\subsection{Datos y métricas}
+\textbf{Reconocimiento.} Cada imagen es un recorte de un objeto, y hay que asignarle una de \res{rec1-n-classes}
+clases (vehículos, barcos, edificios, infraestructuras). Hay \res{rec1-n-train} imágenes de entrenamiento y
+\res{rec1-n-valid} de validación (partición estratificada 90/10 con semilla fija), y \res{rec1-n-test} de test sin
+etiqueta. El desbalance es fuerte: \res{rec1-class-max-name} tiene \res{rec1-class-max-count} imágenes y
+\res{rec1-class-min-name}, \res{rec1-class-min-count} (razón \res{rec1-imbalance-ratio}:1), y predecir siempre la clase
+mayoritaria ya da \res{rec1-majority-acc} de \emph{accuracy}. Codabench puntúa el test con la \emph{accuracy} (y
+\emph{precision} y \emph{recall} medios). En las fases 1 y 2 elegimos los modelos con el \emph{mean recall} de
+validación, para no premiar a los que ignoran las clases pequeñas; desde la fase 3, con la \emph{accuracy}, porque la
+métrica con que se eligen los modelos debe ser la del objetivo~\cite{goodfellow}.
+
+\textbf{Detección.} Hay que localizar con cajas alineadas Small car, Bus, Truck y Building en \res{data-n-images}
+tiles anotados (\res{data-n-boxes} cajas) y \res{data-n-test} de test. Tres rasgos de los datos condicionan todo el
+diseño (Figura~\ref{fig:dataset}): los objetos son \textbf{muy pequeños} (mediana del lado,
+\res{data-box-side-median}~px; Small car, \res{data-side-smallcar}~px; el \res{data-small-pct}\,\% de las cajas mide
+menos de 32~px, el umbral de objeto pequeño de COCO~\cite{coco}), las escenas son \textbf{densas} (\res{data-obj-mean}
+objetos por tile de media y hasta \res{data-obj-max}) y las clases están \textbf{desbalanceadas}
+(\res{data-imbalance-building-bus} cajas de Building por cada una de Bus). Codabench publica cuatro métricas: el
+mAP@50 (AP por clase al estilo VOC~\cite{voc}, con IoU $>$ 0,5) y la \emph{accuracy}, \emph{precision} y
+\emph{recall} medios. Las reimplementamos a partir del notebook del profesor y comprobamos que coinciden con el
+original. Elegimos con el mAP@50, la única de las cuatro que no depende del umbral de confianza con que se exportan
+las detecciones (Sección~\ref{sec:det-threshold}).
+
+\begin{figure}[h]
+  \centering
+  \safegraphics[width=0.85\linewidth]{figures/det12-dataset.png}{}
+  \caption{\figcaption{det12-dataset}}\label{fig:dataset}
+\end{figure}
+
+\subsection{Protocolo}\label{sec:protocol}
+Las dos competiciones siguen las mismas reglas, y cada experimento, cambio y decisión quedó registrado en una
+bitácora por proyecto.
+\begin{itemize}
+  \item \textbf{Un factor por experimento.} Cada experimento parte de una base declarada y cambia una sola cosa.
+  Cuando no es así (un paquete de cambios o una interacción que se quiere medir), se dice.
+  \item \textbf{Validación fija y test solo para enviar.} La nota de Codabench nunca decide: elegir entre variantes
+  por su nota en el test es ajustarse a él~\cite{blum,cawley}. En detección, la validación agrupa los tiles por escena
+  (\res{data-n-val-scenes} escenas, \res{data-n-val} tiles), porque los tiles de una misma escena comparten
+  iluminación, suelo y hasta objetos cortados por el borde, y repartirlos entre entrenamiento y validación
+  sobrestimaría el resultado.
+  \item \textbf{Incertidumbre.} Con una sola ejecución, las diferencias pequeñas pueden ser ruido~\cite{bouthillier}.
+  En reconocimiento, repetimos con 3 semillas (el ruido entre ejecuciones era de unos \res{rec1-seed-noise-pp}~pp de
+  \emph{mean recall}) y, en la fase 5, pasamos a validación cruzada de 5 folds. En detección, cada comparación lleva
+  un IC del 95~\% por \emph{bootstrap} pareado~\cite{efron}: sobre las imágenes de validación (500 réplicas) o, en la
+  selección final, sobre las escenas completas (200 réplicas).
+  \item \textbf{Trazabilidad.} Las cifras del informe se generan desde los registros de los experimentos
+  (\texttt{experiments/}); no se ha copiado ninguna a mano.
+\end{itemize}
+
+El Cuadro~\ref{tab:phases} resume el recorrido: qué se estudió en cada fase, el modelo que se conservó y su
+resultado. Las secciones siguientes justifican cada paso.
+
+\begin{table}[h]
+  \centering\small
+  \begin{tabular}{@{}l p{4.6cm} p{4.4cm} r r@{}}
+    \toprule
+    Fase & Tema & Modelo final & Validación & Test \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Reconocimiento (accuracy)}} \\
+    R1 & Red densa: entrada, arquitectura, optimizador & 4 capas de 256, 16~px & \res{rec1-final-val-acc} & \res{rec-test-d1}~\% \\
+    R2 & Regularización & + BatchNorm y giros de 90° & \res{rec2-final-val-acc} & \res{rec-test-d2}~\% \\
+    R3 & CNN desde cero & 12 CNN (4 arquitecturas) + TTA & \res{rec34-ens12-tta} & \res{rec-test-d3}~\% \\
+    R4 & \emph{Transfer learning} & 3 DINOv3-L & \res{rec34-final-ens-val-acc} & \res{rec-test-d4}~\% \\
+    R5 & Receta de \emph{fine-tuning}, 5 folds & 3 DINOv3-L (receta nueva) + 3 de R4 & \res{rec5-recipe-acc}$^{a}$ & \textbf{\res{rec-test-d5}~\%} \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Detección (mAP@50)}} \\
+    D1 & Detectores de una etapa & YOLO11s & \res{det12-yolo-s-map50} & \res{cb-d1-map50}$^{b}$ \\
+    D2 & Detectores de dos etapas & Faster R-CNN, anclas 16~px + TTA & \res{det12-final-map50} & \res{cb-d2-map50}$^{b}$ \\
+    D3 & Pruebas pendientes y modelo final & Ensemble de 4 detectores + TTA & \res{final-map50} & \textbf{\res{cb-final-map50}} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Modelo conservado al final de cada fase.
+  $^{a}$~\emph{Accuracy} fuera de fold de la receta (5 folds, todas las imágenes etiquetadas), no comparable de forma estricta con
+  la validación 90/10 de las fases anteriores. $^{b}$~Envíos afectados por un truncamiento de las coordenadas
+  (Sección~\ref{sec:det-final}).}\label{tab:phases}
+\end{table}

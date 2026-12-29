@@ -1,0 +1,113 @@
+% Fuentes: LOGBOOK.md (detección) EXP-028, DEC-013, ISS-010, CHG-029, CHG-030; experiments/cesvima/usage.json
+% (scripts/cesvima_usage.py, sacct de los dos proyectos hasta el 2026-12-28); informes delivery_02 (detección) y
+% delivery_03_04 (reconocimiento) para la experiencia de uso; CLAUDE.md del usuario (límites observados del sistema).
+\subsection{Modelo final de detección}\label{sec:det-final}
+El modelo final fusiona cuatro detectores entrenados por separado, cada uno con NMS 0,5 y TTA de
+8 vistas: Faster R-CNN de 36 épocas con giros (\res{frcnn-36-rot-tta-map50} en validación por sí solo), YOLO11s
+(\res{yolo-s-1024-tta-map50}), YOLO11m (\res{yolo-m-1024-tta-map50}) y YOLO11l con giros
+(\res{yolo-l-1024-rot-tta-map50}), los tres YOLO a 1024~px. Las cajas de los cuatro se fusionan con pesos iguales y un
+IoU de 0,5. El notebook de la fase 3 reproduce el modelo desde los pesos guardados, con el código de entrenamiento
+incluido pero desactivado.
+
+\textbf{Resultados.} En validación, mAP@50 \res{final-map50}, \emph{recall} medio \res{final-mean-rec},
+\emph{precision} media \res{final-mean-prec} y \emph{accuracy} media \res{final-mean-acc}:
++\res{gain-final-d2}~pp de mAP@50 sobre el modelo de la fase 2 y +\res{gain-final-d1}~pp sobre el de la fase 1. En
+Codabench obtiene \textbf{\res{cb-final-map50}} de mAP@50 (\emph{recall}, \emph{precision} y \emph{accuracy}
+medios: \res{cb-final-mean-rec}, \res{cb-final-mean-prec} y \res{cb-final-mean-acc}), frente a \res{cb-d2-map50} y \res{cb-d1-map50} en las fases anteriores.
+Parte de esa subida no es del modelo: al revisar el export descubrimos que la función de envío, copiada del notebook
+de ejemplo, truncaba las coordenadas a enteros y desplazaba todas las cajas hasta 1~px hacia el origen.
+Medido en validación, el truncamiento costaba \res{iss010-loss}~pp de mAP@50, sobre todo en Small car, donde 1~px es
+una fracción grande del objeto. Los envíos de las fases 1 y 2 lo llevaban; el final redondea.
+
+\textbf{Por clase} (Figuras~\ref{fig:det3-classap}, \ref{fig:det3-pr} y~\ref{fig:det3-final}). Todas las clases mejoran
+fase a fase, y el ensemble mejora a todos sus miembros en las cuatro. Small car (AP \res{final-ap-smallcar}) mantiene
+una precisión alta hasta un \emph{recall} alto; Building (\res{final-ap-building}) la pierde de forma gradual, en parte por cajas
+mal ajustadas (Sección~\ref{sec:det3}); Bus (\res{final-ap-bus}) da una curva escalonada, con pocos ejemplos. Truck
+(\res{final-ap-truck}) sigue siendo la clase difícil: pasadas las primeras detecciones, su precisión se queda por
+debajo de la mitad en toda la curva. La matriz de confusión (con conf $\geq$ 0,25) se construye clase a clase, así que
+todo error aparece contra BACKGROUND: los objetos no detectados pesan sobre todo en Truck y Bus, y los falsos
+positivos son sobre todo de Building y Small car. Es el mismo diagnóstico de la fase 2 (Sección~\ref{sec:det3}), atenuado: lo que
+queda es separar el fondo de los objetos pequeños, sobre todo de los camiones.
+
+\begin{figure}[h]
+  \centering
+  \begin{minipage}[t]{0.55\linewidth}\centering
+    \safegraphics[width=\linewidth]{figures/det3-pr.png}{}
+    \caption{\figcaption{det3-pr}}\label{fig:det3-pr}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.43\linewidth}\centering
+    \safegraphics[width=\linewidth]{figures/det3-confusion.png}{}
+    \caption{\figcaption{det3-confusion}}\label{fig:det3-final}
+  \end{minipage}
+\end{figure}
+
+\textbf{Entrenamiento} (Figuras~\ref{fig:det12-losses} y~\ref{fig:det-losses}). Ninguna pérdida diverge. En los YOLO, la de validación toca
+fondo a mitad del entrenamiento y luego sube un poco, mientras la de entrenamiento sigue bajando; en Faster R-CNN, la
+de validación se estabiliza en pocas épocas. Son sobreajustes leves, que la selección de la mejor época por el mAP de
+validación neutraliza.
+
+\begin{figure}[h]
+  \centering
+  \safegraphics[width=\linewidth]{figures/det12-losses.png}{}
+  \caption{Fases 1 y 2: \figcaption{det12-losses}}\label{fig:det12-losses}
+  \safegraphics[width=\linewidth]{figures/det3-losses.png}{}
+  \caption{Fase 3: \figcaption{det3-losses}}\label{fig:det-losses}
+\end{figure}
+
+\section{Uso de CeSViMa}\label{sec:cesvima}
+Hasta el 23 de octubre de 2026, los entrenamientos de reconocimiento (las fases 1 y 2 y el
+comienzo de la 3) se hicieron en un portátil con una RTX 4050. Desde entonces, todo el cómputo de las dos
+competiciones se hizo en el supercomputador Magerit del CeSViMa. El Cuadro~\ref{tab:hpc} resume el uso
+hasta el 28 de diciembre de 2026, sacado de la contabilidad de SLURM (\texttt{sacct}) de los dos proyectos.
+
+\begin{table}[h]
+  \centering\small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    & Reconocimiento & Detección & Total \\
+    \midrule
+    Trabajos de SLURM & \res{hpc-rec-jobs} & \res{hpc-det-jobs} & \res{hpc-tot-jobs} \\
+    \quad con GPU (\texttt{standard-gpu} / \texttt{debug-gpu}) & \res{hpc-rec-std-jobs} / \res{hpc-rec-dbg-jobs} & \res{hpc-det-std-jobs} / \res{hpc-det-dbg-jobs} & \res{hpc-tot-gpu-jobs} \\
+    \quad solo CPU (\texttt{debug}) & -- & \res{hpc-det-cpu-jobs} & \\
+    \quad fallidos & \res{hpc-rec-failed} & \res{hpc-det-failed} & \res{hpc-tot-failed} \\
+    Horas de GPU & \res{hpc-rec-gpuh} & \res{hpc-det-gpuh} & \res{hpc-tot-gpuh} \\
+    \quad A100 / L40S & \res{hpc-rec-gpuh-a100} / \res{hpc-rec-gpuh-l40s} & \res{hpc-det-gpuh-a100} / \res{hpc-det-gpuh-l40s} & \\
+    Horas de núcleo de CPU & \res{hpc-rec-cpuh} & \res{hpc-det-cpuh} & \res{hpc-tot-cpuh} \\
+    Trabajo más largo (h) & \res{hpc-rec-longest} & \res{hpc-det-longest} & \\
+    Espera en \texttt{standard-gpu}: mediana & \res{hpc-rec-wait-med}~min & \res{hpc-det-wait-med}~h & \\
+    \quad percentil 90 / máximo (h) & \res{hpc-rec-wait-p90} / \res{hpc-rec-wait-max} & \res{hpc-det-wait-p90} / \res{hpc-det-wait-max} & \\
+    \bottomrule
+  \end{tabular}
+  \caption{Uso de Magerit por proyecto (\texttt{scripts/cesvima\_usage.py}). La espera es el tiempo entre el envío y el
+  inicio del trabajo.}\label{tab:hpc}
+\end{table}
+
+\textbf{Cómo lo usamos.} Cada proyecto tiene un entorno virtual sobre el módulo de Python del sistema, con PyTorch o
+TensorFlow instalados desde \texttt{pip} con sus propias librerías de CUDA, porque las versiones de los módulos eran
+antiguas o no traían CUDA. El dataset compartido se enlaza desde el directorio del grupo, sin copiarlo, y las cachés
+regenerables van a \texttt{SCRATCH}. Los entrenamientos se lanzan como trabajos de una GPU en \texttt{standard-gpu}
+(L40S casi siempre; A100 para los DINOv3-L, los más largos); las inferencias rápidas y las pruebas del pipeline, en
+\texttt{debug-gpu}; y el análisis (bootstraps, fusión de ensembles, métricas), en nodos de CPU de \texttt{debug}. Cada
+trabajo deja un log con el nodo, el \emph{commit} y la orden, y eso es lo que permite rastrear cada cifra de este
+informe hasta su ejecución.
+
+\textbf{Lo positivo.} Sin Magerit no habríamos podido hacer las fases decisivas: el ajuste de DINOv3-L
+(\res{rec34-phase8-params} parámetros, hasta \res{hpc-rec-longest}~h por modelo) o los detectores a 1024~px no caben en
+un portátil, y la validación cruzada de la fase 5 multiplicó por cinco el coste de cada variante. La mayoría de los
+trabajos de reconocimiento arrancaron al momento (mediana de espera de \res{hpc-rec-wait-med}~min), y las particiones
+\texttt{debug} dieron respuesta en minutos a las pruebas cortas. Trabajar por lotes también nos obligó a ser
+ordenados: scripts versionados, un registro por ejecución y nada lanzado a mano.
+
+\textbf{Lo negativo.} La espera es muy irregular: en reconocimiento, el 10~\% de los trabajos esperó más de
+\res{hpc-rec-wait-p90}~h, y en la fase 1 de detección, a pocos días de la entrega, SLURM estimaba días de cola para
+cualquier GPU; tuvimos que recortar el plan y dejar pruebas para la fase 3. Sin permiso para \texttt{sinfo} no se puede
+ver qué nodos están libres, así que no había forma de anticipar la espera. El nodo de acceso limita cada proceso a
+10~min de CPU, no tiene GPU y su \texttt{/tmp} está casi lleno (las instalaciones de \texttt{pip} fallaban hasta
+redirigir los temporales), de modo que incluso una evaluación corta tiene que ir por SLURM. La GPU de
+\texttt{debug-gpu} varía según el nodo, y el límite de tiempo de \texttt{debug} no bastó para algunos bootstraps. Por último, la cuota de
+1~TB es por grupo y sin copia de seguridad, lo que obliga a vigilar los pesos guardados.
+
+\textbf{Valoración.} La experiencia es positiva: el acceso a A100 y L40S cambió lo que podíamos plantear, y los
+inconvenientes se resuelven con organización. Para próximos cursos sugeriríamos tres mejoras: permitir \texttt{sinfo}
+(o publicar la ocupación de las particiones), documentar el uso de \texttt{TMPDIR} en el nodo de acceso y ofrecer
+módulos recientes de PyTorch y TensorFlow con CUDA.

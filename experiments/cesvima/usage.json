@@ -1,0 +1,219 @@
+{
+ "since": "2026-10-01",
+ "until": "2026-12-29T00:00",
+ "projects": {
+  "other": {
+   "jobs": 1,
+   "states": {
+    "COMPLETED": 1
+   },
+   "gpu_hours": 0,
+   "gpu_hours_by_type": {},
+   "cpu_core_hours": 0,
+   "gpu_jobs": 0,
+   "wait_h_standard_gpu": {
+    "n": 0,
+    "median": null,
+    "p90": null,
+    "max": null
+   },
+   "by_partition": {
+    "debug": {
+     "jobs": 1,
+     "gpu_h": 0.0,
+     "cpu_h": 0.0,
+     "wait_median_h": null,
+     "wait_max_h": null
+    }
+   },
+   "longest_job": null,
+   "first_start": null,
+   "last_start": null
+  },
+  "total": {
+   "jobs": 284,
+   "states": {
+    "COMPLETED": 268,
+    "CANCELLED": 3,
+    "FAILED": 12,
+    "TIMEOUT": 1
+   },
+   "gpu_hours": 233.5,
+   "gpu_hours_by_type": {
+    "a100": 109.8,
+    "l40s": 123.6,
+    "v100": 0.2
+   },
+   "cpu_core_hours": 2062.5,
+   "gpu_jobs": 176,
+   "wait_h_standard_gpu": {
+    "n": 121,
+    "median": 0.0077777777777777776,
+    "p90": 18.424166666666668,
+    "max": 28.52777777777778
+   },
+   "by_partition": {
+    "debug": {
+     "jobs": 106,
+     "gpu_h": 0.0,
+     "cpu_h": 23.1,
+     "wait_median_h": 0.0002777777777777778,
+     "wait_max_h": 0.06888888888888889
+    },
+    "debug-gpu": {
+     "jobs": 51,
+     "gpu_h": 1.8,
+     "cpu_h": 16.4,
+     "wait_median_h": 0.0002777777777777778,
+     "wait_max_h": 3.0766666666666667
+    },
+    "debug-gpu-centos": {
+     "jobs": 1,
+     "gpu_h": 0.0,
+     "cpu_h": 0.0,
+     "wait_median_h": 0.0002777777777777778,
+     "wait_max_h": 0.0002777777777777778
+    },
+    "standard-gpu": {
+     "jobs": 123,
+     "gpu_h": 229.4,
+     "cpu_h": 1994.4,
+     "wait_median_h": 0.0077777777777777776,
+     "wait_max_h": 28.52777777777778
+    },
+    "standard-gpu-centos": {
+     "jobs": 3,
+     "gpu_h": 2.4,
+     "cpu_h": 28.5,
+     "wait_median_h": 1.9352777777777779,
+     "wait_max_h": 7.0633333333333335
+    }
+   },
+   "longest_job": {
+    "job": "1351949",
+    "name": "EXP-068_f1",
+    "partition": "standard-gpu",
+    "elapsed_h": 12.530555555555555,
+    "gpu_type": "a100"
+   },
+   "first_start": "2026-10-23T14:46:07",
+   "last_start": "2026-12-22T12:24:28"
+  },
+  "image-recognition": {
+   "jobs": 116,
+   "states": {
+    "COMPLETED": 107,
+    "CANCELLED": 2,
+    "FAILED": 7
+   },
+   "gpu_hours": 190.5,
+   "gpu_hours_by_type": {
+    "a100": 107.8,
+    "l40s": 82.6,
+    "v100": 0.0
+   },
+   "cpu_core_hours": 1523.9,
+   "gpu_jobs": 114,
+   "wait_h_standard_gpu": {
+    "n": 100,
+    "median": 0.006388888888888889,
+    "p90": 28.398055555555555,
+    "max": 28.52777777777778
+   },
+   "by_partition": {
+    "debug-gpu": {
+     "jobs": 14,
+     "gpu_h": 1.0,
+     "cpu_h": 8.2,
+     "wait_median_h": 0.0002777777777777778,
+     "wait_max_h": 3.0766666666666667
+    },
+    "standard-gpu": {
+     "jobs": 102,
+     "gpu_h": 189.5,
+     "cpu_h": 1515.7,
+     "wait_median_h": 0.006388888888888889,
+     "wait_max_h": 28.52777777777778
+    }
+   },
+   "longest_job": {
+    "job": "1351949",
+    "name": "EXP-068_f1",
+    "partition": "standard-gpu",
+    "elapsed_h": 12.530555555555555,
+    "gpu_type": "a100"
+   },
+   "first_start": "2026-10-23T14:46:07",
+   "last_start": "2026-11-10T13:10:57"
+  },
+  "image-detection": {
+   "jobs": 167,
+   "states": {
+    "FAILED": 5,
+    "COMPLETED": 160,
+    "TIMEOUT": 1,
+    "CANCELLED": 1
+   },
+   "gpu_hours": 43.1,
+   "gpu_hours_by_type": {
+    "a100": 2.0,
+    "l40s": 41.0,
+    "v100": 0.1
+   },
+   "cpu_core_hours": 538.6,
+   "gpu_jobs": 62,
+   "wait_h_standard_gpu": {
+    "n": 21,
+    "median": 3.0919444444444446,
+    "p90": 9.160555555555556,
+    "max": 11.604444444444445
+   },
+   "by_partition": {
+    "debug": {
+     "jobs": 105,
+     "gpu_h": 0.0,
+     "cpu_h": 23.1,
+     "wait_median_h": 0.0002777777777777778,
+     "wait_max_h": 0.06888888888888889
+    },
+    "debug-gpu": {
+     "jobs": 37,
+     "gpu_h": 0.8,
+     "cpu_h": 8.2,
+     "wait_median_h": 0.0002777777777777778,
+     "wait_max_h": 2.2288888888888887
+    },
+    "debug-gpu-centos": {
+     "jobs": 1,
+     "gpu_h": 0.0,
+     "cpu_h": 0.0,
+     "wait_median_h": 0.0002777777777777778,
+     "wait_max_h": 0.0002777777777777778
+    },
+    "standard-gpu": {
+     "jobs": 21,
+     "gpu_h": 39.9,
+     "cpu_h": 478.8,
+     "wait_median_h": 3.0919444444444446,
+     "wait_max_h": 11.604444444444445
+    },
+    "standard-gpu-centos": {
+     "jobs": 3,
+     "gpu_h": 2.4,
+     "cpu_h": 28.5,
+     "wait_median_h": 1.9352777777777779,
+     "wait_max_h": 7.0633333333333335
+    }
+   },
+   "longest_job": {
+    "job": "1431949",
+    "name": "EXP-035",
+    "partition": "standard-gpu",
+    "elapsed_h": 3.4283333333333332,
+    "gpu_type": "l40s"
+   },
+   "first_start": "2026-11-24T13:31:13",
+   "last_start": "2026-12-22T12:24:28"
+  }
+ }
+}

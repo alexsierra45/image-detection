@@ -1,0 +1,38 @@
+% >>> ARCHIVO GENERADO por scripts/build_results.py (solo el tabular). Se sobrescribe siempre. <<<
+\begin{tabular}{lrlrrrrrr}
+\toprule
+Modelo & Entrada & Preentr. & Épocas & mAP@50 & mRecall & mPrecision & mAcc & min \\
+\midrule
+SSD300-VGG16 & 300 & COCO & 24 & 0,160 & 0,286 & 0,080 & 0,028 & 16 \\
+RetinaNet-R50-FPN v2 & 800 & COCO & 18 & 0,319 & 0,548 & 0,026 & 0,031 & 43 \\
+YOLO11n & 640 & COCO & 174 & 0,456 & 0,594 & 0,067 & 0,073 & 91 \\
+YOLO11s & 640 & COCO & 178 & 0,495 & 0,620 & 0,078 & 0,085 & 83 \\
+YOLO11m & 640 & COCO & 166 & 0,529 & 0,630 & 0,089 & 0,095 & 127 \\
+YOLO11n desde cero & 640 & no & 294 & 0,442 & 0,596 & 0,064 & 0,071 & 127 \\
+YOLO11s & 1024 & COCO & 119 & 0,533 & 0,637 & 0,082 & 0,081 & 127 \\
+YOLO11m & 1024 & COCO & 83 & 0,544 & 0,642 & 0,084 & 0,082 & 157 \\
+YOLO11m + giros 90° & 1024 & COCO & 83 & 0,550 & 0,646 & 0,091 & 0,086 & 157 \\
+YOLO11l + giros 90° & 1024 & COCO & 92 & 0,550 & 0,646 & 0,086 & 0,084 & 205 \\
+YOLO11m + negativos difíciles & 1024 & COCO & 73 & 0,542 & 0,633 & 0,085 & 0,085 & 157 \\
+RT-DETR-L & 1024 & COCO & 58 & 0,527 & 0,650 & \textbf{0,101} & \textbf{0,164} & 205 \\
+Faster R-CNN R50-FPN v2 & 800 & COCO & 18 & 0,442 & 0,686 & 0,041 & 0,060 & 61 \\
+Faster R-CNN, anclas 16 px & 800 & COCO & 18 & 0,491 & 0,737 & 0,028 & 0,046 & 62 \\
+Faster R-CNN R50-FPN v2 & 1024 & COCO & 18 & 0,461 & 0,711 & 0,041 & 0,059 & 86 \\
+Faster R-CNN MobileNetV3-FPN & 800 & COCO & 18 & 0,186 & 0,489 & 0,017 & 0,031 & 24 \\
+Faster R-CNN, anclas 16 + NMS 0,5 & 800 & COCO & 18 & 0,510 & 0,730 & 0,049 & 0,081 & 62 \\
+Faster R-CNN, más muestras & 800 & COCO & 18 & 0,515 & 0,726 & 0,051 & 0,078 & 96 \\
+Faster R-CNN, anclas 16 a 1024 & 1024 & COCO & 18 & 0,506 & 0,734 & 0,054 & 0,086 & 84 \\
+Faster R-CNN + giros 90° & 800 & COCO & 18 & 0,515 & 0,731 & 0,045 & 0,077 & 61 \\
+Faster R-CNN, 36 épocas & 800 & COCO & 36 & 0,503 & 0,713 & 0,056 & 0,095 & 123 \\
+Faster R-CNN, 36 ép. + giros & 800 & COCO & 36 & 0,525 & 0,722 & 0,052 & 0,087 & 121 \\
+Faster R-CNN + TTA (final fase 2) & 800 & COCO & 18 & 0,539 & \textbf{0,747} & 0,036 & 0,060 & 62 \\
+Faster R-CNN, 36 ép. + giros + TTA & 800 & COCO & 36 & 0,553 & 0,746 & 0,041 & 0,070 & 121 \\
+YOLO11l + giros + TTA & 1024 & COCO & 92 & 0,558 & 0,654 & 0,091 & 0,104 & 205 \\
+Ensemble YOLO11s + Faster R-CNN (fase 2) & -- & COCO & -- & 0,561 & 0,741 & 0,042 & 0,070 & -- \\
+Ensemble de 3 & -- & COCO & -- & 0,584 & 0,738 & 0,051 & 0,081 & -- \\
+Ensemble de 4 (+ YOLO11m 1024) & -- & COCO & -- & 0,588 & 0,735 & 0,053 & 0,082 & -- \\
+Ensemble de 5 (+ YOLO11l) & -- & COCO & -- & 0,591 & 0,734 & 0,055 & 0,083 & -- \\
+Ensemble de 6 (+ RT-DETR-L) & -- & COCO & -- & \textbf{0,592} & 0,738 & 0,050 & 0,079 & -- \\
+Ensemble final de 4 & -- & COCO & -- & 0,590 & 0,736 & 0,054 & 0,082 & -- \\
+\bottomrule
+\end{tabular}

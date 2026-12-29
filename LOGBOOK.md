@@ -18,13 +18,13 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 
 | | |
 |---|---|
-| Etapa del curso | **Entrega 2: detectores de dos etapas** (cierra el 2026-12-20, DEC-007). Entrega 1 cerrada el 29/11 (EXP-001..008) |
+| Etapa del curso | **Entrega final** (DEC-014, cierra el **12/01/2027 a las 23:55**): un solo informe de las dos competiciones (reconocimiento y detección) y un notebook por fase. Modelo de detección congelado (DEC-013, Codabench 55,18). Entregas 1 y 2 cerradas; la 3 (DEC-011) termina con el modelo final |
 | Entorno | Magerit: `.venv` con Python 3.13.5, torch 2.6.0+cu124, Ultralytics 8.4.218 (CHG-001). GPU *pendiente de verificar* (`slurm/gpu_check.sbatch`) |
 | Datos | Split por escena fijo (DEC-002): train 6838 / val 768 tiles (55 escenas). Export a YOLO en `cache/yolo` (CHG-002): 481 105 cajas, 7 descartadas, 44 344 recortadas al borde |
 | Métrica | Port 1:1 de la del profesor (CHG-003), validado: GT → mAP 1; versión rápida == referencia |
 | Mejor experimento | **Modelo final de la entrega 3 (DEC-013, EXP-028): ensemble de 4 con TTA: EXP-017b + EXP-005 + EXP-030 + EXP-033, 59,03 %** en val (+5,14 [+3,96; +6,61] frente al envío de la entrega 2, IC por escena). Igual que el de 5 (EXP-029d, 59,06), con un modelo menos. Mejor individual: EXP-032 con TTA, 55,78. Envío listo y verificado: `submissions/ens_final_f17b_y5_y30_y33/prediction.zip` (export corregido, ISS-010) |
 | Referencia | Notebook del profesor (KerasCV YOLOv8-xs, 40 épocas, split aleatorio por tile): mAP 19,73 %, mRecall 21,07 %, mPrecision 37,37 %, mAccuracy 33,92 %. No comparable con nuestro split |
-| Próximo paso | **Entrega 3** (DEC-011, cierra el 5/7/2027): inventario en `experiments/experimentos.csv`. Hechos hasta el 22/12: EXP-003..005, 014b, 017b/c, 018–025, 029–035. RT-DETR (EXP-035) y los negativos difíciles (EXP-025) no dan mejoras concluyentes. Siguiente: EXP-024 completo (reescoring con features de YOLO), EXP-026 (clases raras) y la selección final EXP-028 (bootstrap por escena, ablación, reentreno en train+val) |
+| Próximo paso | **Entrega final (DEC-014):** cabos sueltos (EXP-036 umbral + consenso; EXP-084 de reconocimiento), notebooks por fase (falta el de la fase 3 de detección y los de las fases 4-5 de reconocimiento), informe único redactado de nuevo con los intermedios como base, uso de CeSViMa, y slides de la fase 3 si da tiempo. Antes: **Entrega 3** (DEC-011): inventario en `experiments/experimentos.csv`. Hechos hasta el 22/12: EXP-003..005, 014b, 017b/c, 018–025, 029–035. RT-DETR (EXP-035) y los negativos difíciles (EXP-025) no dan mejoras concluyentes. Siguiente: EXP-024 completo (reescoring con features de YOLO), EXP-026 (clases raras) y la selección final EXP-028 (bootstrap por escena, ablación, reentreno en train+val) |
 
 ## Índice de experimentos
 
@@ -51,7 +51,8 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 | EXP-021 | 2026-12-19 | P10 | Rescoring LightGBM (3 conjuntos de características, 5 particiones por escena) | EXP-019 A1 | 54,21 (agregado) | | | | — | validado (1428139): S3 +0,68 pp por partición, 5/5 mejoran; S1/S2 ≈ 0 |
 | EXP-022 | 2026-12-19 | P10 | Cobertura YOLO11s frente a Faster R-CNN | — | | | | | — | validado: complementarios en coche/edificio (unión +6–8 pp de recall a top 100); YOLO no aporta Bus/Truck nuevos |
 | EXP-023 | 2026-12-19 | P10 | Ensemble: pesos FRCNN/YOLO 1–3 × IoU 0,5/0,6 | ens_yolo_frcnn_tta | 56,16 | 74,29 | 3,92 | 6,39 | — | validado: 1:1 es lo mejor; IoU 0,6 +0,05, IC [−0,06; +0,18] no concluyente |
-| EXP-028 | 2026-12-22 | P10 | Selección final: ablación + bootstrap por escenas | EXP-010 nms05 tta | | | | | `ens_final_f17b_y5_y30_y33` | validado §5.1–5.3: ensemble frente a control +5,14 [+3,96; +6,61] por escena; elegido el de 4 sin YOLO11m 640 (DEC-013) |
+| EXP-028 | 2026-12-22 | P10 | Selección final: ablación + bootstrap por escenas | EXP-010 nms05 tta | | | | | `ens_final_f17b_y5_y30_y33` | validado §5.1–5.5: ensemble frente a control +5,14 [+3,96; +6,61] por escena; elegido el de 4 sin YOLO11m 640 (DEC-013); val 59,03; **Codabench 55,18** |
+| EXP-036 | 2026-12-29 | P10 | Menos detecciones: umbral global × consenso entre miembros, sin reentrenar | EXP-028 (final, conf 0,001) | 58,65 (conf 0,01) | 69,07 | 13,05 | 18,01 | `experiments/exp036/` | validado (1442478): consenso dominado por el umbral; toda reducción cuesta mAP (conf 0,01: −0,39 [−0,51; −0,28], −56 % de cajas); envío sin cambios |
 | EXP-024 | 2026-12-22 | P10 | Rescoring + características de otros detectores (`frcnn`: S4 vs S3; `ens`: E3 vs E2) | EXP-021 S3 / EXP-029d | | | | | `*_e24*` | validado: `frcnn` S4 frente a S3 +3,85 pp (5/5), agregado 57,89; `ens` E3 frente a E2 +0,09 (3/5), E4 59,29, IC [−0,15; +0,86] no concluyente |
 | EXP-024a | 2026-12-19 | P10 | Ensemble 1:1 con FRCNN reescalado por S3 (y A1) | ens_yolo_frcnn_tta | 56,33 | 74,04 | 4,26 | 7,06 | — | validado: +0,22 pp, IC (conf 0,001) [−0,12; +0,54] no concluyente |
 | EXP-029 | 2026-12-19 | P10 | Ensemble EXP-017b + EXP-005 + EXP-003 (TTA, 1:1:1) | ens_yolo_frcnn_tta | **58,41** | 73,76 | 5,13 | 8,07 | `ens_e29_17b_y5_y3` | validado (1428360): +2,18 [+1,53; +2,84] |
@@ -76,6 +77,42 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
 
 ## Experimentos
 
+### EXP-036: menos detecciones exportadas, con umbral global y consenso entre miembros (DEC-014)
+- **Fecha:** 2026-12-29 · **Base (control):** modelo final `ens_final_f17b_y5_y30_y33` con conf 0,001 (59,03; DEC-013) · **Estado:** ejecutado y validado (1442478, `debug`, 8 CPU, COMPLETED en 6 min 35 s, exit 0; `tools/exp036.py`, `experiments/exp036/`). Sin reentrenar.
+- **Pregunta (del usuario, 2026-12-22):** ¿se puede enviar bastantes menos detecciones sin perder mAP@50, separando mejor el fondo?
+- **Hipótesis:**
+  - Una caja propuesta por un solo miembro del ensemble es casi siempre fondo. Quitarla debería reducir las detecciones a coste casi nulo, como pasó con las cajas de una sola vista de TTA en EXP-023 (−9,4 % de cajas, −0,03 pp).
+  - **En contra:** el ensemble gana precisamente porque los miembros se equivocan en cosas distintas [R12]. EXP-028 mostró que el Faster R-CNN aporta +1,37 pp y que sus detecciones no coinciden con las de los YOLO.
+- **Variantes (dos factores cruzados, sin reentrenar):**
+  - umbral global sobre la confianza fusionada: 0,001 (control), 0,01, 0,02 y 0,05;
+  - consenso mínimo k: un miembro con una caja de la misma clase con IoU ≥ 0,5. k = 1 (sin filtro), 2 o 3.
+  - Bootstrap pareado por escena frente al control, como en EXP-028: 55 escenas y 200 réplicas.
+- **Consenso de las cajas fusionadas** (540 519): k = 1 solo, 99 015 (18 %); k = 2, 93 384; k = 3, 121 532; k = 4, 226 588 (42 %).
+- **Resultados** (val; mAP@50 y Δ con IC 95 % por escena; mAcc y mPrec cuentan todas las cajas exportadas):
+
+  | conf | k | Cajas | Δ cajas | mAP@50 | Δ mAP@50 (IC 95 %) | mAcc | mPrec | Δ AP Bus / Truck |
+  |---|---|---|---|---|---|---|---|---|
+  | 0,001 | 1 | 540 519 | — | **59,03** | control | 8,2 | 5,4 | — |
+  | 0,001 | 2 | 441 504 | −18 % | 58,42 | −0,61 [−0,77; −0,45] | 9,9 | 8,1 | −1,62 / −0,71 |
+  | 0,001 | 3 | 348 120 | −36 % | 57,72 | −1,31 [−1,62; −1,02] | 12,5 | 11,5 | −3,49 / −1,45 |
+  | 0,01 | 1 | 240 060 | −56 % | 58,65 | −0,39 [−0,51; −0,28] | 18,0 | 13,1 | −0,58 / −0,60 |
+  | 0,01 | 2 | 230 815 | −57 % | 58,26 | −0,78 [−0,97; −0,62] | 18,7 | 14,6 | −1,77 / −0,89 |
+  | 0,02 | 1 | 180 017 | −67 % | 58,39 | −0,65 [−0,79; −0,52] | 23,6 | 17,4 | −0,87 / −0,96 |
+  | 0,02 | 2 | 176 481 | −67 % | 58,08 | −0,95 [−1,13; −0,78] | 24,0 | 18,5 | −1,86 / −1,13 |
+  | 0,05 | 1 | 122 124 | −77 % | 57,62 | −1,42 [−1,62; −1,20] | 33,4 | 25,1 | −2,01 / −1,76 |
+  | 0,05 | 2 | 121 466 | −78 % | 57,50 | −1,53 [−1,79; −1,27] | 33,6 | 25,5 | −2,41 / −1,81 |
+
+- **Lectura:**
+  - **Hipótesis refutada.** Las cajas de un solo miembro no son ruido: llevan 0,61 pp de mAP@50 (IC excluye el 0), sobre todo en Bus (−1,6 pp de AP) y Truck (−0,7).
+  - Entre modelos distintos hay más complementariedad que entre vistas de TTA de un mismo modelo (EXP-023), coherente con la ablación de EXP-028.
+  - **El consenso queda dominado por el umbral global:**
+    - el consenso quita el 18 % de las cajas por −0,61 pp;
+    - el umbral de 0,01 quita el 56 % por −0,39 pp;
+    - y añadir el consenso a un umbral siempre empeora.
+  - **Toda reducción de cajas cuesta mAP@50 de forma significativa.** La métrica VOC no penaliza los falsos positivos de confianza baja: solo alargan la cola de la curva PR [R6]. Por eso el umbral que maximiza mAP@50 es el mínimo.
+  - mAcc y mPrec sí suben al recortar. Es el mismo compromiso que en EXP-008/013 y EXP-028 §5.4.
+- **Decisión:** no cambia el envío (DEC-013: conf 0,001, sin filtro). Si se quisiera un envío con menos detecciones, la opción con menos coste es **solo umbral, 0,01**: −56 % de cajas, −0,39 pp, +9,8 pp de mAcc y +7,6 pp de mPrec. El consenso queda descartado.
+
 ### EXP-029: ensembles con los modelos nuevos (Faster R-CNN EXP-017b + YOLO11s a 1024 + YOLO11m, todos con NMS 0,5 y TTA)
 - **Fecha:** 2026-12-19 · **Base:** `ens_yolo_frcnn_tta` (EXP-010 + EXP-002, 1:1; 56,11) · **Estado:** ejecutado y validado (1428356/358/360/362, CMP 1428357/359/361/363, todos COMPLETED)
 - **Cambio:** los modelos que entran en la fusión, con `tools/ensemble.py`, pesos iguales e IoU 0,5 (EXP-023). Cada fila cambia un componente respecto a la anterior.
@@ -97,7 +134,7 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
   - Es una combinación de una y dos etapas. Como "mejor modelo de dos etapas" sigue figurando EXP-017b con TTA (55,31).
 
 ### EXP-028: selección final (plan §5)
-- **Fecha:** 2026-12-22 · **Control:** EXP-010 + NMS 0,5 + TTA (modelo enviado en la entrega 2, 53,90) · **Estado:** §5.1–5.5 ejecutados y validados; envío preparado y verificado, pendiente de subir (decisión del usuario). Lanzado a petición del usuario ("sigue con EXP-028").
+- **Fecha:** 2026-12-22 · **Control:** EXP-010 + NMS 0,5 + TTA (modelo enviado en la entrega 2, 53,90) · **Estado:** §5.1–5.5 ejecutados y validados; envío subido a Codabench por el usuario (nota abajo). Lanzado a petición del usuario ("sigue con EXP-028").
 - **§5.1, mejor individual frente a mejor combinación, con ablación:**
   - individuales: EXP-032 con TTA (55,78) y EXP-017b con TTA (55,31);
   - ensembles: EXP-029b (4), EXP-029d (5), EXP-029e (6, + RT-DETR-L) y EXP-029d con el rescoring E4 de EXP-024;
@@ -166,7 +203,9 @@ Bitácora viva del proyecto: todo cambio, experimento, idea, incidencia y decisi
   - 4 miembros con TTA en L40S (1433400–403: 174 / 29 / 37 / 43 ms/tile, unos 283 ms/tile en total más la fusión) y ensemble de test (1433404).
   - La primera verificación (1433405) **falló**: 511 cajas con x1 = x2 o y1 = y2. Investigándolo apareció ISS-010: el export truncaba las coordenadas con `int()`.
   - Corregido (CHG-029) y regenerado (1433414): `submissions/ens_final_f17b_y5_y30_y33/prediction.zip`, 852 imágenes, 630 624 detecciones (740 por imagen, máx. 1500), conf mínima 0,001. **Verificación OK** (1433415).
-  - *Pendiente:* subida a Codabench (decisión del usuario) y anotación de la nota.
+  - **Nota de Codabench (test; aportada por el usuario el 2026-12-29; no se usa para decidir):** mAP@50 **55,18** · Mean Accuracy 8,77 · Mean Precision 5,35 · Mean Recall 75,03.
+    - Frente al envío de la entrega 2 (`EXP-010_nms05_tta`, 48,36): +6,82 pp en test, del orden de lo que mejora en val (+5,14) más la corrección del export (ISS-010: −0,63 pp en val con el truncamiento, que sí sufrió el envío de la entrega 2).
+    - El hueco val → test (59,03 → 55,18, −3,85 pp) es parecido al de la entrega 2 (53,90 → 48,36, −5,54 pp, con truncamiento) y al de la 1 (49,52 → 44,78). Val y test son escenas distintas, así que el hueco no indica por sí solo un sobreajuste a val. No se ha cuantificado cuánto varía el nivel absoluto entre conjuntos de escenas.
 
 ### EXP-025: negativos difíciles para Truck y Building (IDEA-008)
 - **Fecha:** 2026-12-21 · **Base:** EXP-030 (YOLO11m a 1024, sin giros; 54,37, con TTA 55,15) · **Estado:** predicción en train 1431990 (`debug-gpu`): npz válido, pero el trabajo falló después (ISS-009). Cadena relanzada: selección 1431993 (`debug`, CPU) → entrenamiento 1431994 (`standard-gpu`, L40S, `--time` 2:55). Lanzado a petición del usuario ("lanza los negativos difíciles").
@@ -1033,6 +1072,116 @@ Por ISS-004 y con autorización del usuario, se bajó con `scontrol update` el `
   - **Estimación lineal** (cota alta, porque incluye el arranque de los workers): unos 320 s/época a 800 y unos 390 s a 1024. A 1024 las 18 épocas podrían no caber en `max_hours` 1,9; si el tope actúa, EXP-011 tendrá menos épocas que EXP-009 y quedará anotado en `actual_epochs`.
 - **Cola (14/12, 00:14):** `standard-gpu-centos` está INACTIVE (solo r2n1). Con `--test-only`, EXP-009 en `standard-gpu` arrancaría el 15/12 a las 18:17 (peor caso) y el smoke en `debug-gpu` hoy a las 03:27.
 
+### CHG-035: el informe final no cita IDs de la bitácora (2026-12-29, DEC-014)
+- **Qué:**
+  - **Texto** (`reports/delivery_final/drafts/`): se quitan las 22 citas a IDs (EXP, DEC, ISS) de las secciones.
+    - Donde el ID era la única referencia a una evidencia que está en el propio informe, pasa a una referencia cruzada: el diagnóstico de errores de la fase 3 (`sec:det3`) y el truncamiento del export (`sec:det-final`).
+    - La frase del protocolo que explicaba los identificadores dice ahora que todo quedó registrado en una bitácora por proyecto.
+  - **`scripts/build_results.py`:** nueva opción `hide_logbook_ids` de `delivery.yaml`, activada solo en la entrega final.
+    - `models.tex` pierde la columna EXP.
+    - Las tablas importadas pierden los IDs de sus celdas (`strip_ids`): «… (EXP-030, EXP-031)» queda en «…», y «(paciencia …; EXP-021, EXP-028)» queda en «(paciencia …)». Si queda alguno, avisa.
+    - Los avisos de esta compilación son de tablas importadas que el informe no usa (`*-baseline_vs_final`, `*-baseline_summary`, `det12-models`).
+  - **`scripts/check_bundle.py`** (`check_logbook_ids`) y **`project_paths.hide_logbook_ids`:** con la opción activa, un ID en el texto de las secciones o en una tabla de `\safetable` es un error. Los comentarios no cuentan.
+  - **Figuras:** se quedan como están, con sus etiquetas y pies, porque se reutilizan de las entregas (indicación del usuario).
+- **Por qué:** petición del usuario (2026-12-29). Los lectores del informe no tienen la bitácora, así que los IDs no les dicen nada. Es un cambio de presentación, sin efecto en ninguna cifra.
+- **Comprobado:**
+  - `make results/sections/check D=final`: 0 errores y 0 avisos; ~5724 palabras y ~20,8 páginas estimadas;
+  - las 6 tablas que usa el informe no tienen IDs;
+  - prueba de `check_logbook_ids` con un fichero de ejemplo: detecta el ID del texto y el de la tabla, e ignora el del comentario;
+  - `reports/overleaf_project.zip` regenerado.
+
+### CHG-034: notebooks de entrega sin referencias a la bitácora (2026-12-29, DEC-014)
+- **Qué:** los 8 notebooks de la entrega final dejan de citar IDs de la bitácora (EXP, CHG, ISS, DEC, IDEA) y `LOGBOOK.md` en el texto, los comentarios, los títulos y los mensajes. Cada decisión se explica en el propio notebook.
+  - **`xview_detection_final.ipynb`** (aún sin ejecutar, trabajo 1442482):
+    - se quita `EXP_ID`, que ninguna celda usaba;
+    - `MEMBERS` pasa a ser `{nombre: clave de sweep.RUNS}` (`Faster R-CNN`, `YOLO11s-1024`, `YOLO11m-1024`, `YOLO11l-1024`), y los mensajes y los títulos de las curvas usan ese nombre;
+    - la tabla de miembros usa los mismos nombres;
+    - al final se añade un «Summary of the experiments» de la fase 3: diagnóstico de errores, pruebas de un factor, rescoring, ensembles y umbral, con las cifras de EXP-018..036;
+    - los comentarios ya no presentan mAP@50 como «la métrica del ranking».
+  - **Detección, fases 1 y 2** (`final_delivery/notebooks/`, ya ejecutados):
+    - cambian el texto y los comentarios, y «delivery N» pasa a «phase N»;
+    - al final se añade un «Summary of the experiments» con la comparación de la fase. En la fase 1: SSD, RetinaNet y YOLO11n/s. En la fase 2: el cambio de una a dos etapas, las anclas, la entrada de 1024 px, el NMS y la TTA, con sus IC;
+    - las salidas no se tocan.
+  - **Reconocimiento, fases 1-5:** ver CHG-055 de `../image-recognition`. En las copias ya ejecutadas solo cambian las etiquetas de la tabla estática de resumen, en el código y en su salida, con las mismas cadenas.
+  - **Lo que se mantiene:**
+    - los nombres de los runs y las claves de `sweep.RUNS` que localizan los ficheros guardados (pesos, historiales, zips);
+    - en los notebooks ya ejecutados, `EXP_ID` y las salidas que imprimen el nombre del run, porque cambiarlos exigiría reescribir salidas registradas.
+- **Por qué:** petición del usuario (2026-12-29). Los notebooks se entregan a lectores sin acceso a la bitácora y deben leerse como una historia autocontenida. No tiene fundamento teórico: es un cambio de presentación, sin efecto en los modelos ni en las cifras.
+- **Comprobado:**
+  - todas las celdas de código de los 8 notebooks compilan;
+  - en el nodo de acceso se ejecutaron las celdas 2, 3, 6 y 7 de `xview_detection_final.ipynb`, que son ligeras: configuración, historiales y curvas. Los nombres y los títulos salen bien.
+
+### CHG-033: informe final de las dos competiciones y carpeta `final_delivery/` (2026-12-29, DEC-014)
+- **Qué:**
+  - `reports/delivery_final/`:
+    - `delivery.yaml`: solo informe (`documents: [report]`, `report_pages: [20, 27]`). Importa los datos de las entregas de reconocimiento (`rec1`, `rec2`, `rec34`) y de la entrega 2 de detección (`det12`), y define:
+      - modelos y comparaciones de la fase 3;
+      - `json_values` de EXP-028, EXP-036, la validación cruzada de reconocimiento (`rec5-*`) y el uso de Magerit (`hpc-*`);
+      - `constants` con su fuente (notas de Codabench de reconocimiento, EXP-018, EXP-078/079/082, ISS-010).
+    - `figure_specs.yaml`: 10 figuras nuevas, 7 de la fase 3 de detección (`det3-*`) y 3 de la fase 5 de reconocimiento (`rec5-*`). Las demás se importan con prefijo.
+    - `drafts/report_01..07`: texto nuevo, con los informes intermedios como base y no como plantilla (indicación del usuario). Las secciones son:
+      - resumen;
+      - protocolo común;
+      - reconocimiento, fases 1-5;
+      - detección, fases 1-3, con el umbral de exportación (EXP-036) e ISS-010;
+      - modelo final y uso de CeSViMa;
+      - conclusiones y bibliografía unificada;
+      - apéndice con las tablas completas.
+  - `reports/overleaf/delivery_final_report.tex`: documento principal escrito a mano, con 7 secciones, índice y apéndice. `write_main` no lo sobrescribe.
+  - `final_delivery/notebooks/`: los 5 notebooks ya entregados (fases 1-3 de reconocimiento, sacados de sus etiquetas de git, y fases 1-2 de detección), más `README.md` con la correspondencia fase → notebook → EXP → nota.
+- **Por qué:** DEC-014.
+  - La fase 5 de reconocimiento no tiene entrega propia. En lugar de crear una `delivery_05` en ese proyecto, como preveía el plan, sus cifras y figuras se leen directamente de `../image-recognition/experiments/` en solo lectura (`json_values`, `forest`, `matrix`, `keras_curves`): una entrega que nadie iba a presentar no aporta nada.
+- **Comprobado:**
+  - `make check D=final`: 0 errores y 0 avisos; ~5748 palabras, 26 figuras y 8 tablas, unas 20,9 páginas estimadas.
+  - Todas las claves `\res{}` del texto están definidas.
+  - Figuras nuevas revisadas como imagen (trabajos 1442486, 1442487 y 1442507).
+- **Añadido el 2026-12-29:** las notas de Codabench de las fases 1 y 2 de reconocimiento, dadas por el usuario: 53,23 % y 55,26 % de *accuracy* (`constants` `rec-test-d1`/`d2`). Se registran en EXP-010 y EXP-021 de la bitácora de reconocimiento.
+  - Rellenan el Cuadro 1 (`tab:phases`), que ya no necesita la nota al pie, y el README.
+  - En la fase 2 se añaden dos frases: el test de las fases 1 y 2 queda claramente por debajo de la validación (unos 8-9 pp), mientras que desde la fase 3 la diferencia es ≤ 1 pp. La causa no se diagnostica (DEC-020 de reconocimiento).
+- **Pendiente:**
+  - compilar en Overleaf, porque no hay LaTeX local;
+  - los 3 notebooks nuevos (trabajos 1442482-84).
+
+### CHG-032: el pipeline del informe admite una entrega que importa otras (2026-12-29, DEC-014)
+- **`scripts/build_results.py`:**
+  - `imports`: copia en solo lectura las macros `res@` y las tablas de una entrega anterior, también del otro proyecto, con un prefijo (`rec1-…`).
+  - `json_values`: un valor de cualquier JSON de `experiments/` de los dos proyectos, con `scale`, `digits` y `kind` (`num`, `thousands` o `str`).
+  - `constants`: cifras que no están en ningún JSON, con `source` obligatorio, y `kind: thousands`.
+  - `labels`: nombre y EXP de cada fila de las tablas de modelos (antes, todos los ensembles salían como «YOLO11s + Faster R-CNN, IDEA-004»).
+  - `MODEL_NAMES` incluye YOLO11l y RT-DETR-L.
+  - `\DeliveryNumber` admite texto (`final`).
+- **`scripts/build_figures.py`:**
+  - importa las figuras y los pies de otra entrega, con prefijo;
+  - tipos nuevos: `forest` (diferencias con su IC, leídas de JSON de comparación), `keras_curves` (pérdida y accuracy de un historial de Keras) y `matrix` (matriz de confusión guardada en JSON).
+- **`scripts/project_paths.py`:**
+  - `kinds()` (documentos de la entrega) y `report_pages()`;
+  - `check_bundle.py` y `draft_sections.py` los usan: la paridad informe/slides solo se comprueba si hay los dos documentos, y el rango de páginas es el de cada entrega.
+- **`plot_utils.plot_class_ap`:** con más de 4 modelos, la leyenda ocupa dos filas y tapaba la marca 1,0 del eje. Ahora el margen superior es ×1,35 y no hay marcas por encima de 1.
+- **Fundamento:** ingeniería, sin base teórica. La regla de que ninguna cifra del informe se escribe a mano exige que todo valor tenga una fuente rastreable; el *forest plot* es la representación habitual de varias diferencias con su IC.
+- **Regresión:** `check_bundle` sobre `delivery_02` daba 0 errores y 0 avisos con los cambios de los scripts. `delivery_02` no se ha regenerado con el cambio de `plot_utils`.
+
+### CHG-031: notebook de la fase 3, `xview_detection_final.ipynb` (2026-12-29, DEC-014)
+- **Qué:** notebook del modelo final (DEC-013), con la estructura del del profesor y la de los de las fases 1 y 2. `EXP_ID = 'EXP-028'`.
+  - Sus 4 miembros son `sweep.RUNS` `exp017b`, `exp005`, `exp030` y `exp033`. Con `RETRAIN = True` se entrenan con `train_det.run`.
+  - Por defecto reutiliza los runs terminados (pesos e historial) y recalcula en la GPU:
+    - predicción de val y test de cada miembro con NMS 0,5 y TTA (`predict_yolo` / `tv_detectors.predict`);
+    - fusión con `fusion.fuse` (IoU 0,5, pesos 1, como `tools/ensemble.py`);
+    - métricas del profesor (`det_metrics`), matriz de confusión con BACKGROUND, curvas PR, barrido de umbral y ejemplos;
+    - `prediction.zip` en `submissions/notebook_final/` con `to_submission` (redondeo, CHG-029), verificado con `tools/check_submission.py` y comparado con el zip enviado.
+- **Por qué:** el enunciado pide un notebook por fase con la implementación y los resultados del mejor modelo. Reentrenar los 4 miembros (unas 10 h de GPU) no aporta nada a la reproducción, porque el código de entrenamiento queda en el notebook tras el flag (decisión del usuario, DEC-014).
+- **Ejecución:** trabajo 1442482 (`standard-gpu`, L40S). **Criterio:** reproducir val 59,03 y un zip equivalente al enviado.
+
+### CHG-030: `scripts/cesvima_usage.py`, uso de Magerit desde la contabilidad de SLURM (2026-12-29, DEC-014)
+- **Qué:** lee `sacct -X` del usuario (una línea por asignación) y atribuye cada trabajo a un proyecto por su directorio de trabajo.
+  - Calcula por proyecto y partición: trabajos y estados, horas de GPU por tipo (duración × GPU asignadas), horas-núcleo de CPU, espera en cola (inicio − envío: mediana, p90 y máximo) y el trabajo más largo.
+  - Salida: `experiments/cesvima/{usage.json,jobs.csv}`.
+  - Es una consulta ligera a la contabilidad, sin cómputo, así que puede ir en el nodo de acceso.
+- **Por qué:** el enunciado pide opinión sobre el uso de CeSViMa. Las cifras deben salir de la contabilidad y no de memoria.
+- **Primera ejecución** (hasta 2026-12-29 00:00):
+  - reconocimiento: 116 trabajos, 190,5 h de GPU (A100 107,8; L40S 82,6), espera en `standard-gpu` con mediana 0,01 h y máximo 28,5 h;
+  - detección: 167 trabajos, 43,1 h de GPU (L40S 41,0), mediana 3,1 h y máximo 11,6 h.
+  - Los entrenamientos de detección tenían un presupuesto fijo de ~2-3,4 h (DEC-005), lo que explica la cifra menor.
+
 ### CHG-029: `to_submission` redondea las coordenadas y descarta cajas de área 0 (2026-12-22)
 - Coordenadas con `np.round` en lugar de `int()`. Siguen siendo enteros, como en la celda 23.
 - Se descartan las cajas con ancho o alto 0 tras redondear; `num_objects` cuenta solo las escritas.
@@ -1464,6 +1613,23 @@ Por ISS-004 (cola de standard-gpu estimada hasta el 5/12), el usuario elige enco
 - **Coste:** Truck −0,12 y Bus −0,13 frente al de 5, dentro del ruido.
 - **Advertencia:** la ablación se elige sobre val, el mismo conjunto que la mide. El efecto de esa selección es pequeño porque solo se quita el miembro con aportación ≈ 0, pero conviene tenerlo presente.
 - **Descartados:** EXP-029e y E4 (no concluyentes). Siguen siendo opciones si se quiere apostar por la estimación puntual, pero no se justifican con la evidencia.
+
+### DEC-014: entrega final del trabajo (2026-12-29)
+**Contexto:** el enunciado del trabajo (PDF "Computer Vision Assignment 2026-2027", aportado por el usuario) pide, antes del **martes 12/01/2027 a las 23:55**:
+- **un solo informe PDF** que cubra todas las fases de **las dos competiciones**, con todos los experimentos (no solo el mejor), curvas de pérdida y métricas, matrices de confusión, curvas PR y la opinión sobre el uso de CeSViMa;
+- **un notebook por fase** con la implementación y los resultados del mejor modelo de esa fase;
+- al menos un envío a Codabench por fase;
+- presentaciones de 10 minutos, opcionales.
+
+**Decisiones del usuario:**
+- **Informe** de reconocimiento (5 fases, `../image-recognition`) y detección (3 fases) en un PDF, en español, de 20-25 páginas + apéndice. Los informes intermedios (cuyas versiones del repo son las finales) son **la base, no la directriz**: el texto se redacta de nuevo con un hilo propio y se reutilizan sus datos (macros, tablas, figuras).
+- **Notebook de la fase 3 de detección:** hace inferencia con los pesos entrenados; el código de entrenamiento queda incluido tras un flag.
+- **Modelo congelado** (DEC-013). Solo un barrido barato en CPU, EXP-036 (umbral + consenso entre miembros), para la discusión precisión frente a mAP.
+- **Slides de la fase 3:** al final, si da tiempo.
+
+**Consecuencias:**
+- La entrega 3 (DEC-011) termina aquí. EXP-026/027 pasan a trabajo futuro.
+- Se trabaja en solo lectura sobre el material de `../image-recognition`, salvo para cerrar sus pendientes (EXP-084, notebooks de las fases 4-5 e informe de la fase 5), que se registran en su propia bitácora.
 
 ### DEC-011: alcance y protocolo de la entrega 3 (2026-12-19)
 **Enunciado:** "Conduct all previously planned experiments and tests that could not be completed in earlier phases, refining the final model". Abre el 22/12/2026 y cierra el **5/7/2027**. El usuario aporta un plan detallado (§1–§5): inventario de pendientes, protocolo, diagnóstico EXP-018, refinamiento EXP-019..027 y selección EXP-028.

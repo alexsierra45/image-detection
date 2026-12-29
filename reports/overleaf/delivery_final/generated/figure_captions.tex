@@ -1,0 +1,93 @@
+% >>> ARCHIVO GENERADO por scripts/build_figures.py. Se sobrescribe siempre (se carga desde results_macros.tex). <<<
+\renewcommand{\figcaption}[1]{\ifcsname figcap@#1\endcsname\csname figcap@#1\endcsname\else\textcolor{red}{\textbf{[??caption \detokenize{#1}]}}\fi}
+\providecommand{\figcaptionshort}[1]{\ifcsname figcapshort@#1\endcsname\csname figcapshort@#1\endcsname\else\figcaption{#1}\fi}
+\expandafter\def\csname figcap@det3-class-ap\endcsname{AP@50 por clase en validación del modelo final de cada fase de detección (YOLO11s, Faster R-CNN con TTA y el ensemble de 4) y de los dos mejores detectores individuales de la fase 3, todos con TTA salvo YOLO11s y con conf 0,001. Un run por modelo.}
+\expandafter\def\csname figcapshort@det3-class-ap\endcsname{AP@50 por clase: el mejor modelo de cada fase.}
+\expandafter\def\csname figcap@det3-decisions\endcsname{Fase 3 de detección: diferencia de mAP@50 de validación de cada cambio de un factor frente a su base, con su IC del 95 \% (bootstrap pareado por imagen, conf 0,01, 500 réplicas; \texttt{tools/compare.py}). En color, los IC que excluyen el 0. Diez comparaciones, todas las de modelos individuales entrenados en la fase 3.}
+\expandafter\def\csname figcapshort@det3-decisions\endcsname{Fase 3: cada cambio frente a su base (IC 95 \%).}
+\expandafter\def\csname figcap@det3-ensemble\endcsname{Selección final (EXP-028): diferencias de mAP@50 de validación con IC del 95 \% por bootstrap pareado que remuestrea las 55 escenas de validación completas (200 réplicas, conf 0,001). Arriba, el ensemble de 5 frente a los modelos de partida y frente a dos añadidos; abajo, la aportación de cada miembro (ensemble de 5 menos el de 4 sin él). En color, los IC que excluyen el 0.}
+\expandafter\def\csname figcapshort@det3-ensemble\endcsname{Selección final: ensemble y aportación de cada miembro (IC por escena).}
+\expandafter\def\csname figcap@det3-losses\endcsname{Pérdida de entrenamiento (discontinua) y de validación (continua) por época de los cuatro miembros del modelo final. Las pérdidas de Faster R-CNN (torchvision) y de YOLO (Ultralytics) no son comparables entre sí.}
+\expandafter\def\csname figcapshort@det3-losses\endcsname{Pérdidas de los cuatro miembros del modelo final.}
+\expandafter\def\csname figcap@det3-conf-sweep\endcsname{Las cuatro métricas de evaluación del modelo final en validación según el umbral de confianza de exportación (máximo 1500 detecciones por imagen). El mAP@50 es máximo con el umbral mínimo; las otras tres métricas cuentan todas las detecciones exportadas.}
+\expandafter\def\csname figcapshort@det3-conf-sweep\endcsname{Métricas del modelo final según el umbral de exportación.}
+\expandafter\def\csname figcap@det3-pr\endcsname{Curvas precisión-recall por clase del modelo final en validación (IoU 0,5, conf 0,001).}
+\expandafter\def\csname figcapshort@det3-pr\endcsname{Curvas PR por clase del modelo final.}
+\expandafter\def\csname figcap@det3-confusion\endcsname{Matriz de confusión del modelo final de detección en validación, con la clase BACKGROUND (filas: anotación; columnas: predicción; normalizada por filas), con las detecciones de confianza $\geq$ 0,25. La fila BACKGROUND reparte los falsos positivos según la clase predicha, y la columna BACKGROUND recoge los objetos no detectados.}
+\expandafter\def\csname figcapshort@det3-confusion\endcsname{Matriz de confusión del modelo final de detección (conf $\geq$ 0,25).}
+\expandafter\def\csname figcap@rec5-cv\endcsname{Fase 5 de reconocimiento: diferencia de \emph{accuracy} fuera de fold (todas las imágenes etiquetadas, validación cruzada de 5 folds) de cada cambio frente a su base, con IC del 95 \% por bootstrap pareado sobre las imágenes (\texttt{tools/cv\_eval.py}). En color, los IC que excluyen el 0. Seis comparaciones: todas las de un factor de la fase.}
+\expandafter\def\csname figcapshort@rec5-cv\endcsname{Fase 5: cada cambio frente a su base (5 folds, IC 95 \%).}
+\expandafter\def\csname figcap@rec5-confusion\endcsname{Matriz de confusión fuera de fold de la receta del modelo final de reconocimiento (EXP-067; todas las imágenes etiquetadas, cada una predicha por el modelo del fold que no la usó para entrenar), normalizada por filas (filas: anotación; columnas: predicción).}
+\expandafter\def\csname figcapshort@rec5-confusion\endcsname{Matriz de confusión de la receta final de reconocimiento (5 folds).}
+\expandafter\def\csname figcap@rec5-curves\endcsname{Pérdida y \emph{accuracy} por época de la receta final de reconocimiento (EXP-067) en los 5 folds: entrenamiento (discontinua) y validación del fold (continua). En entrenamiento la pérdida es mayor y la \emph{accuracy} menor que en validación porque se miden sobre imágenes mezcladas con MixUp/CutMix y con \emph{label smoothing}.}
+\expandafter\def\csname figcapshort@rec5-curves\endcsname{Curvas de la receta final de reconocimiento (5 folds).}
+\expandafter\def\csname figcap@rec1-class_distribution\endcsname{Imágenes por clase en el conjunto etiquetado completo (entrenamiento y validación).}
+\expandafter\def\csname figcapshort@rec1-class_distribution\endcsname{Imágenes por clase en el conjunto etiquetado completo.}
+\expandafter\def\csname figcap@rec1-normalisation\endcsname{Pérdida de train por época del baseline con píxeles crudos y escalados a [0, 1] (escala logarítmica).}
+\expandafter\def\csname figcapshort@rec1-normalisation\endcsname{Pérdida de train por época: píxeles crudos frente a escalados.}
+\expandafter\def\csname figcap@rec1-resolution_sweep\endcsname{Mean recall de validación (continua) y train (discontinua) según la resolución, con una capa de 256. Se muestran 10 de 16 runs: todas las resoluciones con lr = 1e-3 y, en las resoluciones con varias lr probadas, la de mejor mean recall de validación.}
+\expandafter\def\csname figcapshort@rec1-resolution_sweep\endcsname{Mean recall según la resolución de entrada (10 de 16 runs).}
+\expandafter\def\csname figcap@rec1-capacity\endcsname{Accuracy de train (discontinua) y validación (continua) de 12 arquitecturas según sus parámetros.}
+\expandafter\def\csname figcapshort@rec1-capacity\endcsname{Accuracy según los parámetros (12 arquitecturas).}
+\expandafter\def\csname figcap@rec1-activation\endcsname{Izquierda: porcentaje de unidades de la capa oculta que no se activan con ninguna imagen de validación (con ReLU, unidades muertas), según la resolución y la learning rate (los 16 runs de la fase 2; rombos: la mejor lr de cada tamaño). Derecha: mean recall de validación (relleno) y de train (hueco) de las 7 activaciones de la fase 4, con el porcentaje de unidades inactivas de la primera capa de cada modelo; sombreada, la elegida (media de 3 semillas).}
+\expandafter\def\csname figcapshort@rec1-activation\endcsname{Izq.: ReLU inactivas (fase 2). Dcha.: activaciones (fase 4).}
+\expandafter\def\csname figcap@rec1-lr_sweep\endcsname{Mean recall de validación (continua) y de train (discontinua) según la learning rate, para Adam y SGD con momentum (los 8 runs de la fase 5.1, entrenamientos de hasta 20 épocas).}
+\expandafter\def\csname figcapshort@rec1-lr_sweep\endcsname{Mean recall según la learning rate (8 runs, hasta 20 épocas).}
+\expandafter\def\csname figcap@rec1-stopping\endcsname{Modelo final (semilla 1): accuracy de train y validación y mean recall de validación por época. Punteado: bajadas de la lr; estrella: época conservada; cruz: parada.}
+\expandafter\def\csname figcapshort@rec1-stopping\endcsname{Semilla 1. Sombreado: tras la mejor época solo mejora train.}
+\expandafter\def\csname figcap@rec1-progress\endcsname{Mean recall y accuracy de validación tras cada fase (fases 4 y 5: media de 3 semillas).}
+\expandafter\def\csname figcapshort@rec1-progress\endcsname{Mean recall y accuracy de validación tras cada fase.}
+\expandafter\def\csname figcap@rec1-per_class_recall\endcsname{Recall de validación por clase: baseline frente al modelo final (media de 3 semillas).}
+\expandafter\def\csname figcapshort@rec1-per_class_recall\endcsname{Recall de validación por clase: baseline frente a final.}
+\expandafter\def\csname figcap@rec2-overfitting_curves\endcsname{Accuracy de train (discontinua) y de validación (continua) por época del modelo de la entrega 1 y del de esta entrega; media de 3 semillas, banda = mínimo y máximo. Por época solo se registra la accuracy de train (no el mean recall); la del modelo regularizado se mide con augmentation.}
+\expandafter\def\csname figcapshort@rec2-overfitting_curves\endcsname{Train (discontinua) y validación (continua), entregas 1 y 2.}
+\expandafter\def\csname figcap@rec2-dropout_curve\endcsname{Curva de validación del dropout sobre el modelo de la entrega 1: mean recall de train (discontinua) y de validación (continua), media de 3 semillas.}
+\expandafter\def\csname figcapshort@rec2-dropout_curve\endcsname{Mean recall de train y de validación según el dropout.}
+\expandafter\def\csname figcap@rec2-l2_curve\endcsname{Curva de validación de la penalización L2 sobre el modelo de la entrega 1: mean recall de train (discontinua) y de validación (continua), media de 3 semillas.}
+\expandafter\def\csname figcapshort@rec2-l2_curve\endcsname{Mean recall de train y de validación según el factor L2.}
+\expandafter\def\csname figcap@rec2-batchnorm\endcsname{BatchNorm antes o después de la activación, con la learning rate de la entrega 1 o triplicada: mean recall de validación (punto relleno: media de 3 semillas; puntos pequeños: cada semilla) y de train (punto hueco); la línea que los une marca su distancia en mean recall. Punteado: el modelo sin BatchNorm; en negrita, la variante elegida.}
+\expandafter\def\csname figcapshort@rec2-batchnorm\endcsname{Mean recall de validación (relleno) y de train (hueco).}
+\expandafter\def\csname figcap@rec2-augmentation\endcsname{Data augmentation sobre el modelo con BatchNorm: mean recall de validación (punto relleno: media de 3 semillas; puntos pequeños: cada semilla) y de train (punto hueco); la línea que los une marca su distancia en mean recall. Punteado: sin augmentation; en negrita, la variante elegida.}
+\expandafter\def\csname figcapshort@rec2-augmentation\endcsname{Mean recall de validación (relleno) y de train (hueco).}
+\expandafter\def\csname figcap@rec2-capacity_reg\endcsname{Capacidad $\times$ regularización sobre el modelo con BatchNorm y rotaciones (3 semillas por celda). Izquierda: mean recall de validación según la anchura de las 4 capas ocultas, una línea por regularizador (banda: mínimo y máximo de las semillas; estrella: la configuración elegida). Derecha: brecha entre la accuracy de train y la de validación.}
+\expandafter\def\csname figcapshort@rec2-capacity_reg\endcsname{Izq.: mean recall de validación. Dcha.: brecha train-val (pp).}
+\expandafter\def\csname figcap@rec2-progress\endcsname{Mean recall y accuracy de validación tras cada paso de la entrega (media de 3 semillas).}
+\expandafter\def\csname figcapshort@rec2-progress\endcsname{Mean recall y accuracy de validación tras cada paso.}
+\expandafter\def\csname figcap@rec2-stopping\endcsname{Modelo final (semilla 1): accuracy de train (la única métrica de train que se registra por época; medida con augmentation) y de validación y mean recall de validación por época. Punteado: bajadas de la lr; estrella: época conservada; cruz: parada.}
+\expandafter\def\csname figcapshort@rec2-stopping\endcsname{Semilla 1. Sombreado: tras la mejor época solo mejora train.}
+\expandafter\def\csname figcap@rec2-per_class_recall\endcsname{Recall de validación por clase: modelo de la entrega 1 frente al de esta entrega (media de 3 semillas en ambos).}
+\expandafter\def\csname figcapshort@rec2-per_class_recall\endcsname{Recall de validación por clase: entrega 1 frente a entrega 2.}
+\expandafter\def\csname figcap@rec2-confusion\endcsname{Matriz de confusión de validación del modelo final, normalizada por filas (cada fila suma 1): media de las matrices de las 3 semillas.}
+\expandafter\def\csname figcapshort@rec2-confusion\endcsname{Validación, normalizada por filas (media de 3 semillas).}
+\expandafter\def\csname figcap@rec34-progress\endcsname{Accuracy y mean recall de validación del modelo que se conserva tras cada paso (media de 3 semillas hasta VGG16-BN; una semilla en transfer learning, DEC-022). Los dos primeros pasos de la CNN eligieron la época por mean recall (antes de DEC-019).}
+\expandafter\def\csname figcapshort@rec34-progress\endcsname{Val accuracy (etiquetas) y mean recall tras cada paso.}
+\expandafter\def\csname figcap@rec34-res_depth\endcsname{Accuracy de validación de la CNN propia según la resolución de entrada, una línea por número de bloques convolucionales (media de 3 semillas, banda = mínimo-máximo; 27 runs). Con 3 bloques, subir la resolución no ayuda; con más bloques, sí: el campo receptivo debe crecer con la imagen.}
+\expandafter\def\csname figcapshort@rec34-res_depth\endcsname{Val accuracy por resolución y profundidad (3 semillas).}
+\expandafter\def\csname figcap@rec34-scratch_archs\endcsname{Accuracy de validación de las arquitecturas conocidas entrenadas desde cero a 112 px, frente a la CNN propia (media $\pm$ desviación de 3 semillas; trazo discontinuo = train). VGG16 sin BatchNorm colapsa en 2 de las 3 semillas; con BN entrena. Todas empatan hacia 0,80.}
+\expandafter\def\csname figcapshort@rec34-scratch_archs\endcsname{Val accuracy desde cero (3 semillas; discontinua = train).}
+\expandafter\def\csname figcap@rec34-transfer_spectrum\endcsname{Accuracy de validación de cada backbone en tres niveles de transferencia: entrenado desde cero (misma arquitectura, media de 3 semillas; VGG16 con BN), features congeladas con una sonda lineal (EXP-052) y fine-tuning completo (una semilla; VGG16 con lr 1e-4). La línea discontinua es el mejor modelo desde cero. Las features congeladas quedan siempre por debajo de entrenar desde cero; el fine-tuning lo supera en todos los backbones.}
+\expandafter\def\csname figcapshort@rec34-transfer_spectrum\endcsname{Val accuracy por backbone: desde cero, congelado y fine-tuning.}
+\expandafter\def\csname figcap@rec34-convergence\endcsname{Accuracy por época de ResNet50 entrenada desde cero (media de 3 semillas, banda = mínimo-máximo) y con pesos de ImageNet (una semilla), con la misma receta: validación continua, train discontinua. El preentreno parte de más arriba, llega antes y a más.}
+\expandafter\def\csname figcapshort@rec34-convergence\endcsname{Accuracy por época: desde cero frente a preentrenada (continua = val).}
+\expandafter\def\csname figcap@rec34-per_class_recall\endcsname{Recall de validación por clase del mejor modelo desde cero (VGG16 con BN, media de 3 semillas) y del modelo final de transfer learning (ensemble de 3 DINOv3-L, EXP-064). Las 13 clases.}
+\expandafter\def\csname figcapshort@rec34-per_class_recall\endcsname{Recall por clase: mejor modelo desde cero frente al final de TL.}
+\expandafter\def\csname figcap@rec34-topk_recall\endcsname{Recall por clase de la receta de la entrega 4 (DINOv3-L con stochastic depth) en validación cruzada de 5 folds (EXP-066, 18 746 imágenes fuera de fold): acierto en la primera opción (azul) y recall adicional si cuenta también la segunda (top-2). Etiquetas: ganancia en pp.}
+\expandafter\def\csname figcapshort@rec34-topk_recall\endcsname{Top-1 frente a top-2 por clase (receta de la entrega 4, 5 folds).}
+\expandafter\def\csname figcap@rec34-confusion\endcsname{Matriz de confusión de validación del modelo final (ensemble de 3 DINOv3-L con stochastic depth, EXP-064), normalizada por filas. Los errores que quedan se concentran entre vehículos: Truck, Small car, Bus y Dump truck.}
+\expandafter\def\csname figcapshort@rec34-confusion\endcsname{Matriz de confusión del modelo final (validación, por filas).}
+\expandafter\def\csname figcap@det12-dataset\endcsname{Split de entrenamiento: cajas por clase (escala logarítmica) y tamaño de las cajas (raíz del área, en píxeles); la línea punteada marca 32 px, el límite de objeto pequeño de COCO.}
+\expandafter\def\csname figcapshort@det12-dataset\endcsname{Cajas por clase (log) y tamaño de caja; punteado: 32 px.}
+\expandafter\def\csname figcap@det12-metric_bars\endcsname{Las cuatro métricas de evaluación en validación (conf 0,001, 1500 detecciones por imagen): los cuatro detectores de una etapa (entrega 1) y los pasos adoptados de Faster R-CNN hasta el modelo final (entrega 2). Un run por modelo.}
+\expandafter\def\csname figcapshort@det12-metric_bars\endcsname{Métricas en validación (conf 0,001).}
+\expandafter\def\csname figcap@det12-class_ap\endcsname{AP@50 de validación por clase de los mismos ocho modelos.}
+\expandafter\def\csname figcapshort@det12-class_ap\endcsname{AP@50 de validación por clase.}
+\expandafter\def\csname figcap@det12-losses\endcsname{Pérdida total de entrenamiento (discontinua) y de validación (continua) por época. Cada familia tiene su propia pérdida (YOLO: caja + clase + DFL; SSD y RetinaNet: clasificación + regresión; Faster R-CNN: RPN + segunda etapa), así que las escalas no son comparables entre paneles. Los pesos del modelo final son los de EXP-010.}
+\expandafter\def\csname figcapshort@det12-losses\endcsname{Pérdida de train (discontinua) y validación (continua).}
+\expandafter\def\csname figcap@det12-map_curves\endcsname{mAP@50 de validación por época (AP estilo VOC, cada 2 épocas, NMS 0,7) para RetinaNet y las cuatro variantes entrenadas de Faster R-CNN (EXP-009 a EXP-012).}
+\expandafter\def\csname figcapshort@det12-map_curves\endcsname{mAP@50 de validación por época (NMS 0,7).}
+\expandafter\def\csname figcap@det12-conf_sweep\endcsname{Métricas en validación según el umbral de confianza de exportación de Faster R-CNN con anclas de 16 px y NMS 0,5, con un máximo de 1500 detecciones por imagen y sin reentrenar (EXP-013).}
+\expandafter\def\csname figcapshort@det12-conf_sweep\endcsname{Métricas de validación según el umbral de exportación.}
+\expandafter\def\csname figcap@det12-pr_curves\endcsname{Curvas precisión-recall de validación por clase del modelo final de dos etapas (EXP-010 + NMS 0,5 + TTA).}
+\expandafter\def\csname figcapshort@det12-pr_curves\endcsname{Curvas PR de validación por clase (modelo final).}
+\expandafter\def\csname figcap@det12-confusion\endcsname{Matriz de confusión de detección del modelo final de dos etapas en validación (filas = anotación, normalizada por filas), con las detecciones de confianza de al menos 0,25. La fila BACKGROUND son los falsos positivos y la columna BACKGROUND, los objetos no detectados.}
+\expandafter\def\csname figcapshort@det12-confusion\endcsname{Validación, normalizada por filas; conf de al menos 0,25.}

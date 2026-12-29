@@ -228,7 +228,7 @@ def check_confusion_slide(files_text, rep):
                 % (titles[i], ', '.join(figs) or 'no figure'))
 
 
-def check_report_length(files_text, rep):
+def check_report_length(files_text, rep, pages_range=(4, 6.5)):
     body = re.sub(r'\\(res|input|include|label|ref|cite|includegraphics|safegraphics|safetable|figcaption|bibitem)(\[[^\]]*\])?\{[^}]*\}', ' x ', files_text)
     body = re.sub(r'\\[a-zA-Z]+\*?(\[[^\]]*\])?', ' ', body)
     words = len(re.findall(r'[A-Za-záéíóúñÁÉÍÓÚÑü]{2,}', body))
@@ -236,8 +236,9 @@ def check_report_length(files_text, rep):
     tables = len(re.findall(r'\\begin\{table\}', files_text))
     pages = words / WORDS_PER_PAGE + figs * FIG_PAGES + tables * TABLE_PAGES
     msg = 'report: ~%d words, %d figures, %d tables -> ~%.1f pages (estimate)' % (words, figs, tables, pages)
-    if not 4 <= pages <= 6.5:
-        rep.warn(msg + ' -- outside 4-6 pages')
+    lo, hi = pages_range
+    if not lo <= pages <= hi:
+        rep.warn(msg + ' -- outside %g-%g pages' % (lo, hi))
     return msg
 
 
@@ -272,6 +273,24 @@ def check_parity(root, rep, mains):
     return 'figures (same order in both): %s' % ', '.join(common_s)
 
 
+LOGBOOK_ID_RE = re.compile(r'\b(?:EXP|DEC|ISS|CHG|IDEA)-\d+[a-z]*')
+
+
+def check_logbook_ids(root, paths, rep):
+    """delivery.yaml `hide_logbook_ids` (CHG-035): no logbook ID in the text of the sections or in their tables.
+    Figures and their captions are exempt (they are reused from the earlier deliveries)."""
+    for path in paths:
+        text = strip_comments(read(path))
+        files = [(path, text)]
+        for m in re.finditer(r'\\safetable\{([^}]+)\}', text):
+            t = resolve(root, m.group(1), ['.tex'])
+            if t:
+                files.append((t, strip_comments(read(t))))
+        for p, t in files:
+            for m in LOGBOOK_ID_RE.finditer(t):
+                rep.err('%s:%d: logbook ID %s in the text (hide_logbook_ids)' % (os.path.relpath(p, root), t[:m.start()].count('\n') + 1, m.group(0)))
+
+
 def check_report_figures(root, rep, main='report.tex'):
     """Report: every figure float holds at most 2 images (one row) and every figure label is cited with \\ref."""
     text = '\n'.join(strip_comments(read(p)) for p in collect(root, main, Report()))
@@ -296,7 +315,7 @@ def check_project(root, rep):
 
 def main(delivery_dir, root=project_paths.PROJECT):
     rep = Report()
-    mains = {k: project_paths.main_file(delivery_dir, k) for k in project_paths.KINDS}
+    mains = {k: project_paths.main_file(delivery_dir, k) for k in project_paths.kinds(delivery_dir)}
     gen = os.path.join(root, project_paths.name(delivery_dir), 'generated')
     check_project(root, rep)
     for kind, main_file in mains.items():
@@ -325,10 +344,14 @@ def main(delivery_dir, root=project_paths.PROJECT):
             check_confusion_slide(allt, rep)
             summary.append('slides: %d content frames, speaker notes %.1f min' % (n, total))
         else:
-            summary.append(check_report_length(body_text, rep))
+            summary.append(check_report_length(body_text, rep, project_paths.report_pages(delivery_dir)))
+            if project_paths.hide_logbook_ids(delivery_dir):
+                check_logbook_ids(root, [p for p in collect(root, main_file, Report()) if os.sep + 'sections' + os.sep in p], rep)
     if all(os.path.exists(os.path.join(root, m)) for m in mains.values()):
-        summary.append(check_parity(root, rep, mains))
-        check_report_figures(root, rep, mains['report'])
+        if len(mains) == 2:
+            summary.append(check_parity(root, rep, mains))
+        if 'report' in mains:
+            check_report_figures(root, rep, mains['report'])
     for tool in ['tectonic', 'latexmk']:
         if shutil.which(tool):
             for main_file in mains.values():

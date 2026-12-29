@@ -1,0 +1,22 @@
+% Fuentes: los dos LOGBOOK.md (image-recognition y image-detection); DEC-014 (detección): un solo informe de las dos
+% competiciones. Cifras: generated/results_macros.tex (prefijos rec1/rec2/rec34 = entregas de reconocimiento,
+% det12 = entregas 1-2 de detección; sin prefijo = fase 3 de detección y fase 5 de reconocimiento).
+\begin{abstract}
+\noindent Este informe reúne las dos competiciones de la asignatura sobre imágenes del satélite WorldView-3 del
+conjunto xView~\cite{xview}: el \textbf{reconocimiento} de 13 clases en recortes centrados en un objeto (cinco fases)
+y la \textbf{detección} de cuatro clases en tiles de 640~px (tres fases). En las dos se siguió el mismo método: cada
+experimento cambia un solo factor respecto a una base declarada, se decide solo con validación y las diferencias se
+acompañan de su incertidumbre (varias semillas, intervalos por \emph{bootstrap} o validación cruzada).
+
+En reconocimiento, la \emph{accuracy} de validación pasa de \res{rec1-baseline-val-acc} con el modelo de partida del enunciado a
+\res{rec34-final-ens-val-acc} con DINOv3-L ajustado entero, y el modelo final obtiene
+\textbf{\res{rec-test-d5}~\%} en el test. Los saltos grandes los dan el sesgo inductivo de la convolución
+(+\res{rec34-gain-conv}~pp) y el preentreno a gran escala; la regularización explícita casi nunca ayudó. En
+detección, el mAP@50 de validación pasa de \res{det12-ssd-map50} (SSD) a \res{final-map50} con un ensemble de cuatro
+detectores, y el envío final obtiene \textbf{\res{cb-final-map50}} de mAP@50 en Codabench. Aquí lo decisivo fue
+conservar resolución para objetos de unos \res{data-box-side-median}~px y combinar detectores que se equivocan en
+objetos distintos.
+
+Todo se entrenó en el supercomputador Magerit del CeSViMa: \res{hpc-tot-jobs} trabajos de SLURM y
+\res{hpc-tot-gpuh} horas de GPU. La Sección~\ref{sec:cesvima} resume el uso y nuestra valoración.
+\end{abstract}

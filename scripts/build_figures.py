@@ -12,11 +12,20 @@ figure_specs.yaml: list of {id, type, select, options, layout, caption_es, capti
   confusion      detection confusion matrix with BACKGROUND; select: {model: key}, options: {conf: threshold}
   conf_sweep     4 metrics vs export confidence;             select: {model: key}  (experiments/infer/<run>_sweep.csv)
   examples       val tiles with GT and detections;           select: {model: key, n: 2}, options: {conf}
+  (final report, CHG-032; paths relative to the repo root, so they may point to ../image-recognition)
+  forest         paired differences with 95 % CI;            select: {items: [{label, path, delta: [field...], lo: [...], hi: [...]}]},
+                                                             options: {scale, xlabel, title}
+  keras_curves   Keras train / val loss and accuracy;        select: {runs: [{path: .../history/<run>.json, label}]}
+  matrix         row-normalised confusion matrix from json;  select: {path, field: [...], classes: [...] | classes_field: [...]},
+                                                             options: {title}
+delivery.yaml `imports: [{prefix, path}]` (final report, DEC-014; CHG-032): the figures and captions of an earlier
+delivery are copied read-only as figures/<prefix>-<id>.png and \\figcaption{<prefix>-<id>}.
 Model keys resolve through delivery.yaml `models`. A figure whose runs are missing is drawn as a placeholder
 and logged in figure_log.md, so the bundle can be built before every job has finished.
 """
 import csv
 import os
+import re
 import shutil
 import sys
 
@@ -171,9 +180,100 @@ def fig_examples(spec, models, gt, split):
                  'included': [files[i] for i in chosen], 'omitted': []}
 
 
+def _jget(path, field):
+    import json
+    v = json.load(open(os.path.normpath(os.path.join(ROOT, path)), encoding='utf-8'))
+    for k in field:
+        v = v[k] if not isinstance(v, list) else v[int(k)]
+    return v
+
+
+def fig_forest(spec, models, gt, split):
+    """Horizontal 95 % CI of paired differences (bootstrap), one row per item, top to bottom in spec order."""
+    opt = spec.get('options', {})
+    scale = opt.get('scale', 100.0)
+    items = spec['select']['items']
+    rows, missing = [], []
+    for it in items:
+        try:
+            rows.append((it['label'], *(scale * float(_jget(it['path'], it[k])) for k in ('delta', 'lo', 'hi'))))
+        except (OSError, KeyError, IndexError):
+            missing.append(it['label'])
+    if not rows:
+        return placeholder(spec, missing)
+    fig, ax = ps.new_figure(spec.get('layout', 'full'), height_scale=max(0.6, 0.16 * len(rows) + 0.35))
+    y = np.arange(len(rows))[::-1]
+    for yi, (lab, d, lo, hi) in zip(y, rows):
+        col = ps.PALETTE[0] if lo > 0 else (ps.PALETTE[7] if hi < 0 else ps.GREY)
+        ax.plot([lo, hi], [yi, yi], color=col, lw=2.2, solid_capstyle='round')
+        ax.plot([d], [yi], 'o', color=col, ms=5)
+        ax.text(hi, yi + 0.18, ' %+.2f' % d, fontsize=7, color=ps.INK2, va='bottom', ha='left')
+    ax.axvline(0, color=ps.INK2, lw=0.8, ls='--')
+    ax.set_yticks(y); ax.set_yticklabels([r[0] for r in rows], fontsize=8)
+    ax.set_ylim(-0.7, len(rows) - 0.3)
+    ax.set_xlabel(opt.get('xlabel', 'difference (pp), 95 % CI'))
+    if opt.get('title'):
+        ax.set_title(opt['title'])
+    fig.tight_layout()
+    return fig, {'criterion': 'pairs listed in figure_specs (CI excluding 0: colour; else grey)',
+                 'included': [r[0] for r in rows], 'omitted': missing}
+
+
+def fig_keras_curves(spec, models, gt, split):
+    """Loss and accuracy per epoch of Keras runs (history json of image-recognition): train dashed, val solid."""
+    import json
+    import matplotlib.pyplot as plt
+    runs = spec['select']['runs']
+    ok = [r for r in runs if os.path.exists(os.path.normpath(os.path.join(ROOT, r['path'])))]
+    if not ok:
+        return placeholder(spec, [r['label'] for r in runs])
+    fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.1))
+    for r, col in zip(ok, ps.PALETTE * 3):
+        h = json.load(open(os.path.normpath(os.path.join(ROOT, r['path'])), encoding='utf-8'))['history']
+        ep = np.arange(1, len(h['loss']) + 1)
+        for ax, k in zip(axes, ('loss', 'accuracy')):
+            ax.plot(ep, h[k], '--', color=col, lw=1)
+            if 'val_' + k in h:
+                ax.plot(ep, h['val_' + k], '-', color=col, lw=1.4, label=r['label'])
+    axes[0].set(xlabel='epoch', ylabel='loss', title='loss (train dashed, val solid)')
+    axes[1].set(xlabel='epoch', ylabel='accuracy', title='accuracy (train dashed, val solid)')
+    if any('val_loss' in json.load(open(os.path.normpath(os.path.join(ROOT, r['path']))))['history'] for r in ok):
+        axes[1].legend(fontsize=7)
+    fig.tight_layout()
+    return fig, {'criterion': 'runs listed in figure_specs', 'included': [r['label'] for r in ok],
+                 'omitted': [r['label'] for r in runs if r not in ok]}
+
+
+def fig_matrix(spec, models, gt, split):
+    """Row-normalised confusion matrix (annotation x prediction) read from a json."""
+    sel = spec['select']
+    try:
+        cm = np.asarray(_jget(sel['path'], sel['field']), dtype=float)
+    except OSError:
+        return placeholder(spec, [sel['path']])
+    classes = sel.get('classes') or list(_jget(sel['path'], sel['classes_field']))
+    cmn = cm / np.maximum(cm.sum(1, keepdims=True), 1e-12)
+    fig, ax = ps.new_figure('full', height_scale=1.9)
+    im = ax.imshow(cmn, cmap='Blues', vmin=0, vmax=1)
+    ax.set_xticks(range(len(classes))); ax.set_yticks(range(len(classes)))
+    ax.set_xticklabels(classes, rotation=45, ha='right', fontsize=7); ax.set_yticklabels(classes, fontsize=7)
+    for i in range(len(classes)):
+        for j in range(len(classes)):
+            if cmn[i, j] >= 0.005:
+                ax.text(j, i, '%.2f' % cmn[i, j], ha='center', va='center', fontsize=5.5,
+                        color='white' if cmn[i, j] > 0.5 else ps.INK)
+    ax.set_xlabel('prediction'); ax.set_ylabel('annotation'); ax.grid(False)
+    if spec.get('options', {}).get('title'):
+        ax.set_title(spec['options']['title'])
+    fig.colorbar(im, ax=ax, fraction=0.04)
+    fig.tight_layout()
+    return fig, {'criterion': 'json %s' % sel['path'], 'included': '%d x %d, %d samples' % (len(classes), len(classes), int(cm.sum())),
+                 'omitted': []}
+
+
 TYPES = {'dataset': fig_dataset, 'losses': fig_losses, 'map_curves': fig_map_curves, 'metric_bars': fig_metric_bars,
          'class_ap': fig_class_ap, 'pr_curves': fig_pr_curves, 'confusion': fig_confusion, 'conf_sweep': fig_conf_sweep,
-         'examples': fig_examples}
+         'examples': fig_examples, 'forest': fig_forest, 'keras_curves': fig_keras_curves, 'matrix': fig_matrix}
 
 
 def tex(s):
@@ -212,6 +312,20 @@ def main(delivery_dir):
         log += ['## %s (%s)' % (spec['id'], spec['type']), '- Criterion: %s' % info['criterion'],
                 '- Included: %s' % (', '.join(info['included']) if isinstance(info['included'], list) else info['included']),
                 '- Omitted: %s' % (', '.join(info['omitted']) if info['omitted'] else 'none'), '']
+    cap_re = re.compile(r'^\\expandafter\\def\\csname (figcap|figcapshort)@([A-Za-z0-9_-]+)\\endcsname(\{.*\})\s*$')
+    for imp in cfg.get('imports', []):
+        src = os.path.normpath(os.path.join(ROOT, imp['path']))
+        figs = sorted(f for f in os.listdir(os.path.join(src, 'figures')) if f.endswith('.png'))
+        for f in figs:
+            shutil.copyfile(os.path.join(src, 'figures', f), os.path.join(fig_dir, '%s-%s' % (imp['prefix'], f)))
+        n = 0
+        for line in open(os.path.join(src, 'generated', 'figure_captions.tex'), encoding='utf-8'):
+            m = cap_re.match(line)
+            if m:
+                captions.append(r'\expandafter\def\csname %s@%s-%s\endcsname%s' % (m.group(1), imp['prefix'], m.group(2), m.group(3)))
+                n += 1
+        log += ['## imported from %s (prefix %s): %s' % (imp['path'], imp['prefix'], ', '.join(figs)), '']
+        print('import %-6s %d figures, %d captions' % (imp['prefix'], len(figs), n))
     with open(os.path.join(gen_dir, 'figure_captions.tex'), 'w', encoding='utf-8') as ofs:
         ofs.write('\n'.join(captions) + '\n')
     with open(os.path.join(delivery_dir, 'figure_log.md'), 'w', encoding='utf-8') as ofs:
